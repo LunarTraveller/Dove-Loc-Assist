@@ -39,6 +39,7 @@ function fakeService() {
   return {
     calls,
     async status() { return { credentialsConfigured: saved, model: { provider: 'p', model: 'm' }, skipProofreadDefault: false } },
+    async proofreadOptions() { return { default: { provider: 'deepseek-account', model: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', reasoningEffort: 'low' }, models: [{ provider: 'deepseek-account', model: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', efforts: [{ id: 'low', name: 'Low' }], defaultEffort: 'high' }] } },
     async createJob(input) { calls.push(['create', input]); return { id: 'job-1', status: 'queued', stage: 'queued', createdAt: 1, updatedAt: 1 } },
     async getJob(id) { if (id !== 'job-1') { const { GatewayError } = await import('../errors.js'); throw new GatewayError('job_not_found', '翻译任务不存在或已过期', 404) } return { id, status: 'completed', stage: 'completed', result: { translation: '结果', proofread: true, autoSaveSafe: true, warnings: [] } } },
     async cancelJob(id) { calls.push(['cancel', id]); return { id, status: 'cancelled', stage: 'cancelled' } },
@@ -77,6 +78,13 @@ test('gateway authenticates API calls and serves the settings page with a strict
   assert.match(response.raw, /appKey/)
   assert.doesNotMatch(response.raw, new RegExp(shared.dshGateway.token))
 
+  response = await request(port, { path: '/v1/proofread-options' })
+  assert.equal(response.status, 200)
+  assert.equal(response.body.ok, true)
+  assert.equal(response.body.default.name, 'DeepSeek-V4.1-Flash')
+  assert.equal(response.body.default.reasoningEffort, 'low')
+  assert.deepEqual(response.body.models[0].efforts.map(item => item.id), ['low'])
+
   response = await request(port, {
     method: 'POST', path: '/v1/jobs', json: { source: 'Hello.', key: 'k:0' }, origin: shared.chromeExtension.origin,
   })
@@ -91,6 +99,10 @@ test('gateway authenticates API calls and serves the settings page with a strict
 
   response = await request(port, { method: 'POST', path: '/v1/jobs/job-1/cancel', json: {} })
   assert.equal(response.status, 200)
+
+  response = await request(port, { method: 'POST', path: '/v1/jobs/job-1/clear-app', json: {} })
+  assert.equal(response.status, 404)
+  assert.equal(response.body.error, 'not_found')
 
   response = await request(port, { path: '/v1/jobs/missing' })
   assert.equal(response.status, 404)

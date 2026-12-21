@@ -50,7 +50,7 @@ test('all distributable packages carry the 2.0 version and gateway publishes its
   assert.equal(gateway.version, '2.0.0')
   assert.equal(gateway.name, '@local/paratranz-autofill-gateway')
   assert.equal(vscode.publisher, 'local-tools')
-  for (const relative of ['index.js', 'gateway-server.js', 'translation-service.js', 'proofreader.js', 'reference-library.js',
+  for (const relative of ['index.js', 'gateway-server.js', 'translation-service.js', 'youdao-app.js', 'proofreader.js', 'proofread-options.js', 'reference-library.js',
     'validation.js', 'credentials.js', 'youdao.js', 'settings-page.js', 'cordis.patch.yml', 'icon.svg',
     'locale/zh.json', 'locale/en.json', 'docs/DETAIL.md']) {
     assert.equal(fs.existsSync(path.join(root, 'dsh-gateway', relative)), true, relative)
@@ -66,8 +66,22 @@ test('all distributable packages carry the 2.0 version and gateway publishes its
   }
   const zh = JSON.parse(fs.readFileSync(path.join(root, 'dsh-gateway', 'locale', 'zh.json'), 'utf8'))
   const en = JSON.parse(fs.readFileSync(path.join(root, 'dsh-gateway', 'locale', 'en.json'), 'utf8'))
-  assert.match(zh.meta.title, /ParaTranz-autofill-2\.0/)
+  assert.match(zh.meta.title, /ParaTranz自动装弹机/)
   assert.match(en.meta.title, /ParaTranz-autofill-2\.0/)
+  assert.equal(vscode.displayName, 'ParaTranz自动装弹机 2.0 桥接')
+  const panelSource = fs.readFileSync(path.join(root, 'chrome-extension', 'src', 'panel.js'), 'utf8')
+  assert.match(panelSource, /'ParaTranz自动装弹机'/)
+  assert.match(panelSource, /\['app', 'APP 模式'/)
+  assert.match(panelSource, /data-theme="light"/)
+  assert.match(panelSource, /theme-toggle/)
+  assert.match(panelSource, /模型与思考强度/)
+  assert.match(panelSource, /proofreadModel/)
+  const controllerSource = fs.readFileSync(path.join(root, 'chrome-extension', 'src', 'controller.js'), 'utf8')
+  assert.match(controllerSource, /const MODES = \['api', 'app', 'document'\]/)
+  assert.match(controllerSource, /\/v1\/proofread-options/)
+  assert.doesNotMatch(controllerSource, /clear-app/)
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'dsh-gateway', 'gateway-server.js'), 'utf8'), /clear-app/)
+  assert.equal(gateway.files.includes('youdao-app.js'), true)
 })
 
 test('Chrome content scripts exist in manifest order and background has no arbitrary remote endpoint', () => {

@@ -145,3 +145,50 @@ test('config token and port agree with shared config', () => {
   assert.equal(config.PORT, shared.vscodeBridge.port);
   assert.equal(config.EXTENSION_ORIGIN, shared.chromeExtension.origin);
 });
+
+test('browses directories and sets the root only through authenticated POST routes', async t => {
+  const calls = [];
+  const bridge = createBridgeServer({
+    token: config.TOKEN,
+    extensionOrigin: config.EXTENSION_ORIGIN,
+    port: 0,
+    handlers: {
+      health: async () => ({ workspaceTrusted: true }),
+      resolveEntry: async () => ({}),
+      selectRoot: async () => ({ cancelled: true }),
+      listDirectory: async ({ path: directoryPath }) => {
+        calls.push(['list', directoryPath]);
+        return {
+          path: directoryPath,
+          parent: null,
+          entries: [{ name: '译文', path: directoryPath + '\\译文' }],
+          shortcuts: [{ name: '主目录', path: 'C:\\Users\\ASUS' }],
+          drives: [{ name: 'E:', path: 'E:\\' }],
+          truncated: false
+        };
+      },
+      setRoot: async ({ path: directoryPath }) => {
+        calls.push(['set', directoryPath]);
+        return { cancelled: false, root: directoryPath, rootName: '译文', fileCount: 720 };
+      }
+    }
+  });
+  await bridge.start();
+  t.after(() => bridge.stop());
+  const port = bridge.server.address().port;
+  let response = await request(port, { method: 'POST', path: '/v1/fs/list', json: { path: '' } });
+  assert.equal(response.status, 200);
+  assert.equal(response.body.ok, true);
+  assert.equal(response.body.drives[0].name, 'E:');
+  assert.deepEqual(calls[0], ['list', '']);
+  response = await request(port, { method: 'POST', path: '/v1/root/set', json: { path: 'E:\\译文' } });
+  assert.equal(response.status, 200);
+  assert.equal(response.body.fileCount, 720);
+  assert.deepEqual(calls[1], ['set', 'E:\\译文']);
+  response = await request(port, { method: 'POST', path: '/v1/fs/list', json: { path: 42 } });
+  assert.equal(response.status, 400);
+  response = await request(port, { method: 'POST', path: '/v1/root/set', json: { path: '' } });
+  assert.equal(response.status, 400);
+  response = await request(port, { path: '/v1/fs/list' });
+  assert.equal(response.status, 405);
+});

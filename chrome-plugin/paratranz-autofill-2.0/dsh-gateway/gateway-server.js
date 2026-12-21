@@ -140,6 +140,12 @@ export function createGatewayServer(options) {
         return
       }
 
+      if (request.method === 'GET' && pathname === '/v1/proofread-options') {
+        const options = await service.proofreadOptions()
+        sendJson(response, 200, { ok: true, ...options }, origin)
+        return
+      }
+
       if (request.method === 'POST' && pathname === '/v1/jobs') {
         const input = await readJsonBody(request)
         const job = await service.createJob(input)
@@ -176,7 +182,8 @@ export function createGatewayServer(options) {
       }
 
       const knownPaths = pathname === '/health' || pathname === '/v1/status' || pathname === '/v1/jobs' ||
-        jobMatch || cancelMatch || pathname === '/api/credentials/status' || pathname === '/api/credentials'
+        pathname === '/v1/proofread-options' || jobMatch || cancelMatch ||
+        pathname === '/api/credentials/status' || pathname === '/api/credentials'
       if (knownPaths) {
         sendJson(response, 405, { ok: false, error: 'method_not_allowed', message: '请求方法不允许' }, origin)
         return

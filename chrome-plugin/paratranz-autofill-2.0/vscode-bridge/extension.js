@@ -7,6 +7,7 @@ const config = require('./src/config');
 const { createBridgeServer, BridgeError } = require('./src/bridge-server');
 const { parseLocalisation } = require('./src/loc-parser');
 const { scanLocalisationFiles, chooseLocalFile } = require('./src/file-resolver');
+const { listDirectory: readDirectory } = require('./src/directory-browser');
 
 let bridge = null;
 let output = null;
@@ -32,20 +33,66 @@ function updateStatusBar(warning = false) {
   if (!statusBarItem) return;
   const root = rootSetting();
   if (!vscode.workspace.isTrusted) {
-    statusBarItem.text = '$(warning) ParaTranz 2.0：工作区未受信任';
-    statusBarItem.tooltip = '信任此工作区后，ParaTranz 自动填入 2.0 才能读取本地译文。点击查看日志。';
+    statusBarItem.text = '$(warning) ParaTranz自动装弹机：工作区未受信任';
+    statusBarItem.command = 'paratranzAutofill.chooseRoot';
+    statusBarItem.tooltip = '信任此工作区后，ParaTranz自动装弹机 2.0 才能读取本地译文。点击查看信任提示。';
     statusBarItem.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
     return;
   }
   if (!root) {
-    statusBarItem.text = '$(warning) ParaTranz 2.0：尚未选择译文目录';
-    statusBarItem.tooltip = '运行“ParaTranz 自动填入 2.0：选择译文根目录”，或在 ParaTranz 页面点击“选择目录”。点击查看日志。';
+    statusBarItem.text = '$(warning) ParaTranz自动装弹机：尚未选择译文目录';
+    statusBarItem.command = 'paratranzAutofill.chooseRoot';
+    statusBarItem.tooltip = '点击选择译文根目录（VS Code 原生文件夹选择框）。也可以在 ParaTranz 页面右下角使用图形目录选择器。';
     statusBarItem.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
     return;
   }
-  statusBarItem.text = warning ? '$(warning) ParaTranz 2.0：桥接异常' : '$(lock) ParaTranz 2.0：桥接就绪';
+  statusBarItem.command = 'paratranzAutofill.showLog';
+  statusBarItem.text = warning ? '$(warning) ParaTranz自动装弹机：桥接异常' : '$(lock) ParaTranz自动装弹机：桥接就绪';
   statusBarItem.tooltip = `译文根目录：${root}\n本地桥接：http://${config.HOST}:${config.PORT}\n点击查看日志。`;
   statusBarItem.backgroundColor = warning ? new vscode.ThemeColor('statusBarItem.warningBackground') : undefined;
+}
+
+async function setRootPath(inputPath) {
+  requireTrusted();
+  if (typeof inputPath !== 'string' || !inputPath.trim() || inputPath.length > 4096 || inputPath.includes('\0')) {
+    throw new BridgeError('invalid_directory', '目录路径无效', 400);
+  }
+  const selected = path.resolve(inputPath.trim());
+  let stat;
+  try {
+    stat = await fs.promises.stat(selected);
+  } catch {
+    throw new BridgeError('root_not_readable', '选择的目录不存在或不可访问', 400);
+  }
+  if (!stat.isDirectory()) {
+    throw new BridgeError('root_not_directory', '选择的路径不是文件夹', 400);
+  }
+  let files;
+  try {
+    files = await scanLocalisationFiles(selected);
+  } catch (error) {
+    if (error?.name === 'ResolverError') {
+      throw new BridgeError(error.code || 'root_unreadable', error.message || '无法读取目录', 409, error.details);
+    }
+    throw error;
+  }
+  if (files.length === 0) {
+    throw new BridgeError('no_localisation_files', '该目录下没有找到 .yml/.yaml 本地化文件，请进入包含译文的文件夹后再选择', 422);
+  }
+  await vscode.workspace.getConfiguration('paratranzAutofill').update(
+    'translationRoot',
+    selected,
+    vscode.ConfigurationTarget.Global
+  );
+  fileIndex = { root: '', files: null, at: 0 };
+  log(`已设置译文根目录：${selected}（发现 ${files.length} 个本地化文件）`);
+  updateStatusBar();
+  return {
+    cancelled: false,
+    root: selected,
+    rootName: path.basename(selected) || selected,
+    fileCount: files.length
+  };
 }
 
 async function chooseRoot() {
@@ -65,22 +112,7 @@ async function chooseRoot() {
     if (!picked || picked.length === 0) {
       return { cancelled: true };
     }
-    const selected = path.resolve(picked[0].fsPath);
-    try {
-      const stat = await fs.promises.stat(selected);
-      if (!stat.isDirectory()) throw new Error('not a directory');
-    } catch {
-      throw new BridgeError('root_not_readable', '选择的目录不存在或不是文件夹', 400);
-    }
-    await vscode.workspace.getConfiguration('paratranzAutofill').update(
-      'translationRoot',
-      selected,
-      vscode.ConfigurationTarget.Global
-    );
-    fileIndex = { root: '', files: null, at: 0 };
-    log(`已设置译文根目录：${selected}`);
-    updateStatusBar();
-    return { cancelled: false, root: selected, rootName: path.basename(selected) };
+    return setRootPath(picked[0].fsPath);
   })();
   try {
     return await selectionInProgress;
@@ -170,13 +202,12 @@ function describeError(error) {
 }
 
 async function activate(context) {
-  output = vscode.window.createOutputChannel('ParaTranz 自动填入 2.0 桥接');
+  output = vscode.window.createOutputChannel('ParaTranz自动装弹机 2.0 桥接');
   context.subscriptions.push(output);
 
   statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   context.subscriptions.push(statusBarItem);
-  statusBarItem.name = 'ParaTranz 自动填入 2.0 桥接';
-  statusBarItem.command = 'paratranzAutofill.showLog';
+  statusBarItem.name = 'ParaTranz自动装弹机 2.0 桥接';
   updateStatusBar();
   statusBarItem.show();
 
@@ -243,6 +274,25 @@ async function activate(context) {
           log(`选择目录失败：${describeError(error)}`);
           throw error;
         }
+      },
+      listDirectory: async ({ path: inputPath }) => {
+        requireTrusted();
+        const workspaceRoots = (vscode.workspace.workspaceFolders || []).map(folder => ({
+          name: folder.name,
+          path: folder.uri.fsPath
+        }));
+        return readDirectory(inputPath, {
+          configuredRoot: rootSetting() || '',
+          workspaceRoots
+        });
+      },
+      setRoot: async ({ path: inputPath }) => {
+        try {
+          return await setRootPath(inputPath);
+        } catch (error) {
+          log(`设置目录失败：${describeError(error)}`);
+          throw error;
+        }
       }
     }
   });
@@ -256,7 +306,7 @@ async function activate(context) {
     log(`桥接启动失败：${error.code || ''} ${error.message || error}`);
     bridge = null;
     updateStatusBar(true);
-    vscode.window.showWarningMessage(`ParaTranz 自动填入 2.0 桥接启动失败：${error.message || error}`);
+    vscode.window.showWarningMessage(`ParaTranz自动装弹机 2.0 桥接启动失败：${error.message || error}`);
   }
 }
 

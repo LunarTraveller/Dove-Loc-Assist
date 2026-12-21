@@ -48,7 +48,7 @@ test('builds a fixed data-only prompt that includes the norms and keeps source o
   assert.equal(data.reference_pack.confirmedTerms[0].translation, '飞升')
 })
 
-test('uses DSH default model and returns the parsed proofread text', async () => {
+test('uses the pinned DeepSeek-V4.1-Flash low route and returns the parsed proofread text', async () => {
   let seen
   const llm = {
     async *stream(options) {
@@ -60,10 +60,7 @@ test('uses DSH default model and returns the parsed proofread text', async () =>
       yield { type: 'finish', reason: { kind: 'stop' } }
     }
   }
-  const proofread = createDshProofreader({
-    llm,
-    agentDefaultModel: { currentSelection: () => ({ provider: 'deepseek-account', model: 'deepseek-flash', reasoningEffort: 'high' }) },
-  })
+  const proofread = createDshProofreader({ llm })
   const result = await proofread({
     source: 'Enact the §Y Space Exploration Program §! decision.',
     draft: '颁布§Y太空探索计划§!。',
@@ -74,11 +71,16 @@ test('uses DSH default model and returns the parsed proofread text', async () =>
   })
   assert.equal(seen.provider, 'deepseek-account')
   assert.equal(seen.model, 'deepseek-flash')
-  assert.equal(seen.reasoningEffort, 'high')
+  assert.equal(seen.reasoningEffort, 'low')
   assert.equal(seen.tools, undefined)
   assert.equal(result.translation, '颁布§Y太空探索计划§!。')
   assert.equal(result.uncertain, false)
-  assert.deepEqual(result.model, { provider: 'deepseek-account', model: 'deepseek-flash' })
+  assert.deepEqual(result.model, {
+    provider: 'deepseek-account',
+    model: 'deepseek-flash',
+    name: 'DeepSeek-V4.1-Flash',
+    reasoningEffort: 'low',
+  })
 })
 
 test('provider failure or token truncation fails rather than returning partial text', async () => {
@@ -92,7 +94,7 @@ test('provider failure or token truncation fails rather than returning partial t
       yield { type: 'finish', reason: { kind: 'error', failure: { code: 'RATE_LIMIT', message: 'limited' } } }
     }
   }
-  let proofread = createDshProofreader({ llm, agentDefaultModel: { currentSelection: () => ({ provider: 'p', model: 'm' }) } })
+  let proofread = createDshProofreader({ llm })
   await assert.rejects(() => proofread(entry), error => error.code === 'proofread_failed' && /RATE_LIMIT/.test(error.message))
 
   llm = {
@@ -101,15 +103,14 @@ test('provider failure or token truncation fails rather than returning partial t
       yield { type: 'finish', reason: { kind: 'max-tokens' } }
     }
   }
-  proofread = createDshProofreader({ llm, agentDefaultModel: { currentSelection: () => ({ provider: 'p', model: 'm' }) } })
+  proofread = createDshProofreader({ llm })
   await assert.rejects(() => proofread(entry), error => error.code === 'proofread_failed' && /max-tokens/.test(error.message))
 })
 
-test('missing model routing fails clearly before streaming', async () => {
-  let called = false
-  const proofread = createDshProofreader({ llm: { stream: () => { called = true } }, agentDefaultModel: { currentSelection: () => null } })
-  await assert.rejects(() => proofread({
+test('missing DSH streaming service fails clearly before any model request', async () => {
+  const entry = {
     source: 'Hello.', draft: '你好。', metadata: {}, context: baseContext, draftWarnings: [], signal: new AbortController().signal,
-  }), error => error.code === 'proofread_unavailable')
-  assert.equal(called, false)
+  }
+  await assert.rejects(() => createDshProofreader({ llm: null })(entry), error => error.code === 'proofread_unavailable')
+  await assert.rejects(() => createDshProofreader({ llm: {} })(entry), error => error.code === 'proofread_unavailable')
 })

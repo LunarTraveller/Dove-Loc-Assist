@@ -18,6 +18,21 @@ function requireString(value, field, { required = false, max = 5000 } = {}) {
   return value
 }
 
+function readProofreadTarget(value) {
+  if (value === undefined || value === null) return null
+  if (typeof value !== 'object' || Array.isArray(value)) {
+    throw new GatewayError('invalid_request', 'proofreadTarget 必须是对象', 400)
+  }
+  const provider = requireString(value.provider, 'proofreadTarget.provider', { required: true, max: 100 }).trim()
+  const model = requireString(value.model, 'proofreadTarget.model', { required: true, max: 160 }).trim()
+  let reasoningEffort
+  if (value.reasoningEffort !== undefined && value.reasoningEffort !== null) {
+    reasoningEffort = requireString(value.reasoningEffort, 'proofreadTarget.reasoningEffort', { max: 40 }).trim()
+    if (!reasoningEffort) throw new GatewayError('invalid_request', 'proofreadTarget.reasoningEffort 不能为空', 400)
+  }
+  return { provider, model, ...(reasoningEffort ? { reasoningEffort } : {}) }
+}
+
 function publicError(error) {
   if (error instanceof GatewayError) {
     return {
@@ -38,7 +53,9 @@ export class TranslationService {
     this.draftTranslate = options.draftTranslate || defaultDraftTranslate
     this.proofreader = options.proofreader
     this.referenceLibrary = options.referenceLibrary
-    this.agentDefaultModel = options.agentDefaultModel
+    this.proofreadModel = options.proofreadModel || null
+    this.getProofreadOptions = options.getProofreadOptions || null
+    this.appTranslator = options.appTranslator || null
     this.idFactory = options.idFactory || randomUUID
     this.now = options.now || Date.now
     this.maxJobs = options.maxJobs || 100
@@ -47,19 +64,29 @@ export class TranslationService {
   }
 
   modelView() {
-    const selection = this.agentDefaultModel?.currentSelection?.()
-    return selection && selection.provider && selection.model
-      ? { provider: selection.provider, model: selection.model }
-      : null
+    const target = this.proofreadModel
+    return target && target.provider && target.model ? { ...target } : null
   }
 
   async status() {
     const { configured } = await credentialsStatus(this.credentials)
-    return { credentialsConfigured: configured, model: this.modelView(), skipProofreadDefault: false }
+    return {
+      credentialsConfigured: configured,
+      appModeAvailable: Boolean(this.appTranslator),
+      model: this.modelView(),
+      skipProofreadDefault: false,
+    }
   }
 
   async credentialsStatus() {
     return credentialsStatus(this.credentials)
+  }
+
+  async proofreadOptions() {
+    if (typeof this.getProofreadOptions !== 'function') {
+      throw new GatewayError('proofread_catalog_unavailable', 'DSH 当前无法列出可选校对模型', 503)
+    }
+    return this.getProofreadOptions()
   }
 
   view(job) {
@@ -67,6 +94,7 @@ export class TranslationService {
       id: job.id,
       status: job.status,
       stage: job.stage,
+      provider: job.provider,
       createdAt: job.createdAt,
       updatedAt: job.updatedAt,
       ...(job.result ? { result: job.result } : {}),
@@ -95,14 +123,24 @@ export class TranslationService {
       throw new GatewayError('invalid_request', 'skipProofread 必须是布尔值', 400)
     }
     const skipProofread = input?.skipProofread === true
+    const provider = input?.provider === undefined ? 'api' : input.provider
+    if (provider !== 'api' && provider !== 'app') {
+      throw new GatewayError('invalid_request', 'provider 只能是 api 或 app', 400)
+    }
+    if (provider === 'app' && !this.appTranslator) {
+      throw new GatewayError('youdao_app_unavailable', '当前 DSH 网关未启用 APP 模式。', 503)
+    }
+    const proofreadTarget = readProofreadTarget(input?.proofreadTarget)
     const fingerprint = createHash('sha256')
-      .update(JSON.stringify([source, key, filePath, project, skipProofread]))
+      .update(JSON.stringify([source, key, filePath, project, skipProofread, provider, proofreadTarget]))
       .digest('hex')
 
     const existingId = this.fingerprints.get(fingerprint)
     if (existingId) {
       const existing = this.jobs.get(existingId)
-      if (existing && (ACTIVE.has(existing.status) || existing.status === 'completed')) {
+      // APP jobs always perform a new desktop-app request. They may still
+      // share an active job, but a completed APP result is never replayed.
+      if (existing && (ACTIVE.has(existing.status) || (existing.status === 'completed' && provider === 'api'))) {
         return { ...this.view(existing), reused: true }
       }
     }
@@ -116,6 +154,8 @@ export class TranslationService {
       filePath,
       project,
       skipProofread,
+      provider,
+      proofreadTarget,
       status: 'queued',
       stage: 'queued',
       createdAt: now,
@@ -169,16 +209,29 @@ export class TranslationService {
     }
     try {
       setStage('drafting', 'youdao_draft')
-      const credentials = await readYoudaoCredentials(this.credentials)
-      assertActive()
-      const draft = await this.draftTranslate({
-        text: job.source,
-        ...credentials,
-        signal,
-      })
+      let draft
+      if (job.provider === 'app') {
+        if (!this.appTranslator) {
+          throw new GatewayError('youdao_app_unavailable', '当前 DSH 网关未启用 APP 模式。', 503)
+        }
+        draft = await this.appTranslator.translate({ text: job.source, signal })
+        assertActive()
+      } else {
+        const credentials = await readYoudaoCredentials(this.credentials)
+        assertActive()
+        draft = await this.draftTranslate({
+          text: job.source,
+          ...credentials,
+          signal,
+        })
+      }
       assertActive()
       if (!draft || typeof draft.translation !== 'string') {
-        throw new GatewayError('youdao_bad_result', '有道没有返回可用初稿', 502)
+        throw new GatewayError(
+          job.provider === 'app' ? 'youdao_app_bad_result' : 'youdao_bad_result',
+          job.provider === 'app' ? '有道翻译软件没有返回可用初稿' : '有道没有返回可用初稿',
+          502
+        )
       }
       const draftWarnings = Array.isArray(draft.warnings) ? draft.warnings.filter(item => typeof item === 'string') : []
 
@@ -211,6 +264,26 @@ export class TranslationService {
           filePath: job.filePath,
         })
         const metadata = { key: job.key, filePath: job.filePath, project: job.project }
+        let target = this.proofreadModel
+        if (job.proofreadTarget) {
+          const options = await this.proofreadOptions()
+          assertActive()
+          const selectedModel = options.models.find(model =>
+            model.provider === job.proofreadTarget.provider && model.model === job.proofreadTarget.model)
+          if (!selectedModel) {
+            throw new GatewayError('invalid_proofread_target', '选择的校对模型不在 DSH 当前可选列表中，未调用模型。', 400)
+          }
+          const effort = job.proofreadTarget.reasoningEffort || selectedModel.defaultEffort || undefined
+          if (effort && !selectedModel.efforts.some(item => item.id === effort)) {
+            throw new GatewayError('invalid_proofread_effort', '所选模型不支持该思考强度，未调用模型。', 400)
+          }
+          target = {
+            provider: selectedModel.provider,
+            model: selectedModel.model,
+            ...(selectedModel.name ? { name: selectedModel.name } : {}),
+            ...(effort ? { reasoningEffort: effort } : {}),
+          }
+        }
         const proof = await this.proofreader({
           source: job.source,
           draft: draft.translation,
@@ -218,6 +291,7 @@ export class TranslationService {
           metadata,
           context,
           signal,
+          target,
         })
         assertActive()
         setStage('validating', 'validating')

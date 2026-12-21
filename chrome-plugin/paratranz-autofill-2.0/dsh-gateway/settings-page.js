@@ -3,7 +3,7 @@ export const SETTINGS_HTML = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ParaTranz-autofill-2.0 · 有道凭据设置</title>
+  <title>ParaTranz自动装弹机 · 有道凭据设置</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -31,7 +31,7 @@ export const SETTINGS_HTML = `<!doctype html>
 <body>
   <main>
     <h1>有道智云凭据</h1>
-    <p>仅用于 ParaTranz-autofill-2.0 的 DSH 本地校对网关。凭据直接保存到 DSH 的 <code>youdao-draft/default</code> 记录，不写入 Chrome、VS Code 或项目文件。</p>
+    <p>仅用于 ParaTranz自动装弹机 2.0 的 DSH 本地校对网关。凭据直接保存到 DSH 的 <code>youdao-draft/default</code> 记录，不写入 Chrome、VS Code 或项目文件。</p>
     <div id="status" class="status">正在检查凭据状态…</div>
     <form id="form" autocomplete="off">
       <label for="appKey">appKey</label>

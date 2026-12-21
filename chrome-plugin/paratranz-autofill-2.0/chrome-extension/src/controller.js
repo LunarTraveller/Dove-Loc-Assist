@@ -1,9 +1,38 @@
 (function attachController(root) {
   'use strict';
 
-  const MODES = ['api', 'document'];
-  const LABELS = { api: 'API 模式', document: '文档模式' };
+  const MODES = ['api', 'app', 'document'];
+  const GATEWAY_MODES = ['api', 'app'];
+  const LABELS = { api: 'API 模式', app: 'APP 模式', document: '文档模式' };
   const UNVERIFIED_WARNING = '有道机器初稿，尚未经过 DSH 校对，请自行校对。';
+  const isGatewayMode = value => GATEWAY_MODES.includes(value);
+
+  function sanitizeProofreadTarget(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    if (typeof value.provider !== 'string' || !value.provider.trim() ||
+        typeof value.model !== 'string' || !value.model.trim()) return null;
+    if (value.reasoningEffort !== undefined && value.reasoningEffort !== null &&
+        typeof value.reasoningEffort !== 'string') return null;
+    return {
+      provider: value.provider,
+      model: value.model,
+      ...(typeof value.name === 'string' && value.name ? { name: value.name } : {}),
+      ...(value.reasoningEffort ? { reasoningEffort: value.reasoningEffort } : {})
+    };
+  }
+
+  function stripProofreadTarget(value) {
+    return {
+      provider: value.provider,
+      model: value.model,
+      ...(value.reasoningEffort ? { reasoningEffort: value.reasoningEffort } : {})
+    };
+  }
+
+  function sameProofreadTarget(left, right) {
+    return Boolean(left && right && left.provider === right.provider && left.model === right.model &&
+      (left.reasoningEffort || '') === (right.reasoningEffort || ''));
+  }
 
   function createController(deps) {
     const page = deps.page;
@@ -27,13 +56,27 @@
     let gatewayStatus = null;
     let warningCache = '';
     let lastDocumentInfo = null;
+    let theme = 'dark';
+    let proofreadTarget = null;
+    let proofreadOptions = null;
+    let proofreadCatalogStatus = 'idle';
+    let proofreadOptionsPromise = null;
 
     function persistSession() {
-      return storage.setSession({ mode, skipProofread: mode === 'api' ? skipProofread : false }).catch(() => {});
+      return storage.setSession({ mode, skipProofread: isGatewayMode(mode) ? skipProofread : false }).catch(() => {});
     }
 
     function syncUi() {
-      ui.setSession({ enabled, mode, autoSave, skipProofread: mode === 'api' ? skipProofread : false });
+      ui.setSession({
+        enabled,
+        mode,
+        autoSave,
+        skipProofread: isGatewayMode(mode) ? skipProofread : false,
+        theme,
+        proofreadTarget,
+        proofreadOptions,
+        proofreadCatalogStatus
+      });
     }
 
     function showWarning(warning) {
@@ -83,11 +126,12 @@
     }
 
     function statusForJob(job) {
+      const app = job.provider === 'app';
       switch (job.stage || job.status) {
-        case 'youdao_draft': return '有道初译中…';
+        case 'youdao_draft': return app ? '有道 APP 翻译中…' : '有道初译中…';
         case 'dsh_proofreading': return 'DSH 校对中…';
         case 'validating': return '正在校验保护片段…';
-        case 'queued': return 'DSH 任务排队中…';
+        case 'queued': return app ? 'APP 任务排队中…' : 'DSH 任务排队中…';
         default: return '正在等待 DSH 任务结果…';
       }
     }
@@ -100,11 +144,11 @@
       const choose = { kind: 'select-root', label: '选择译文目录' };
       if (isTransportFailure(result) || code === 'unauthorized') {
         setRetryFailure(req.signature, true);
-        ui.setStatus('error', '未连接 VS Code 桥接', '请确认 VS Code 正在运行并已启用 ParaTranz 自动填入 2.0 桥接扩展。');
+        ui.setStatus('error', '未连接 VS Code 桥接', '请确认 VS Code 正在运行并已启用 ParaTranz自动装弹机 2.0 桥接扩展。');
         showWarning({
           text: code === 'unauthorized'
             ? 'VS Code 桥接鉴权失败，请重新安装配套的 2.0 扩展。'
-            : '无法连接 VS Code。请打开 VS Code 并启用 ParaTranz 自动填入 2.0 桥接扩展；连接恢复后会自动重试。',
+            : '无法连接 VS Code。请打开 VS Code 并启用 ParaTranz自动装弹机 2.0 桥接扩展；连接恢复后会自动重试。',
           actions: code === 'unauthorized' ? [] : [retry]
         });
         return;
@@ -157,12 +201,14 @@
       const code = result && (typeof result.error === 'string' ? result.error : null) || result?.code || 'unknown_error';
       const message = result && result.message || '';
       const retry = { kind: 'retry', label: '重试' };
+      const app = req.provider === 'app';
+      const draftVia = app ? '有道翻译软件取稿仍由 DSH 网关执行' : '有道初译仍由 DSH 网关执行';
       if (isTransportFailure(result)) {
         setRetryFailure(req.signature, true);
         ui.setStatus('warning', 'DSH 未启动或网关未连接');
         showWarning({
           text: skipProofread
-            ? 'DSH 未启动或网关未连接。即使已勾选跳过校对，有道初译仍由 DSH 网关执行；请启动 DSH，恢复后会自动重试。'
+            ? `DSH 未启动或网关未连接。即使已勾选跳过校对，${draftVia}；请启动 DSH，恢复后会自动重试。`
             : 'DSH 未启动或校对网关未连接。请启动 DSH；恢复后会自动重试。也可以主动选择跳过校对，只填入有道初稿并自行校对。',
           actions: skipProofread ? [retry] : [retry, skipAction()]
         });
@@ -205,6 +251,12 @@
         showWarning({ text: '翻译任务已丢失（DSH 可能已重启），本次未填入。', actions: [retry] });
         return;
       }
+      if (code.startsWith('youdao_app_')) {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', code === 'youdao_app_timeout' ? '有道 APP 翻译超时，未填入' : 'APP 取稿失败，未填入');
+        showWarning({ text: message || '有道翻译软件读取失败，本次未填入。', actions: [retry] });
+        return;
+      }
       if (code.startsWith('youdao_')) {
         setRetryFailure(req.signature, false);
         ui.setStatus('error', '有道初译失败，未填入');
@@ -218,8 +270,9 @@
         return;
       }
       setRetryFailure(req.signature, false);
-      ui.setStatus('error', 'API 模式失败，未填入');
-      showWarning({ text: message || result?.detail || `API 模式失败（${code}）`, actions: [retry, skipAction()] });
+      const label = app ? 'APP 模式' : 'API 模式';
+      ui.setStatus('error', `${label}失败，未填入`);
+      showWarning({ text: message || result?.detail || `${label}失败（${code}）`, actions: [retry, skipAction()] });
     }
 
     async function startDocument(req) {
@@ -252,8 +305,9 @@
       });
     }
 
-    async function startApi(req) {
-      ui.setStatus('checking', '正在连接 DSH 网关…');
+    async function startGateway(req, provider) {
+      const app = provider === 'app';
+      ui.setStatus('checking', app ? '正在连接 DSH 网关并检查有道翻译软件…' : '正在连接 DSH 网关…');
       const health = await transport('dsh', 'GET', '/health', undefined, 5000);
       if (active !== req) return;
       if (!health || !health.ok) {
@@ -262,7 +316,7 @@
         return;
       }
       gatewayStatus = health;
-      if (!health.credentialsConfigured) {
+      if (!app && !health.credentialsConfigured) {
         active = null;
         mapGatewayFailure(req, { error: 'credentials_missing', message: '尚未配置有道凭据' });
         return;
@@ -272,15 +326,26 @@
         mapGatewayFailure(req, { error: 'proofread_unavailable' });
         return;
       }
+      if (app && health.appModeAvailable === false) {
+        active = null;
+        mapGatewayFailure(req, {
+          error: 'youdao_app_unavailable',
+          message: '当前 DSH 网关未启用 APP 模式，请更新并重新加载网关后重试。'
+        });
+        return;
+      }
       showWarning(null);
-      ui.setStatus('checking', '正在提交有道初译任务…');
-      const created = await transport('dsh', 'POST', '/v1/jobs', {
+      ui.setStatus('checking', app ? '正在提交 APP 翻译任务…' : '正在提交有道初译任务…');
+      const jobInput = {
         source: req.entry.source,
         key: req.entry.key,
         filePath: req.entry.filePath,
         project: req.entry.projectId || '',
-        skipProofread
-      }, 15000);
+        skipProofread,
+        provider
+      };
+      if (proofreadTarget) jobInput.proofreadTarget = stripProofreadTarget(proofreadTarget);
+      const created = await transport('dsh', 'POST', '/v1/jobs', jobInput, 15000);
       if (active !== req) {
         if (created && created.ok && created.job && created.job.id) {
           Promise.resolve(transport('dsh', 'POST', `/v1/jobs/${encodeURIComponent(created.job.id)}/cancel`, {}, 3000)).catch(() => {});
@@ -298,6 +363,7 @@
         return;
       }
       req.jobId = created.job.id;
+      req.provider = provider;
       req.skipProofread = skipProofread;
       await handleJob(req, created.job);
     }
@@ -364,7 +430,8 @@
         uncertain: result.uncertain === true,
         warnings: Array.isArray(result.warnings) ? result.warnings.filter(item => typeof item === 'string') : [],
         autoSaveSafe: result.autoSaveSafe === true && !unverified && result.uncertain !== true,
-        model: result.model || null
+        model: result.model || null,
+        draftProvider: job.provider === 'app' ? 'app' : 'api'
       };
       if (unverified && req.skipProofread && !candidate.warnings.some(item => item.includes('尚未经过 DSH 校对'))) {
         candidate.warnings.push(UNVERIFIED_WARNING);
@@ -396,9 +463,12 @@
           tooltip: 'DSH 已校对，但存在需要人工确认的提示，因此不会自动保存。\n' + candidate.warnings.join('\n')
         };
       }
+      const model = candidate.model || {};
+      const modelLabel = model.name || model.model || '';
+      const effortLabel = model.reasoningEffort ? ` · 思考 ${model.reasoningEffort}` : '';
       return {
         state: 'success',
-        text: '已填入 DSH 校对译稿' + (candidate.model && candidate.model.model ? ` · ${candidate.model.model}` : ''),
+        text: '已填入 DSH 校对译稿' + (modelLabel ? ` · ${modelLabel}${effortLabel}` : ''),
         tooltip: '已填入经 DSH 校对并通过保护片段校验的译稿。请检查后决定是否保存。' +
           (candidate.warnings.length ? '\n' + candidate.warnings.join('\n') : '')
       };
@@ -550,18 +620,24 @@
         showWarning({ text: '无法从当前页面读取“键名”，本次未填入。', actions: [{ kind: 'retry', label: '重试' }] });
         return;
       }
-      if (mode === 'api' && !entry.source) {
+      if (isGatewayMode(mode) && !entry.source) {
         setRetryFailure(signature, false);
         ui.setStatus('warning', '网页未显示可识别的原文');
-        showWarning({ text: 'API 模式需要读取网页原文，但当前页面适配器没有读到；“小模型/API”不会猜测原文。请重试或切换文档模式。', actions: [{ kind: 'retry', label: '重试' }] });
+        showWarning({ text: `${LABELS[mode] || '网关模式'}需要读取网页原文，但当前页面适配器没有读到；不会猜测原文。请重试或切换文档模式。`, actions: [{ kind: 'retry', label: '重试' }] });
         return;
       }
       if (failureActive(signature)) return;
 
-      const req = { signature, entry, jobId: null, skipProofread: mode === 'api' ? skipProofread : false };
+      const req = {
+        signature,
+        entry,
+        jobId: null,
+        provider: mode === 'app' ? 'app' : 'api',
+        skipProofread: isGatewayMode(mode) ? skipProofread : false
+      };
       active = req;
       if (mode === 'document') await startDocument(req);
-      else await startApi(req);
+      else await startGateway(req, req.provider);
     }
 
     function chooseMode(next) {
@@ -610,8 +686,115 @@
       syncUi();
     }
 
+    function setTheme(next) {
+      theme = next === 'light' ? 'light' : 'dark';
+      storage.setLocal({ theme }).catch(() => {});
+      syncUi();
+    }
+
+    function toggleTheme() {
+      setTheme(theme === 'light' ? 'dark' : 'light');
+    }
+
+    function persistProofreadTarget() {
+      return storage.setLocal({ proofreadTarget }).catch(() => {});
+    }
+
+    function findProofreadModel(target) {
+      if (!target || !proofreadOptions || !Array.isArray(proofreadOptions.models)) return null;
+      return proofreadOptions.models.find(model =>
+        model.provider === target.provider && model.model === target.model) || null;
+    }
+
+    function commitProofreadChoice(model, effortId) {
+      const effort = model.efforts.some(item => item.id === effortId) ? effortId : '';
+      const next = {
+        provider: model.provider,
+        model: model.model,
+        ...(model.name ? { name: model.name } : {}),
+        ...(effort ? { reasoningEffort: effort } : {})
+      };
+      proofreadTarget = proofreadOptions && sameProofreadTarget(proofreadOptions.default, next) ? null : next;
+      persistProofreadTarget();
+      syncUi();
+    }
+
+    async function refreshProofreadOptions() {
+      if (proofreadOptionsPromise) return proofreadOptionsPromise;
+      proofreadCatalogStatus = 'loading';
+      syncUi();
+      proofreadOptionsPromise = (async () => {
+        let result;
+        try {
+          result = await transport('dsh', 'GET', '/v1/proofread-options', undefined, 6000);
+        } catch (error) {
+          result = { ok: false, error: 'channel_error', detail: String(error && error.message || error) };
+        }
+        if (!result || !result.ok || !result.default ||
+            typeof result.default.provider !== 'string' || typeof result.default.model !== 'string' ||
+            !Array.isArray(result.models) || result.models.length === 0) {
+          proofreadCatalogStatus = 'error';
+          syncUi();
+          return result;
+        }
+        proofreadOptions = {
+          default: sanitizeProofreadTarget(result.default),
+          models: result.models.filter(model =>
+            model && typeof model.provider === 'string' && typeof model.model === 'string' &&
+            Array.isArray(model.efforts) && model.efforts.every(item => item && typeof item.id === 'string'))
+        };
+        if (proofreadTarget) {
+          const selectedModel = findProofreadModel(proofreadTarget);
+          const selectedEffort = proofreadTarget.reasoningEffort || selectedModel?.defaultEffort || '';
+          if (!selectedModel || (selectedEffort && !selectedModel.efforts.some(item => item.id === selectedEffort))) {
+            proofreadTarget = null;
+            persistProofreadTarget();
+          } else {
+            const normalized = {
+              provider: selectedModel.provider,
+              model: selectedModel.model,
+              ...(selectedModel.name ? { name: selectedModel.name } : {}),
+              ...(selectedEffort ? { reasoningEffort: selectedEffort } : {})
+            };
+            proofreadTarget = sameProofreadTarget(proofreadOptions.default, normalized) ? null : normalized;
+          }
+        }
+        proofreadCatalogStatus = 'ready';
+        syncUi();
+        return result;
+      })();
+      try {
+        return await proofreadOptionsPromise;
+      } finally {
+        proofreadOptionsPromise = null;
+      }
+    }
+
+    function setProofreadModel(modelId) {
+      if (!proofreadOptions) return;
+      const model = proofreadOptions.models.find(item => item.model === modelId);
+      if (!model) return;
+      const isDefaultModel = proofreadOptions.default.provider === model.provider &&
+        proofreadOptions.default.model === model.model;
+      const preferredEffort = isDefaultModel
+        ? (proofreadOptions.default.reasoningEffort || model.defaultEffort || '')
+        : (model.defaultEffort || '');
+      const effort = model.efforts.some(item => item.id === preferredEffort)
+        ? preferredEffort
+        : (model.efforts[0]?.id || '');
+      commitProofreadChoice(model, effort);
+    }
+
+    function setProofreadEffort(effortId) {
+      if (!proofreadOptions) return;
+      const current = proofreadTarget || proofreadOptions.default;
+      const model = findProofreadModel(current);
+      if (!model || !model.efforts.some(item => item.id === effortId)) return;
+      commitProofreadChoice(model, effortId);
+    }
+
     function setSkipProofread(next) {
-      if (mode !== 'api') return;
+      if (!isGatewayMode(mode)) return;
       skipProofread = Boolean(next);
       persistSession();
       syncUi();
@@ -633,25 +816,25 @@
       tick();
     }
 
-    async function selectRoot() {
+    function selectRoot() {
       if (!enabled || mode !== 'document') return;
-      ui.setStatus('checking', '请在 VS Code 窗口中选择译文根目录…');
-      showWarning(null);
-      const result = await transport('vscode', 'POST', '/v1/root/select', {}, 600000);
-      if (result && result.ok && result.cancelled) {
-        ui.setStatus('warning', '未选择译文目录');
-        showWarning({ text: '没有选择译文根目录，文档模式暂时无法读取本地译文。', actions: [{ kind: 'select-root', label: '选择目录' }] });
-        return;
+      ui.openDirectoryBrowser?.();
+    }
+
+    async function chooseDirectory(directoryPath) {
+      if (mode !== 'document') {
+        return { ok: false, error: 'invalid_mode', message: '目录选择只用于文档模式' };
       }
-      if (!result || !result.ok) {
-        const fakeReq = { signature: lastSeen || '' };
-        mapDocumentFailure(fakeReq, result || {});
-        return;
+      const result = await transport('vscode', 'POST', '/v1/root/set', { path: directoryPath }, 30000);
+      if (result && result.ok) {
+        lastFailure = null;
+        showWarning(null);
+        ui.setStatus(enabled ? 'checking' : 'off', enabled
+          ? `已选择译文目录：${result.rootName || directoryPath}，正在查找…`
+          : '已关闭');
+        if (enabled) tick();
       }
-      lastFailure = null;
-      showWarning(null);
-      ui.setStatus('checking', '译文目录已选择，正在查找…');
-      tick();
+      return result;
     }
 
     async function openCredentials() {
@@ -689,12 +872,14 @@
     async function init() {
       let local = {};
       let session = {};
-      try { local = await storage.getLocal({ enabled: true, autoSave: false }); } catch {}
+      try { local = await storage.getLocal({ enabled: true, autoSave: false, theme: 'dark', proofreadTarget: null }); } catch {}
       try { session = await storage.getSession({ mode: null, skipProofread: false }); } catch {}
       enabled = local.enabled !== false;
       autoSave = local.autoSave === true;
+      theme = local.theme === 'light' ? 'light' : 'dark';
+      proofreadTarget = sanitizeProofreadTarget(local.proofreadTarget);
       mode = MODES.includes(session.mode) ? session.mode : null;
-      skipProofread = mode === 'api' && session.skipProofread === true;
+      skipProofread = isGatewayMode(mode) && session.skipProofread === true;
       initialized = true;
       syncUi();
       if (!mode) {
@@ -710,13 +895,20 @@
     }
 
     return {
-      init, tick, chooseMode, switchMode, toggleEnabled, setAutoSave, setSkipProofread,
-      manualRetry, selectRoot, openCredentials, handleAction,
-      getState() { return { initialized, enabled, mode, autoSave, skipProofread, active, handled, lastFailure, gatewayStatus }; }
+      init, tick, chooseMode, switchMode, toggleEnabled, setAutoSave, setTheme, toggleTheme,
+      refreshProofreadOptions, setProofreadModel, setProofreadEffort, setSkipProofread,
+      manualRetry, selectRoot, chooseDirectory, openCredentials, handleAction,
+      getState() {
+        return {
+          initialized, enabled, mode, autoSave, skipProofread, theme,
+          proofreadTarget, proofreadOptions, proofreadCatalogStatus,
+          active, handled, lastFailure, gatewayStatus
+        };
+      }
     };
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { createController, MODES, LABELS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { createController, MODES, GATEWAY_MODES, LABELS };
   if (root) {
     root.PTA2 = root.PTA2 || {};
     root.PTA2.controller = { createController };

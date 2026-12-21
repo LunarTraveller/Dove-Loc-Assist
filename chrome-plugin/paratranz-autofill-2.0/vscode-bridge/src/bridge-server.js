@@ -165,7 +165,32 @@ function createBridgeServer(options) {
         return;
       }
 
-      if (parsed.pathname === '/health' || parsed.pathname === '/v1/resolve-entry' || parsed.pathname === '/v1/root/select') {
+      if (request.method === 'POST' && parsed.pathname === '/v1/fs/list') {
+        const body = await readJsonBody(request);
+        if (body.path !== undefined && body.path !== null && typeof body.path !== 'string') {
+          throw new BridgeError('invalid_request', 'path 必须是字符串或 null', 400);
+        }
+        if (!handlers.listDirectory) throw new BridgeError('not_supported', '目录浏览接口不可用', 501);
+        const result = await handlers.listDirectory({ path: body.path || '' });
+        sendJson(response, 200, { ok: true, ...result }, origin);
+        return;
+      }
+
+      if (request.method === 'POST' && parsed.pathname === '/v1/root/set') {
+        const body = await readJsonBody(request);
+        if (!isNonEmptyString(body.path, 4096)) {
+          throw new BridgeError('invalid_request', 'path 必须是非空字符串', 400);
+        }
+        if (!handlers.setRoot) throw new BridgeError('not_supported', '设置目录接口不可用', 501);
+        const result = await handlers.setRoot({ path: body.path });
+        sendJson(response, 200, { ok: true, ...result }, origin);
+        return;
+      }
+
+      const knownPaths = [
+        '/health', '/v1/resolve-entry', '/v1/root/select', '/v1/fs/list', '/v1/root/set'
+      ];
+      if (knownPaths.includes(parsed.pathname)) {
         sendJson(response, 405, { ok: false, error: 'method_not_allowed', message: '请求方法不允许' }, origin);
         return;
       }

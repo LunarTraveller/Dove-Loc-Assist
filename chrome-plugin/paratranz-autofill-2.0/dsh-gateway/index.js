@@ -3,12 +3,14 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { credentialsStatus, readYoudaoCredentials, saveYoudaoCredentials } from './credentials.js'
 import { createGatewayServer } from './gateway-server.js'
-import { createDshProofreader } from './proofreader.js'
+import { createProofreadOptionsLoader } from './proofread-options.js'
+import { createDshProofreader, DSH_PROOFREAD_TARGET } from './proofreader.js'
 import { findWorkspaceRoot, ReferenceLibrary } from './reference-library.js'
 import { TranslationService } from './translation-service.js'
+import { YoudaoAppTranslator } from './youdao-app.js'
 
 export const name = 'paratranz-autofill-gateway'
-export const inject = ['credentials', 'llm', 'agentDefaultModel']
+export const inject = ['credentials', 'llm']
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 
@@ -41,12 +43,18 @@ export function apply(ctx, pluginConfig = {}) {
 
   const workspaceRoot = pluginConfig.workspaceRoot || findWorkspaceRoot()
   const referenceLibrary = new ReferenceLibrary({ workspaceRoot })
-  const proofreader = createDshProofreader({ llm: ctx.llm, agentDefaultModel: ctx.agentDefaultModel })
+  const proofreader = createDshProofreader({ llm: ctx.llm, target: DSH_PROOFREAD_TARGET })
+  const appTranslator = new YoudaoAppTranslator({
+    ...(pluginConfig.youdaoAppCdpUrl ? { endpoint: pluginConfig.youdaoAppCdpUrl } : {}),
+  })
+  const getProofreadOptions = createProofreadOptionsLoader({ llm: ctx.llm })
   const service = new TranslationService({
     credentials: ctx.credentials,
     proofreader,
     referenceLibrary,
-    agentDefaultModel: ctx.agentDefaultModel,
+    appTranslator,
+    proofreadModel: DSH_PROOFREAD_TARGET,
+    getProofreadOptions,
   })
   service.saveCredentials = body => saveYoudaoCredentials(ctx.credentials, body)
 

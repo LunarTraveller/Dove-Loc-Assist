@@ -47,9 +47,11 @@ function makeWorld(options = {}) {
     session: null,
     status: null,
     warning: null,
+    browserOpened: 0,
     setSession(next) { this.session = { ...next }; calls.sessions.push({ ...next }); },
     setStatus(state, text, tooltip = text) { this.status = { state, text, tooltip }; calls.statuses.push({ state, text, tooltip }); },
-    setWarning(next) { this.warning = next; calls.warnings.push(next); }
+    setWarning(next) { this.warning = next; calls.warnings.push(next); },
+    openDirectoryBrowser() { this.browserOpened += 1; calls.browserOpened += 1; }
   };
   const local = { enabled: true, autoSave: false, ...(options.local || {}) };
   const session = { mode: options.mode === undefined ? 'document' : options.mode, skipProofread: false, ...(options.session || {}) };
@@ -78,7 +80,7 @@ function health(extra = {}) {
   return {
     ok: true,
     credentialsConfigured: true,
-    model: { provider: 'deepseek-account', model: 'deepseek-flash' },
+    model: { provider: 'deepseek-account', model: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', reasoningEffort: 'low' },
     settingsUrl: 'http://127.0.0.1:17655/settings#token=test-local-token',
     ...extra
   };
@@ -91,7 +93,9 @@ function completedJob(result = {}) {
       id: 'job-1', status: 'completed', stage: 'completed',
       result: {
         translation: PROOF, proofread: true, unverified: false, uncertain: false,
-        autoSaveSafe: true, warnings: [], model: { provider: 'p', model: 'm' }, ...result
+        autoSaveSafe: true, warnings: [],
+        model: { provider: 'deepseek-account', model: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', reasoningEffort: 'low' },
+        ...result
       }
     }
   };
@@ -211,6 +215,7 @@ test('API mode defaults to DSH proofreading, polls the job and fills its validat
   assert.equal(world.textarea.value, PROOF);
   assert.equal(world.ui.status.state, 'success');
   assert.match(world.ui.status.text, /DSH 校对译稿/);
+  assert.match(world.ui.status.text, /DeepSeek-V4\.1-Flash · 思考 low/);
   assert.equal(world.calls.transport.some(call => call[1] === 'POST' && call[2] === '/v1/jobs'), true);
 });
 
@@ -386,11 +391,14 @@ test('transient DSH failure retries only after the backoff window', async () => 
   assert.equal(calls, 2);
 });
 
-test('root selection action and cancel/error feedback are wired to the VS Code bridge', async () => {
-  let selection = { ok: true, cancelled: true };
+test('root selection opens the Chrome directory browser and choosing a path sets it through the bridge', async () => {
+  let chosen = { ok: false, error: 'no_localisation_files', message: '该目录下没有本地化文件' };
   const transport = async (target, method, path, body) => {
     if (path === '/v1/resolve-entry') return { ok: false, error: 'root_not_configured', message: '尚未选择本地译文根目录' };
-    if (path === '/v1/root/select') return selection;
+    if (path === '/v1/root/set') {
+      assert.equal(body.path, 'E:\\译文');
+      return chosen;
+    }
     throw new Error('unexpected');
   };
   const world = makeWorld({ transport });
@@ -398,11 +406,201 @@ test('root selection action and cancel/error feedback are wired to the VS Code b
   await settle();
   assert.equal(world.ui.warning.text, '尚未在 VS Code 中选择本地译文根目录。');
   assert.ok(world.ui.warning.actions.some(action => action.kind === 'select-root'));
-  await world.controller.selectRoot();
+  world.controller.selectRoot();
+  assert.equal(world.ui.browserOpened, 1);
+  // The Chrome dialog displays this error inline itself; the current warning stays.
+  const failed = await world.controller.chooseDirectory('E:\\译文');
+  assert.equal(failed.ok, false);
+  assert.match(failed.message, /没有本地化文件/);
+  chosen = { ok: true, cancelled: false, root: 'E:\\译文', rootName: '译文', fileCount: 720 };
+  const success = await world.controller.chooseDirectory('E:\\译文');
   await settle();
-  assert.match(world.ui.warning.text, /没有选择译文根目录/);
-  selection = { ok: true, cancelled: false, root: 'D:/译文', rootName: '译文' };
-  await world.controller.selectRoot();
+  assert.equal(success.fileCount, 720);
+  assert.equal(world.calls.transport.filter(call => call[2] === '/v1/root/set').length, 2);
+  assert.equal(world.calls.transport.some(call => call[2] === '/v1/root/select'), false);
+});
+
+test('APP mode uses DSH proofreading without Youdao API credentials and retains the app input after filling', async () => {
+  let polls = 0;
+  const transport = async (target, method, path, body) => {
+    assert.equal(target, 'dsh');
+    if (method === 'GET' && path === '/health') return health({ credentialsConfigured: false });
+    if (method === 'POST' && path === '/v1/jobs') {
+      assert.equal(body.provider, 'app');
+      assert.equal(body.skipProofread, false);
+      return { ok: true, job: { id: 'job-1', status: 'queued', stage: 'queued', provider: 'app' } };
+    }
+    if (method === 'GET' && path === '/v1/jobs/job-1') {
+      polls += 1;
+      if (polls === 1) {
+        return { ok: true, job: { id: 'job-1', status: 'drafting', stage: 'youdao_draft', provider: 'app' } };
+      }
+      const completed = completedJob().job;
+      return { ok: true, job: { ...completed, provider: 'app' } };
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({ mode: 'app', transport });
+  await world.controller.init();
   await settle();
-  assert.equal(world.calls.transport.filter(call => call[2] === '/v1/root/select').length, 2);
+  assert.equal(world.ui.status.text, 'APP 任务排队中…');
+  await world.controller.tick();
+  await settle();
+  assert.equal(polls, 1);
+  assert.equal(world.ui.status.text, '有道 APP 翻译中…');
+  await world.controller.tick();
+  await settle();
+  assert.equal(polls, 2);
+  assert.equal(world.textarea.value, PROOF);
+  assert.equal(world.ui.status.state, 'success');
+  assert.equal(world.calls.transport.some(call => String(call[2]).includes('clear-app')), false);
+  assert.equal(world.ui.warning, null);
+  assert.equal(world.calls.transport.some(call => call[3]?.provider === 'api'), false);
+});
+
+test('APP skip-proofread behaves like API skip and leaves the desktop source untouched after filling', async () => {
+  const transport = async (target, method, path, body) => {
+    if (path === '/health') return health({ credentialsConfigured: false });
+    if (method === 'POST' && path === '/v1/jobs') {
+      assert.equal(body.provider, 'app');
+      assert.equal(body.skipProofread, true);
+      return completedJob({
+        translation: DRAFT, proofread: false, unverified: true, autoSaveSafe: true, warnings: [], model: null
+      });
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({ mode: 'app', local: { autoSave: true }, session: { skipProofread: true }, transport });
+  await world.controller.init();
+  await settle();
+  assert.equal(world.textarea.value, DRAFT);
+  assert.equal(world.calls.saveCalls, 0);
+  assert.match(world.ui.status.text, /未校对/);
+  assert.equal(world.calls.transport.some(call => String(call[2]).includes('clear-app')), false);
+});
+
+test('APP completion error maps to an APP-specific failure instead of an API credentials prompt', async () => {
+  const transport = async (target, method, path) => {
+    if (path === '/health') return health({ credentialsConfigured: false });
+    if (method === 'POST') return { ok: true, job: { id: 'job-1', status: 'queued', stage: 'queued', provider: 'app' } };
+    if (path === '/v1/jobs/job-1') return { ok: true, job: { id: 'job-1', status: 'failed', stage: 'failed', provider: 'app', error: { code: 'youdao_app_timeout', message: '等待有道翻译软件返回本次译文超时，未使用旧译文。' } } };
+    throw new Error('unexpected');
+  };
+  const world = makeWorld({ mode: 'app', transport });
+  await world.controller.init();
+  await settle();
+  await world.controller.tick();
+  await settle();
+  assert.equal(world.textarea.value, '');
+  assert.equal(world.ui.status.text, '有道 APP 翻译超时，未填入');
+  assert.match(world.ui.warning.text, /未使用旧译文/);
+  assert.equal(world.ui.warning.actions.some(action => action.kind === 'credentials'), false);
+});
+
+test('theme choice is persisted locally and toggles between dark and light', async () => {
+  const world = makeWorld({ mode: null, local: { theme: 'light' } });
+  await world.controller.init();
+  await settle();
+  assert.equal(world.controller.getState().theme, 'light');
+  assert.equal(world.ui.session.theme, 'light');
+  assert.equal(world.local.theme, 'light');
+  world.controller.toggleTheme();
+  await settle();
+  assert.equal(world.controller.getState().theme, 'dark');
+  assert.equal(world.ui.session.theme, 'dark');
+  assert.equal(world.local.theme, 'dark');
+  world.controller.setTheme('light');
+  assert.equal(world.local.theme, 'light');
+});
+
+test('proofreading model and effort selectors load from DSH and send an explicit target only when changed from the default', async () => {
+  const catalog = {
+    ok: true,
+    default: {
+      provider: 'deepseek-account', model: 'deepseek-flash',
+      name: 'DeepSeek-V4.1-Flash', reasoningEffort: 'low'
+    },
+    models: [
+      {
+        provider: 'deepseek-account', model: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash',
+        defaultEffort: 'high', efforts: [{ id: 'off', name: 'Off' }, { id: 'low', name: 'Low' }, { id: 'high', name: 'High' }, { id: 'max', name: 'Max' }]
+      },
+      {
+        provider: 'deepseek-account', model: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro',
+        defaultEffort: 'high', efforts: [{ id: 'low', name: 'Low' }, { id: 'high', name: 'High' }]
+      }
+    ]
+  };
+  const jobBodies = [];
+  const transport = async (target, method, path, body) => {
+    if (path === '/v1/proofread-options') return catalog;
+    if (path === '/health') return health();
+    if (method === 'POST' && path === '/v1/jobs') {
+      jobBodies.push(body);
+      return completedJob();
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({ mode: null, transport });
+  await world.controller.init();
+  await settle();
+  await world.controller.refreshProofreadOptions();
+  await settle();
+  assert.equal(world.controller.getState().proofreadCatalogStatus, 'ready');
+  assert.equal(world.controller.getState().proofreadTarget, null);
+  assert.equal(world.controller.getState().proofreadOptions.default.reasoningEffort, 'low');
+
+  world.controller.setProofreadModel('deepseek-v4-pro');
+  await settle();
+  assert.deepEqual(world.controller.getState().proofreadTarget, {
+    provider: 'deepseek-account', model: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro', reasoningEffort: 'high'
+  });
+  assert.equal(world.local.proofreadTarget.model, 'deepseek-v4-pro');
+
+  world.controller.setProofreadEffort('low');
+  await settle();
+  world.controller.chooseMode('api');
+  await settle();
+  assert.equal(jobBodies.length, 1);
+  assert.deepEqual(jobBodies[0].proofreadTarget, {
+    provider: 'deepseek-account', model: 'deepseek-v4-pro', reasoningEffort: 'low'
+  });
+
+  world.controller.setProofreadModel('deepseek-flash');
+  await settle();
+  assert.equal(world.controller.getState().proofreadTarget, null);
+  assert.equal(world.local.proofreadTarget, null);
+});
+
+test('the default proofreading setting sends no target override, which makes the gateway use DeepSeek-V4.1-Flash low', async () => {
+  const jobBodies = [];
+  const transport = async (target, method, path, body) => {
+    if (path === '/health') return health();
+    if (method === 'POST' && path === '/v1/jobs') {
+      jobBodies.push(body);
+      return completedJob();
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({ mode: 'api', transport });
+  await world.controller.init();
+  await settle();
+  assert.equal(jobBodies.length, 1);
+  assert.equal(Object.prototype.hasOwnProperty.call(jobBodies[0], 'proofreadTarget'), false);
+  assert.equal(world.controller.getState().proofreadTarget, null);
+});
+
+test('a saved custom proofreading target survives reload and an unavailable catalog leaves it untouched', async () => {
+  const saved = {
+    provider: 'deepseek-account', model: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro', reasoningEffort: 'low'
+  };
+  const transport = async () => ({ ok: false, error: 'unreachable' });
+  const world = makeWorld({ mode: null, transport, local: { proofreadTarget: saved } });
+  await world.controller.init();
+  await settle();
+  assert.deepEqual(world.controller.getState().proofreadTarget, saved);
+  await world.controller.refreshProofreadOptions();
+  await settle();
+  assert.equal(world.controller.getState().proofreadCatalogStatus, 'error');
+  assert.deepEqual(world.controller.getState().proofreadTarget, saved);
 });

@@ -17,7 +17,7 @@ def build():
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
     <Identity Language="zh-CN" Id="paratranz-autofill-bridge" Version="{VERSION}" Publisher="local-tools" />
-    <DisplayName>ParaTranz 自动填入 2.0 桥接</DisplayName>
+    <DisplayName>ParaTranz自动装弹机 2.0 桥接</DisplayName>
     <Description xml:space="preserve">ParaTranz-autofill-2.0 的 VS Code 本地桥接：按网页文件路径查找译文、打开文件并读取实时缓冲区，不修改本地文件。</Description>
     <Tags>vscode-extension,localisation,paratranz</Tags>
     <Categories>Other</Categories>

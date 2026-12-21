@@ -34,7 +34,13 @@
     onToggle: enabled => controller?.toggleEnabled(enabled),
     onAutoSave: enabled => controller?.setAutoSave(enabled),
     onSkipProofread: enabled => controller?.setSkipProofread(enabled),
-    onAction: kind => controller?.handleAction(kind)
+    onToggleTheme: () => controller?.toggleTheme(),
+    onLoadProofreadOptions: () => controller?.refreshProofreadOptions(),
+    onProofreadModelChange: model => controller?.setProofreadModel(model),
+    onProofreadEffortChange: effort => controller?.setProofreadEffort(effort),
+    onAction: kind => controller?.handleAction(kind),
+    onListDirectory: directoryPath => transport('vscode', 'POST', '/v1/fs/list', { path: directoryPath || '' }, 15000),
+    onChooseDirectory: directoryPath => controller?.chooseDirectory(directoryPath)
   });
   if (!ui) return;
 
