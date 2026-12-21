@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { createRequire } from 'node:module'
@@ -76,4 +77,17 @@ test('Chrome content scripts exist in manifest order and background has no arbit
   const background = fs.readFileSync(path.join(root, 'chrome-extension', 'background.js'), 'utf8')
   assert.match(background, /startsWith\(RUNTIME_CONFIG\.dsh\.base \+ '\/settings#token='\)/)
   assert.doesNotMatch(background, /openapi\.youdao\.com/)
+})
+
+test('VS Code config resolves shared/config.json from the installed VSIX layout as well as source', t => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pta2-installed-layout-'))
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(temp, 'src'), { recursive: true })
+  fs.mkdirSync(path.join(temp, 'shared'), { recursive: true })
+  fs.copyFileSync(path.join(root, 'vscode-bridge', 'src', 'config.js'), path.join(temp, 'src', 'config.js'))
+  fs.copyFileSync(path.join(root, 'shared', 'config.json'), path.join(temp, 'shared', 'config.json'))
+  const installed = require(path.join(temp, 'src', 'config.js'))
+  assert.equal(installed.PORT, shared.vscodeBridge.port)
+  assert.equal(installed.TOKEN, shared.vscodeBridge.token)
+  assert.equal(installed.VERSION, shared.version)
 })
