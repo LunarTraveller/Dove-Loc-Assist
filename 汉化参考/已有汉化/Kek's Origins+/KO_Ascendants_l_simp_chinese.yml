@@ -1,0 +1,6 @@
+﻿l_simp_chinese:
+ KO_Ascendants: "Ascendants"
+ KO_Ascendants_desc: "From their earliest histories, this civilization has stood apart. Exceptional ambition and profound vision have driven them relentlessly forward, propelling society beyond the constraints that bind lesser empires. Through focused discipline and clarity of purpose, they've unlocked truths that others barely glimpse."
+ KO_Ascendants_effects: "- Additional Starting Technology: ['concept_KO_ascension_theory', £society£ $tech_ascension_theory$]\n\n§YRework Planned§!"
+ concept_KO_ascension_theory: "$tech_ascension_theory$"
+ concept_KO_ascension_theory_desc: "- Effects:\n$tt$- Ascension Perk Slots: §G+1§!\n$tt$- Grants access to §GUnity Ambitions§!\n\n§L$tech_ascension_theory_desc$§!"

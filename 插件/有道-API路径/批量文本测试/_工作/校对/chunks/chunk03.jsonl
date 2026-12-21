@@ -1,0 +1,132 @@
+{"id": 210, "key": "adastra.5.a", "source": "A balanced pace. (recommended)", "current": "平衡的步伐。(推荐)"}
+{"id": 211, "key": "adastra.5.a.tooltip", "source": "§YNormal§! ascension speed - the mod's original pace.", "current": "§Y普通§!提升速度- mod的原始速度。"}
+{"id": 212, "key": "adastra.5.b", "source": "History accelerates.", "current": "历史加速。"}
+{"id": 213, "key": "adastra.5.b.tooltip", "source": "§YFast§! ascent: §G+50%§! research speed.", "current": "§Y快速§!上升：§G+50%§!研究速度"}
+{"id": 214, "key": "adastra.5.c", "source": "Let us take the time to live each age.", "current": "让我们从容地度过每一个时代。"}
+{"id": 215, "key": "adastra.5.c.tooltip", "source": "§YSlow§! ascent: §R-33%§! research speed.", "current": "§Y减速§!上升：§R-33%§!研究速度"}
+{"id": 216, "key": "adastra.5.d", "source": "Let every age be an era of its own.", "current": "让每个时代都成为它自己的时代。"}
+{"id": 217, "key": "adastra.5.d.tooltip", "source": "§YVery slow§! ascent: §R-50%§! research speed. For the longest campaigns.", "current": "§Y非常缓慢的§!上升：§R-50%§!的研究速度对于最长的战役。"}
+{"id": 218, "key": "adastra_progress_speed_fast", "source": "Pace: accelerated history", "current": "步伐：加速历史"}
+{"id": 219, "key": "adastra_progress_speed_slow", "source": "Pace: slow ascent", "current": "步伐：缓慢上升"}
+{"id": 220, "key": "adastra_progress_speed_veryslow", "source": "Pace: very slow ascent", "current": "步伐：非常缓慢的上升"}
+{"id": 221, "key": "decision_adastra_campaign_harvest", "source": "Great Harvests", "current": "大丰收"}
+{"id": 222, "key": "decision_adastra_campaign_harvest_desc", "source": "Mobilise the countryside to take everything the land can give. The granaries will fill - but nobody can be in the fields and down the mine on the same day. §YOne campaign at a time.§!", "current": "动员农村，夺取土地所能给予的一切。粮仓会被填满——但没有人能在同一天既在地里又在矿里。§Y一次只能参加一个战役。§!"}
+{"id": 223, "key": "decision_adastra_campaign_mining_desc", "source": "Open galleries and quarries at forced pace. Stone and metal will pour in - and the fields will be left half worked. §YOne campaign at a time.§!", "current": "强行开放画廊和采石场。石头和金属将倾泻而入，田地将只剩下一半的工作。§Y一次只能参加一个战役。§!"}
+{"id": 224, "key": "decision_adastra_campaign_mining", "source": "Great Mining Levy", "current": "采矿巨税"}
+{"id": 225, "key": "decision_adastra_campaign_fuel", "source": "Wood, Coal and Peat", "current": "木材、煤和泥炭"}
+{"id": 226, "key": "decision_adastra_campaign_fuel_desc", "source": "Burn whatever the land offers to feed machines and hearths. £energy£ Energy will flow - at the cost of the forests, the lungs, and the hands taken from everything else. §YOne campaign at a time.§!", "current": "燃烧土地提供的任何东西来喂养机器和壁炉。£energy£能量将会流动——以森林为代价，以肺部为代价，以双手为代价。§Y一次只能参加一个战役。§!"}
+{"id": 227, "key": "decision_adastra_campaign_industry", "source": "Forced Cadences", "current": "强迫观"}
+{"id": 228, "key": "decision_adastra_campaign_industry_desc", "source": "Longer days, faster lines. £consumer_goods£ Goods will leave the workshops - while the grain runs short and the anger rises. §YOne campaign at a time.§!", "current": "更长的工作时间，更快的队伍。£consumer_goods£货物将离开车间-当粮食短缺和愤怒上升。§Y一次只能参加一个战役。§!"}
+{"id": 229, "key": "adastra_campaign_harvest", "source": "Great Harvests", "current": "大丰收"}
+{"id": 230, "key": "adastra_campaign_harvest_desc", "source": "£food£ Food +40%; £minerals£ minerals -25%, £consumer_goods£ goods -25%, growth -10%. Hands in the fields are hands missing everywhere else.", "current": "£food£食品+40%；£minerals£矿物-25%，£consumer_goods£货物-25%，增长率-10%田野里的手是到处都缺少的手。"}
+{"id": 231, "key": "adastra_campaign_mining", "source": "Great Mining Levy", "current": "采矿巨税"}
+{"id": 232, "key": "adastra_campaign_mining_desc", "source": "£minerals£ Minerals +40%; £food£ food -25%, £energy£ energy -15%, happiness -10%, stability -5.", "current": "£minerals£矿物+40%；£food£食物-25%，£energy£能量-15%，幸福度-10%，稳定性-5。"}
+{"id": 233, "key": "adastra_campaign_fuel", "source": "Wood, Coal and Peat", "current": "木材、煤和泥炭"}
+{"id": 234, "key": "adastra_campaign_fuel_desc", "source": "£energy£ Energy +40%; £minerals£ minerals -25%, £food£ food -15%, happiness -10%.", "current": "£energy£能量+40%；£minerals£矿物-25%，£food£食物-15%，幸福度-10%"}
+{"id": 235, "key": "adastra_campaign_industry", "source": "Forced Cadences", "current": "强迫观"}
+{"id": 236, "key": "adastra_campaign_industry_desc", "source": "£consumer_goods£ Consumer goods +40%; £food£ food -25%, £energy£ energy -15%, happiness -10%, stability -5.", "current": "£consumer_goods£消费品+40%；£food£食物-25%，£energy£能量-15%，幸福度-10%，稳定性-5。"}
+{"id": 237, "key": "decision_adastra_national_programme", "source": "National Programme", "current": "国家计划"}
+{"id": 238, "key": "decision_adastra_national_programme_desc", "source": "Choose the civil direction of our society for the next five years. The choices follow the current age; only one programme can be active at a time.", "current": "选择未来五年我们社会的文明方向。选择遵循当前年龄；同一时间只能有一个程序处于活动状态。"}
+{"id": 239, "key": "adastra.140.name", "source": "The National Programme", "current": "国家方案"}
+{"id": 240, "key": "adastra.140.desc", "source": "A civilisation does not advance through an undifferentiated accumulation of resources. It chooses what it organises, funds, and protects. This civil direction lasts §Yfive years§! and never replaces space programmes.", "current": "一个文明不是通过无差别的资源积累而进步的。它选择组织、资助和保护的对象。这个民用方向持续§Y5年§!，永远不会取代太空计划。"}
+{"id": 241, "key": "adastra.140.stone_stores", "source": "Build seasonal stores", "current": "建造季节性商店"}
+{"id": 242, "key": "adastra.140.stone_craft", "source": "Support stone workshops", "current": "支撑石工坊"}
+{"id": 243, "key": "adastra.140.stone_clans", "source": "Strengthen clan ties", "current": "加强家族联系"}
+{"id": 244, "key": "adastra.140.bronze_granaries", "source": "Fund public granaries", "current": "资助公共粮仓"}
+{"id": 245, "key": "adastra.140.bronze_foundries", "source": "Equip the foundries", "current": "装备铸造厂"}
+{"id": 246, "key": "adastra.140.bronze_trade", "source": "Protect exchange routes", "current": "保护兑换路线"}
+{"id": 247, "key": "adastra.140.iron_cadastre", "source": "Survey the lands", "current": "调查土地"}
+{"id": 248, "key": "adastra.140.iron_civic_works", "source": "Launch civic works", "current": "展开土木工程"}
+{"id": 249, "key": "adastra.140.iron_markets", "source": "Open the markets", "current": "打开市场"}
+{"id": 250, "key": "adastra.140.medieval_guilds", "source": "Grant guild charters", "current": "授予公会执照"}
+{"id": 251, "key": "adastra.140.medieval_estates", "source": "Reorganise the estates", "current": "重新整理地产"}
+{"id": 252, "key": "adastra.140.medieval_royal_works", "source": "Fund great works", "current": "资助伟大的作品"}
+{"id": 253, "key": "adastra.140.renaissance_trade", "source": "Back trading companies", "current": "后台贸易公司"}
+{"id": 254, "key": "adastra.140.renaissance_workshops", "source": "Expand manufactories", "current": "扩大工厂"}
+{"id": 255, "key": "adastra.140.renaissance_patronage", "source": "Patronise scholars", "current": "光顾的学者"}
+{"id": 256, "key": "adastra.140.steam_rail", "source": "Bind the country by rail", "current": "用铁路把这个国家连接起来"}
+{"id": 257, "key": "adastra.140.steam_mechanisation", "source": "Mechanise the countryside", "current": "机械化乡村"}
+{"id": 258, "key": "adastra.140.steam_reform", "source": "Reform the workshop", "current": "改造工坊"}
+{"id": 259, "key": "adastra.140.industrial_mass_production", "source": "Adopt mass production", "current": "采用量产"}
+{"id": 260, "key": "adastra.140.industrial_public_education", "source": "Generalise public education", "current": "普及公共教育"}
+{"id": 261, "key": "adastra.140.industrial_extraction", "source": "Accelerate extraction", "current": "加速提取"}
+{"id": 262, "key": "adastra.140.machine_electrification", "source": "Electrify the country", "current": "通电全国"}
+{"id": 263, "key": "adastra.140.machine_consumption", "source": "Support consumption", "current": "支持消费"}
+{"id": 264, "key": "adastra.140.machine_public_health", "source": "Deploy public health", "current": "部署公共卫生"}
+{"id": 265, "key": "adastra.140.atomic_reconstruction", "source": "Rebuild and modernise", "current": "重建和现代化"}
+{"id": 266, "key": "adastra.140.atomic_civil_science", "source": "Fund civilian science", "current": "资助民用科学"}
+{"id": 267, "key": "adastra.140.atomic_strategic_industry", "source": "Consolidate strategic industry", "current": "巩固战略性产业"}
+{"id": 268, "key": "adastra.140.space_logistics", "source": "Organise planetary logistics", "current": "组织星球后勤"}
+{"id": 269, "key": "adastra.140.space_research", "source": "Invest in advanced research", "current": "投资高级研究"}
+{"id": 270, "key": "adastra.140.space_social_investment", "source": "Strengthen social cohesion", "current": "增强社会凝聚力"}
+{"id": 271, "key": "adastra_programme_stone_stores", "source": "Seasonal Stores", "current": "季节性的商店"}
+{"id": 272, "key": "adastra_programme_stone_stores_desc", "source": "£food£ Food output +15%; logistic growth +5%.", "current": "£food£粮食产量+15%；物流增长+5%"}
+{"id": 273, "key": "adastra_programme_stone_craft", "source": "Stone Workshops", "current": "石头研讨会"}
+{"id": 274, "key": "adastra_programme_stone_craft_desc", "source": "£minerals£ Mineral output +15%; research speed +3%.", "current": "£minerals£矿物产量+15%；科研速度+3%"}
+{"id": 275, "key": "adastra_programme_stone_clans", "source": "Clan Ties", "current": "家族关系"}
+{"id": 276, "key": "adastra_programme_stone_clans_desc", "source": "£unity£ Unity output +12%; stability +1.", "current": "£unity£统一输出+12%；稳定+ 1。"}
+{"id": 277, "key": "adastra_programme_bronze_granaries", "source": "Public Granaries", "current": "公共粮仓"}
+{"id": 278, "key": "adastra_programme_bronze_granaries_desc", "source": "£food£ Food output +20%; logistic growth +5%.", "current": "£food£粮食产量+20%；物流增长+5%"}
+{"id": 279, "key": "adastra_programme_bronze_foundries", "source": "Royal Foundries", "current": "皇家铸造厂"}
+{"id": 280, "key": "adastra_programme_bronze_foundries_desc", "source": "£minerals£ Mineral output +20%; building construction speed +5%.", "current": "£minerals£矿物产量+20%；建筑建造速度+5%"}
+{"id": 281, "key": "adastra_programme_bronze_trade", "source": "Exchange Routes", "current": "交换路由"}
+{"id": 282, "key": "adastra_programme_bronze_trade_desc", "source": "£unity£ Unity output +10%; amenities +5%.", "current": "£unity£统一输出+10%；设施+ 5%。"}
+{"id": 283, "key": "adastra_programme_iron_cadastre", "source": "Land Cadastre", "current": "土地地籍"}
+{"id": 284, "key": "adastra_programme_iron_cadastre_desc", "source": "£food£ Food output +15%; £minerals£ mineral output +10%.", "current": "£food£粮食产量+15%；£minerals£矿产量+10%"}
+{"id": 285, "key": "adastra_programme_iron_civic_works", "source": "Civic Works", "current": "公民的作品"}
+{"id": 286, "key": "adastra_programme_iron_civic_works_desc", "source": "Building construction speed +10%; stability +2.", "current": "建筑建造速度+10%；稳定+ 2。"}
+{"id": 287, "key": "adastra_programme_iron_markets", "source": "Civic Markets", "current": "民间市场"}
+{"id": 288, "key": "adastra_programme_iron_markets_desc", "source": "Trade value +15%; £unity£ unity output +5%.", "current": "交易价值+15%；£unity£统一产量+5%"}
+{"id": 289, "key": "adastra_programme_medieval_guilds", "source": "Guild Charters", "current": "协会章程"}
+{"id": 290, "key": "adastra_programme_medieval_guilds_desc", "source": "£minerals£ Mineral output +15%; £food£ food output +10%.", "current": "£minerals£矿物产量+15%；£food£粮食产量+10%"}
+{"id": 291, "key": "adastra_programme_medieval_estates", "source": "Reorganised Estates", "current": "重组房地产"}
+{"id": 292, "key": "adastra_programme_medieval_estates_desc", "source": "£food£ Food output +20%; happiness -3%.", "current": "£food£粮食产量+20%；幸福的-3%。"}
+{"id": 293, "key": "adastra_programme_medieval_royal_works", "source": "Great Works", "current": "伟大的作品"}
+{"id": 294, "key": "adastra_programme_medieval_royal_works_desc", "source": "Building construction speed +10%; £unity£ unity output +8%.", "current": "建筑建造速度+10%；£unity£统一产量+8%"}
+{"id": 295, "key": "adastra_programme_renaissance_trade", "source": "Trading Companies", "current": "贸易公司"}
+{"id": 296, "key": "adastra_programme_renaissance_trade_desc", "source": "Trade value +20%; amenities +5%.", "current": "交易价值+20%；设施+ 5%。"}
+{"id": 297, "key": "adastra_programme_renaissance_workshops", "source": "Expanded Manufactories", "current": "扩大工厂"}
+{"id": 298, "key": "adastra_programme_renaissance_workshops_desc", "source": "£consumer_goods£ Consumer-goods output +15%; £minerals£ mineral output +10%.", "current": "£consumer_goods£消费品产量+15%；£minerals£矿产量+10%"}
+{"id": 299, "key": "adastra_programme_renaissance_patronage", "source": "Scholarly Patronage", "current": "学术赞助"}
+{"id": 300, "key": "adastra_programme_renaissance_patronage_desc", "source": "Research speed +8%; £unity£ unity output -5%.", "current": "科研速度+8%；£unity£统一输出-5%"}
+{"id": 301, "key": "adastra_programme_steam_rail", "source": "Coal and Rail", "current": "煤炭和铁路"}
+{"id": 302, "key": "adastra_programme_steam_rail_desc", "source": "£energy£ Energy output +20%; building construction speed +10%.", "current": "£energy£能量输出+20%；建筑建造速度+10%"}
+{"id": 303, "key": "adastra_programme_steam_mechanisation", "source": "Agricultural Mechanisation", "current": "农业机械化"}
+{"id": 304, "key": "adastra_programme_steam_mechanisation_desc", "source": "£food£ Food output +20%; £minerals£ mineral output +10%.", "current": "£food£粮食产量+20%；£minerals£矿产量+10%"}
+{"id": 305, "key": "adastra_programme_steam_reform", "source": "Workshop Reform", "current": "车间改革"}
+{"id": 306, "key": "adastra_programme_steam_reform_desc", "source": "£consumer_goods£ Consumer-goods output +15%; stability +2.", "current": "£consumer_goods£消费品产量+15%；稳定+ 2。"}
+{"id": 307, "key": "adastra_programme_industrial_mass_production", "source": "Mass Production", "current": "大规模生产"}
+{"id": 308, "key": "adastra_programme_industrial_mass_production_desc", "source": "£consumer_goods£ Consumer-goods output +20%; £alloys£ alloy output +10%; stability -2.", "current": "£consumer_goods£消费品产量+20%；£alloys£合金产量+10%；稳定2。"}
+{"id": 309, "key": "adastra_programme_industrial_public_education", "source": "Public Education", "current": "公共教育"}
+{"id": 310, "key": "adastra_programme_industrial_public_education_desc", "source": "Research speed +8%; £unity£ unity output +8%.", "current": "科研速度+8%；£unity£统一输出+8%"}
+{"id": 311, "key": "adastra_programme_industrial_extraction", "source": "Intensive Extraction", "current": "密集的提取"}
+{"id": 312, "key": "adastra_programme_industrial_extraction_desc", "source": "£minerals£ Mineral output +20%; £energy£ energy output +15%; happiness -5%.", "current": "£minerals£矿物产量+20%；£energy£能量输出+15%；幸福的-5%。"}
+{"id": 313, "key": "adastra_programme_machine_electrification", "source": "Electrification", "current": "电气化"}
+{"id": 314, "key": "adastra_programme_machine_electrification_desc", "source": "£energy£ Energy output +20%; amenities +10%.", "current": "£energy£能量输出+20%；设施+ 10%。"}
+{"id": 315, "key": "adastra_programme_machine_consumption", "source": "Consumer Society", "current": "消费社会"}
+{"id": 316, "key": "adastra_programme_machine_consumption_desc", "source": "£consumer_goods£ Consumer-goods output +20%; trade value +10%.", "current": "£consumer_goods£消费品产量+20%；交易价值+10%"}
+{"id": 317, "key": "adastra_programme_machine_public_health", "source": "Public Health", "current": "公共卫生"}
+{"id": 318, "key": "adastra_programme_machine_public_health_desc", "source": "Logistic growth +10%; happiness +5%.", "current": "物流增长+10%；幸福+ 5%。"}
+{"id": 319, "key": "adastra_programme_atomic_reconstruction", "source": "Reconstruction", "current": "重建"}
+{"id": 320, "key": "adastra_programme_atomic_reconstruction_desc", "source": "Building construction speed +15%; stability +3.", "current": "建筑建造速度+15%；稳定+ 3。"}
+{"id": 321, "key": "adastra_programme_atomic_civil_science", "source": "Civilian Science", "current": "民用科学"}
+{"id": 322, "key": "adastra_programme_atomic_civil_science_desc", "source": "Research speed +10%; £unity£ unity output +5%.", "current": "科研速度+10%；£unity£统一输出+5%"}
+{"id": 323, "key": "adastra_programme_atomic_strategic_industry", "source": "Strategic Industry", "current": "战略产业"}
+{"id": 324, "key": "adastra_programme_atomic_strategic_industry_desc", "source": "£alloys£ Alloy output +20%; £consumer_goods£ consumer-goods output +10%.", "current": "£alloys£合金产量+20%；£consumer_goods£消费品产量+10%"}
+{"id": 325, "key": "adastra_programme_space_logistics", "source": "Planetary Logistics", "current": "行星物流"}
+{"id": 326, "key": "adastra_programme_space_logistics_desc", "source": "Trade value +15%; £energy£ energy output +15%.", "current": "交易价值+15%；£energy£能量输出+15%"}
+{"id": 327, "key": "adastra_programme_space_research", "source": "Advanced Research", "current": "高级研究"}
+{"id": 328, "key": "adastra_programme_space_research_desc", "source": "Research speed +10%; amenities +5%.", "current": "科研速度+10%；设施+ 5%。"}
+{"id": 329, "key": "adastra_programme_space_social_investment", "source": "Social Investment", "current": "社会投资"}
+{"id": 330, "key": "adastra_programme_space_social_investment_desc", "source": "£unity£ Unity output +10%; happiness +5%.", "current": "£unity£统一输出+10%；幸福+ 5%。"}
+{"id": 331, "key": "adastra_pace_fast", "source": "Pace: Accelerated History", "current": "步伐：加速历史"}
+{"id": 332, "key": "adastra_pace_fast_desc", "source": "Period technologies are researched about §G50%§! faster. Chosen on day one.", "current": "研究了§G50%提速§!的周期技术。第一天就选择了。"}
+{"id": 333, "key": "adastra_pace_slow", "source": "Pace: Slow Ascent", "current": "步伐：缓慢上升"}
+{"id": 334, "key": "adastra_pace_slow_desc", "source": "Period technologies are researched about §R33%§! slower. Chosen on day one.", "current": "研究了§R33%§!减速的周期技术。第一天就选择了。"}
+{"id": 335, "key": "adastra_pace_veryslow", "source": "Pace: Very Slow Ascent", "current": "步伐：非常缓慢的上升"}
+{"id": 336, "key": "adastra_pace_veryslow_desc", "source": "Period technologies are researched about §R50%§! slower. Chosen on day one.", "current": "研究了§R减速50%§!的周期技术。第一天就选择了。"}
+{"id": 337, "key": "origin_adastra", "source": "Ad Astra", "current": "广告阿斯特拉"}
+{"id": 338, "key": "origin_adastra_desc", "source": "Per aspera ad astra - through hardships to the stars. This pre-FTL civilization has never left its homeworld. Every age of its history remains to be written, under a sky that may not be as empty as it seems.", "current": "Per aspera ad astra -通过苦难到达星星。这个前超光速文明从未离开过它的母星。它的每一个时代的历史都有待书写，它的天空也许并不像看起来那么空。"}
+{"id": 339, "key": "origin_adastra_effects", "source": "- Starts the game §Rwith no ships and no starbase§! : your civilization is confined to its homeworld.\\n- Pick your §Hstarting age§! on day one, from the §H$stone_age$§! to the §H$early_space_age$§!; earlier starts are harsher. At emergence, choose one specialized §HLegacy of the Ascent§!.\\n- §H250 period technologies§!, twenty-five per age, from the mastery of fire to the microprocessor. Research follows historical prerequisites: every completed period technology advances the §HBeyond the Stars§! situation.\\n- §RYou do not leave an age while something is left to invent in it.§!\\n- §HA resource does not exist before the invention that produces it§!: no energy before electricity, no alloys before bronze. And what you do not produce, you do not pay for.\\n- At the §H$early_space_age$§!, base-game technologies become §Hfounding technologies to research§!: corvettes, starbases, thrusters. Four §Hspace programs§! paid in £influence£ influence and £minerals£ minerals lead to the £physics£ §HHyperdrive§! itself.\\n- §HBase-game technologies wait for emergence.§! Only those a normal empire owns §Hfrom the first second§! can be researched during confinement — plus twelve exceptions that unlock a resource or a building an age needs. The rest of the tree opens at the breakthrough.\\n- Regular §Hethics, civics and species traits§! remain available. Infrastructure that would be anachronistic is deferred until its age; at emergence, you receive one §Hfree government reform§! to redefine your civic project.\\n- Live through observation from the observed side: UFOs, disappearances, signals out of the void...\\n\\n§RPenalties:§!\\n- £research£ Research, £pops£ job output and £unity£ unity reduced according to the current age.\\n- Reduced starting population depending on the chosen age.\\n- §HTraditions locked§! until emergence.\\n- If an empire settles in your home system before your breakthrough, your emergence will be negotiated with them...", "current": "-§R游戏开始时，无船无星基地§!：您的文明被限制在母星。\\n-第一天可以选择§H起薪年龄§!，从§H$stone_age$§!到§H$early_space_age$§!；越早开始越艰难。出现时，可任选一件专精§H登峰遗物§!。\\n-§H250个时代的技术§!，每个时代25个，从掌握火到微处理器。研究遵循历史前提：每完成一个时期的技术都会推动§H超越星辰§!的情况。\\n-§R如果有东西可以发明，你就不能留下一个时代。§!\\n-§H一种资源在生产它的发明之前是不存在的§!：在电之前没有能量，在青铜之前没有合金。你不生产的东西，你就不用付钱。\\n-在§H$early_space_age$§!中，基地游戏技术成为§H研究§!的基础技术：轻型护卫舰、星际基地、推进器。四个§H太空计划§!支付了£influence£影响力和£minerals£矿物，导致£physics£§H超光速器§!本身。\\n-§H基础游戏科技等待出现§!只有普通帝国拥有的§H从第一秒开始§!才能在禁闭期间进行研究，另外还有12个例外，可以解锁一个时代需要的资源或建筑。树的其他部分在突破时打开。\\n-常规§H伦理、公民和物种特性§!仍然可用。不合时宜的基础设施被推迟到它的时代；出现时，您将获得一次§H免费政府改革§!，重新定义您的公民项目。\\n-从被观察的一方观察生活：不明飞行物，失踪，来自虚空的信号……\\n\\n§R惩罚：根据当前年龄降低§!\\n£research£科研、£pops£作业产出、£unity£团结\\n-根据选择的年龄减少初始人口\\n-§H传统锁定§!，直到出现\\n-如果一个帝国在你突破之前就在你的家园系统定居，你的出现将会与他们协商…"}
+{"id": 340, "key": "adastra_reverse_engineering", "source": "Artifact Reverse-Engineering", "current": "工件逆向工程"}
+{"id": 341, "key": "adastra_reverse_engineering_desc", "source": "In hangars guarded day and night, our best minds disassemble fragments of a technology that should not exist.", "current": "在无人值守的机库里，我们最优秀的人才在拆解一项本不应该存在的技术的碎片。"}

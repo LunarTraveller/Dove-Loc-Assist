@@ -1,0 +1,13 @@
+﻿l_simp_chinese:
+ KO_NavalSupremacists: "Naval Supremacists"
+ KO_NavalSupremacists_desc: "This civilization prioritized naval dominance long before unifying its homeworld. Military planners developed designs for multiple ship classes, ensuring that larger warships could be built as soon as interstellar travel became possible."
+ KO_NavalSupremacists_effects: "- Additional Technologies:$TABBED_NEW_LINE$- ['concept_KO_Destroyers']$TABBED_NEW_LINE$- ['concept_KO_Cruisers']\n- Starting Corvettes replaced with two §YDestroyers§! and one §YCruiser§!\n- Additional Starting Tradition:$TABBED_NEW_LINE$- ['concept_KO_master_shipwrights']\n- Upon researching £engineering£ §YStarhold§! and\n£physics£ §YAntimatter Power§!:$TABBED_NEW_LINE$- Gain Tech Progress: £engineering£ §YBattleships§! §G+10%§!"
+ concept_KO_Destroyers: "Destroyers"
+ concept_KO_Destroyers_desc: "Fleet Command Limit: §G+10§!\n§HUnlocks Ship Type:§! Destroyers\n\n§L$tech_destroyers_desc$§!"
+ concept_KO_Cruisers: "Cruisers"
+ concept_KO_Cruisers_desc: "Fleet Command Limit: §G+10§!\n§HUnlocks Ship Type:§! Cruisers\n\n§L$tech_cruisers_desc$§!"
+ concept_KO_master_shipwrights: "Master Shipwrights"
+ concept_KO_master_shipwrights_desc: "$tr_supremacy_master_shipwrights_desc$\n\n§L$tr_supremacy_master_shipwrights_delayed$§!"
+ KONavalSuprem.2.name: "Oath of the Grand Fleet"
+ KONavalSuprem.2.desc: "Our engineers report that the time has come to expand our naval ambitions beyond their current bounds. With our infrastructure now capable of sustaining far greater power demands, the design bureaus have drawn up the first credible schematics for warships of unprecedented size and endurance. These vessels - true floating fortresses - will project our will across the stars, their massive hulls carrying firepower enough to break any blockade or shatter any fleet that dares oppose us.\n\nThe admiralty is already debating hull configurations, armament patterns, and deployment strategies, each eager to be the first to command one of these great warships. Our shipwrights have begun preliminary work, confident that with the resources and knowledge now at our disposal, the age of the battleship is no longer a dream, but an inevitability."
+ KONavalSuprem.2.a: "Make it so"

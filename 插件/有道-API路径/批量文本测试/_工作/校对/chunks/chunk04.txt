@@ -1,0 +1,455 @@
+@@ ID 342 | mod_adastra_reverse_engineering
+[原文]
+Artifact Reverse-Engineering
+[现译]
+工件逆向工程
+
+@@ ID 343 | mod_adastra_reverse_engineering_desc
+[原文]
+Our best minds disassemble fragments of a technology that should not exist.
+[现译]
+我们最聪明的头脑会分解一种不应该存在的技术的碎片。
+
+@@ ID 344 | adastra_ufo_panic
+[原文]
+Panic in the Skies
+[现译]
+空中的恐慌
+
+@@ ID 345 | adastra_ufo_panic_desc
+[原文]
+They are up there. Everyone knows it; no one knows what they want.
+[现译]
+他们在上面。每个人都知道；没有人知道自己想要什么。
+
+@@ ID 346 | mod_adastra_ufo_panic
+[原文]
+Panic in the Skies
+[现译]
+空中的恐慌
+
+@@ ID 347 | mod_adastra_ufo_panic_desc
+[原文]
+They are up there. Everyone knows it; no one knows what they want.
+[现译]
+他们在上面。每个人都知道；没有人知道自己想要什么。
+
+@@ ID 348 | adastra_sky_fervor
+[原文]
+Fervor of the Sky
+[现译]
+天空的狂热
+
+@@ ID 349 | adastra_sky_fervor_desc
+[原文]
+The revelation that we are not alone has united the population around a common dream: joining them.
+[现译]
+我们并不孤单的启示使人们围绕着一个共同的梦想团结起来：加入他们。
+
+@@ ID 350 | mod_adastra_sky_fervor
+[原文]
+Fervor of the Sky
+[现译]
+天空的狂热
+
+@@ ID 351 | mod_adastra_sky_fervor_desc
+[原文]
+The revelation that we are not alone has united the population.
+[现译]
+我们并不孤单这一启示使人们团结起来。
+
+@@ ID 352 | adastra_stellar_dawn
+[原文]
+Stellar Dawn
+[现译]
+的黎明
+
+@@ ID 353 | adastra_stellar_dawn_desc
+[原文]
+An entire generation looked up at the same moment. Nothing seems impossible anymore.
+[现译]
+整整一代人同时抬起头来。没有什么是不可能的。
+
+@@ ID 354 | mod_adastra_stellar_dawn
+[原文]
+Stellar Dawn
+[现译]
+的黎明
+
+@@ ID 355 | mod_adastra_stellar_dawn_desc
+[原文]
+An entire generation looked up at the same moment.
+[现译]
+整整一代人同时抬起头来。
+
+@@ ID 356 | situation_adastra_ascension
+[原文]
+Beyond the Stars
+[现译]
+星之彼岸
+
+@@ ID 357 | situation_adastra_ascension_type
+[原文]
+Beyond the Stars
+[现译]
+星之彼岸
+
+@@ ID 358 | situation_adastra_ascension_desc
+[原文]
+Our civilization climbs, one by one, the steps that separate its cradle from the stars. Each age brings its knowledge, its tools - and its trials. At the top of this ascent: the equations of faster-than-light travel.\n\n§YHistorical ages§! advance through research: each of their twenty-five period technologies fills one point. §YThe space program§! advances through both its listed foundation technologies and one concrete action.\n\n§HSpace sequence§!\n§Y225-250§!: the space age advances with its §Yinstruments§!: the first discoveries come from the laboratories, the next wave requires a §Yradio telescope§!, the last ones a §Yspace telescope§!.\n§Y250§!: complete First Suborbital Launch, First Satellite, Crewed Flight, First Lunar Landing §Y(only if our system has a moon)§!, then Deep Probe.\n§Y275§!: research Construction and Colonization, launch Exploration, then survey the home system.\n§Y300§!: research the construction foundations and commission a Constructor.\n§Y325§!: research Starbase Construction and build the home outpost.\n§Y350§!: research the orbital foundations, build a mining or research station, upgrade the base into a §Ystarport§! (two modules, one building) and raise a first §Ydefense platform§!.\n§Y375§!: launch the Hyperspace Program and research Hyperdrive.\n\n§HThe ascent has three acts.§!\n§YThe ground§! (Stone to Iron): survive, settle, build.\n§YThe world§! (Late Medieval to Industrial): a world that grows, and production that costs.\n§YThe sky§! (Machine to emergence): look, launch, reach.
+[现译]
+我们的文明一步一步地往上爬，把它的摇篮和星星分开。每个时代都带来了自己的知识、工具和考验。在这个上升过程的顶端：超光速旅行的方程式。\n\n§Y历史时代§!通过研究推进：25个时期的技术每一个都可以填充1点。§Y太空计划§!通过其列出的基础技术和一项具体行动取得进展。\n\n§H太空序列§!\n§Y225-250§!：太空时代的进步伴随着它的§Y仪器§!：第一批发现来自实验室，下一波需要§Y射电望远镜§!，最后一批需要§Y太空望远镜§!。\n§Y250§!：完成第一次亚轨道发射、第一颗卫星、载人飞行、第一次登月§Y（前提是我们的系统有月球）§!，然后进行深度探测。\n§Y275§!：研究建造和殖民，进行探索，然后调查家园系统。\n§Y300§!：研究建筑地基，委托建造师\n§Y325§!：研究星基建造，建造家园前哨\n§Y350§!：研究轨道基础，建造采矿或研究站，将基地升级为§Y星港§!（两个模块，一个建筑），并建造第一个§Y防御平台§!。\n§Y375§!：启动超空间计划，研究超空间引擎。\n\n§H攀登有三幕§!\n§Y地面§!（石转铁）：生存、定居、建造\n§Y世界§!（中世纪晚期到工业时代）：一个不断发展的世界，一个生产成本很高的世界。\n§Y向天空§!（机器到紧急状态）：看、发射、够到
+
+@@ ID 359 | situation_adastra_ascension_monthly_change_tooltip
+[原文]
+Progress has no monthly gain. Historical period technologies add one point each. In the space program, foundation technologies and the stated player action share each twenty-five-point stage; the final action never becomes optional.
+[现译]
+进度没有月收益历史时期的技术各加一分。在太空计划中，基础技术和规定的玩家动作共享每个25点阶段；最终行动永远不会成为可选择的。
+
+@@ ID 360 | adastra_stage_stone_age
+[原文]
+$stone_age$
+[现译]
+$stone_age$
+
+@@ ID 361 | adastra_stage_stone_age_desc
+[原文]
+$stone_age_desc$
+[现译]
+$stone_age_desc$
+
+@@ ID 362 | adastra_stage_bronze_age
+[原文]
+$bronze_age$
+[现译]
+$bronze_age$
+
+@@ ID 363 | adastra_stage_iron_age
+[原文]
+$iron_age$
+[现译]
+$iron_age$
+
+@@ ID 364 | adastra_stage_late_medieval_age
+[原文]
+$late_medieval_age$
+[现译]
+$late_medieval_age$
+
+@@ ID 365 | adastra_stage_renaissance_age
+[原文]
+$renaissance_age$
+[现译]
+$renaissance_age$
+
+@@ ID 366 | adastra_stage_steam_age
+[原文]
+$steam_age$
+[现译]
+$steam_age$
+
+@@ ID 367 | adastra_stage_industrial_age
+[原文]
+$industrial_age$
+[现译]
+$industrial_age$
+
+@@ ID 368 | adastra_stage_machine_age
+[原文]
+$machine_age$
+[现译]
+$machine_age$
+
+@@ ID 369 | adastra_stage_atomic_age
+[原文]
+$atomic_age$
+[现译]
+$atomic_age$
+
+@@ ID 370 | adastra_stage_early_space_age
+[原文]
+$early_space_age$
+[现译]
+$early_space_age$
+
+@@ ID 371 | adastra_stage_early_space_age_desc
+[原文]
+Research all twenty-five Early Space Age technologies to complete scientific preparation for the first launch.
+[现译]
+研究全部25项早期太空时代技术，完成首次发射的科学准备。
+
+@@ ID 372 | adastra_stage_first_launch
+[原文]
+First Launch
+[现译]
+第一次启动
+
+@@ ID 373 | adastra_stage_first_launch_desc
+[原文]
+Early Space Age research is complete. From the capital, complete §YFirst Suborbital Launch§!, §YFirst Satellite§!, §YCrewed Flight§!, then §YDeep Probe§! to open the Space Exploration Program. Each success unlocks the next milestone.
+[现译]
+早期太空时代研究完成从京城出发，完成§Y首次亚轨道发射§!、§Y第一颗卫星§!、§Y载人飞行§!、§Y深探§!，开启太空探索计划。每次成功都会开启下一个里程碑。
+
+@@ ID 374 | adastra.79.name
+[原文]
+The Countdown Begins
+[现译]
+倒计时开始
+
+@@ ID 375 | adastra.79.desc
+[原文]
+The instruments are ready, the rocket is fuelled, and our preparations are complete. The next steps cannot be researched: they must be flown.\n\nSelect [Root.Capital.GetName] and complete §YFirst Suborbital Launch§!, §YFirst Satellite§!, §YCrewed Flight§!, then §YDeep Probe§!. Each success unlocks the next decision.
+[现译]
+仪器准备好了，火箭加满了燃料，我们的准备工作已经完成了。接下来的步骤无法研究：它们必须飞行。\n\n选择[Root.Capital.GetName]，完成§Y首次亚轨道发射§!、§Y第一颗卫星§!、§Y载人飞行§!、§Y深探§!。每次成功都会解锁下一个决定。
+
+@@ ID 376 | adastra.79.a
+[原文]
+Begin the countdown.
+[现译]
+开始倒计时
+
+@@ ID 377 | adastra.79.a.tooltip
+[原文]
+Complete the four orbital milestones to open the Space Exploration Program.
+[现译]
+完成四个轨道里程碑，开启太空探索计划。
+
+@@ ID 378 | approach_adastra_tradition
+[原文]
+Careful Continuity
+[现译]
+仔细的连续性
+
+@@ ID 379 | approach_adastra_tradition_desc
+[原文]
+Let society evolve at its own pace, preserving the established order. Progress is slower, but the people are happy and stable.
+[现译]
+让社会按照自己的节奏发展，保持既定的秩序。虽然进步慢了一些，但是人民是幸福稳定的。
+
+@@ ID 380 | approach_adastra_forced_march
+[原文]
+Forced March
+[现译]
+迫使3月
+
+@@ ID 381 | approach_adastra_forced_march_desc
+[原文]
+Push the civilization forward, whatever the cost to the people. Progress is much faster, at the price of happiness and stability.
+[现译]
+不惜一切代价，推动文明向前发展。进步要快得多，但代价是幸福和稳定。
+
+@@ ID 382 | approach_adastra_skywatchers
+[原文]
+Eyes on the Sky
+[现译]
+天空之眼
+
+@@ ID 383 | approach_adastra_skywatchers_desc
+[原文]
+Devote our best minds to unraveling the mysteries of the world - and the sky. Research and progress accelerate, but the elites neglect national cohesion.
+[现译]
+用我们最好的头脑来解开世界和天空的奥秘。研究和进步加快了，但精英们忽视了民族凝聚力。
+
+@@ ID 384 | adastra_progress_forced_march
+[原文]
+Forced March
+[现译]
+迫使3月
+
+@@ ID 385 | adastra_progress_skywatchers
+[原文]
+Eyes on the Sky
+[现译]
+天空之眼
+
+@@ ID 386 | adastra_progress_unity
+[原文]
+United Society
+[现译]
+美国社会
+
+@@ ID 387 | adastra_progress_research
+[原文]
+Flourishing Research
+[现译]
+蓬勃发展的研究
+
+@@ ID 388 | adastra.1.name
+[原文]
+Ad Astra
+[现译]
+广告阿斯特拉
+
+@@ ID 389 | adastra.1.desc
+[原文]
+Our story begins here, on [Root.Capital.GetName], the only world our species has ever known. The stars shine overhead, indifferent, and none of us has ever touched them.\n\nAt which age of our long march toward the sky does this chronicle begin?
+[现译]
+我们的故事从这里开始，在[Root.Capital.GetName]上，我们唯一知道的世界。星星在头顶上闪烁，无动于衷，我们谁也不曾触碰过它们。\n\n我们向天空的长征，从什么时候开始？
+
+@@ ID 390 | adastra.1.a
+[原文]
+$stone_age$
+[现译]
+$stone_age$
+
+@@ ID 391 | adastra.1.a.tooltip
+[原文]
+The ultimate challenge. §RMaximum penalties§! (£research£ research -90%, £pops£ production -70%, £unity£ unity -80%) and population reduced by 75%.\nThe entire history of the civilization remains to be written.
+[现译]
+终极挑战。§R惩罚上限§!(£research£科研-90%，£pops£生产-70%，£unity£团结-80%)，人口减少75%。\n整个文明的历史还有待书写。
+
+@@ ID 392 | adastra.1.b
+[原文]
+$bronze_age$
+[现译]
+$bronze_age$
+
+@@ ID 393 | adastra.1.b.tooltip
+[原文]
+§RExtreme penalties§! (£research£ research -85%, £pops£ production -65%, £unity£ unity -75%) and population reduced by 75%.
+[现译]
+§R极限惩罚§!(£research£科研-85%，£pops£产量-65%，£unity£统一性-75%)，人口减少75%
+
+@@ ID 394 | adastra.1.c
+[原文]
+$iron_age$
+[现译]
+$iron_age$
+
+@@ ID 395 | adastra.1.c.tooltip
+[原文]
+§RExtreme penalties§! (£research£ research -80%, £pops£ production -60%, £unity£ unity -70%) and population reduced by 75%.
+[现译]
+§R极刑罚§!(£research£科研-80%，£pops£生产-60%，£unity£统一性-70%)，人口减少75%
+
+@@ ID 396 | adastra.1.d
+[原文]
+$late_medieval_age$
+[现译]
+$late_medieval_age$
+
+@@ ID 397 | adastra.1.d.tooltip
+[原文]
+§RVery heavy penalties§! (£research£ research -75%, £pops£ production -55%, £unity£ unity -65%) and population reduced by 65%.
+[现译]
+§R极重惩罚§!(£research£科研-75%，£pops£生产-55%，£unity£统一性-65%)，人口减少65%。
+
+@@ ID 398 | adastra.1.e
+[原文]
+$renaissance_age$
+[现译]
+$renaissance_age$
+
+@@ ID 399 | adastra.1.e.tooltip
+[原文]
+§RVery heavy penalties§! (£research£ research -70%, £pops£ production -50%, £unity£ unity -55%) and population reduced by 65%.\nUnlocks: organized science (laboratories).
+[现译]
+§R非常重惩罚§!(£research£科研-70%，£pops£生产-50%，£unity£统一性-55%)，人口减少65%。\n解锁：组织科学（实验室）
+
+@@ ID 400 | adastra.1.f
+[原文]
+$steam_age$
+[现译]
+$steam_age$
+
+@@ ID 401 | adastra.1.f.tooltip
+[原文]
+§RHeavy penalties§! (£research£ research -60%, £pops£ production -45%, £unity£ unity -45%) and population reduced by 50%.\nUnlocks: basic industry.
+[现译]
+§R重型惩罚§!(£research£科研-60%，£pops£生产-45%，£unity£团结-45%)，人口减少50%\n解锁：基础工业。
+
+@@ ID 402 | adastra.1.g
+[原文]
+$industrial_age$
+[现译]
+$industrial_age$
+
+@@ ID 403 | adastra.1.g.tooltip
+[原文]
+§RStrong penalties§! (£research£ research -50%, £pops£ production -40%, £unity£ unity -40%) and population reduced by 40%.\nUnlocks: mechanized mining, industrial farming, mass armies.
+[现译]
+§R强惩罚§!(£research£科研-50%，£pops£生产-40%，£unity£团结-40%)，人口减少40%\n解锁：机械化采矿、工业化农业、大规模军队
+
+@@ ID 404 | adastra.1.h
+[原文]
+$machine_age$
+[现译]
+$machine_age$
+
+@@ ID 405 | adastra.1.h.tooltip
+[原文]
+§RModerate penalties§! (£research£ research -40%, £pops£ production -30%, £unity£ unity -30%) and population reduced by 25%.\nUnlocks: power plants, planetary government, modern medicine.
+[现译]
+§R中等惩罚§!(£research£科研-40%，£pops£生产-30%，£unity£团结-30%)，人口减少25%\n解锁：发电厂、星球政府、现代医学。
+
+@@ ID 406 | adastra.1.i
+[原文]
+$atomic_age$
+[现译]
+$atomic_age$
+
+@@ ID 407 | adastra.1.i.tooltip
+[原文]
+§RLimited penalties§! (£research£ research -25%, £pops£ production -20%, £unity£ unity -20%) and population reduced by 15%.\nUnlocks: nuclear fission, missiles, radar, lasers, mass media, planetary defenses.
+[现译]
+§R限定惩罚§!(£research£科研-25%，£pops£生产-20%，£unity£团结-20%)，人口减少15%\n解锁：核裂变、导弹、雷达、激光、大众传媒、行星防御。
+
+@@ ID 408 | adastra.1.j
+[原文]
+$early_space_age$
+[现译]
+$early_space_age$
+
+@@ ID 409 | adastra.1.j.tooltip
+[原文]
+§RLight penalties§! (£research£ research -10%, £pops£ production -10%, £unity£ unity -10%) and population reduced by 5%.\nUnlocks: every starting technology except the §HHyperspace Drive§!.
+[现译]
+§R轻型惩罚§!（£research£科研-10%，£pops£生产-10%，£unity£团结-10%）和人口减少5%\n解锁：除§H超空间驱动器§!外的所有初始科技。
+
+@@ ID 410 | adastra.4.name
+[原文]
+Beyond the Stars
+[现译]
+星之彼岸
+
+@@ ID 411 | adastra.4.desc
+[原文]
+The sky of [Root.Capital.GetName] has only ever been crossed by birds and clouds. Up there, the void stretches, vast and silent - even our own orbit is foreign to us.\n\nThe situation §YBeyond the Stars§! now tracks our progress in the situation log. Each age we cross will lighten our burdens and bring the knowledge of its time, until the day the equations of faster-than-light travel are within our reach.\n\nNote: the tutorial has been disabled, as its advice assumes an established spacefaring empire.
+[现译]
+[Root.Capital.GetName]的天空，从未有过飞鸟和云彩。在那里，虚空延伸，广阔而寂静——甚至我们自己的轨道对我们来说都是陌生的。\n\n情境§Y星辰之外§!现在会在情境日志中记录我们的进展。我们跨越的每一个时代都将减轻我们的负担，并带来那个时代的知识，直到有一天，超光速旅行的方程式触手可及。\n\n注意：该教程已关闭，因为它的建议是假设一个已建立的航天帝国。
+
+@@ ID 412 | adastra.93.name
+[原文]
+A New Star on the Charts
+[现译]
+排行榜上的新星
+
+@@ ID 413 | adastra.93.desc
+[原文]
+After months of patient observation, a faint point has settled into a fixed path on our charts. It is no wanderer, no instrument error: §Y[event_target:adastra_astronomy_target.GetName]§!, one star system within optical range, has entered our sky.\n\nWe know only its star for now. Its worlds and resources remain hidden in the dark.
+[现译]
+经过几个月的耐心观察，一个模糊的点已经在我们的图表上形成了一条固定的路径。它不是漫游者，也不是仪器错误：§Y[event_target:adastra_astronomy_target.GetName]§!，一颗光学范围内的恒星系统，已经进入了我们的天空。\n\n目前只知道它的恒星。它的世界和资源仍然隐藏在黑暗中。
+
+@@ ID 414 | adastra.93.a
+[原文]
+Mark it on every map.
+[现译]
+在每张地图上标记。
+
+@@ ID 415 | adastra.93.a.tooltip
+[原文]
+Reveals the star of §Y[event_target:adastra_astronomy_target.GetName]§!, but not its planets or resources.
+[现译]
+显示§Y[event_target:adastra_astronomy_target.GetName]§!的恒星，但不显示其行星和资源。
+
+@@ ID 416 | adastra.94.name
+[原文]
+A Signal Given a Place
+[现译]
+给一个地方的信号
+
+@@ ID 417 | adastra.94.desc
+[原文]
+After a long listening campaign, our radio arrays have isolated one distant source and fixed it against the sky: §Y[event_target:adastra_astronomy_target.GetName]§!. Its radio signature tells us more about its stellar environment than optical instruments could, but the worlds around it remain unresolved and its resources unknown.
+[现译]
+经过长时间的监听活动，我们的无线电阵列已经隔离了一个遥远的信号源，并将其固定在天空中：§Y[event_target:adastra_astronomy_target.GetName]§!。它的无线电信号比光学仪器能告诉我们更多关于它的恒星环境的信息，但它周围的世界仍然没有得到解决，它的资源也未知。

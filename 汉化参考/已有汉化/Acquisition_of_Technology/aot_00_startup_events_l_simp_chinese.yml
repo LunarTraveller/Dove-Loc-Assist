@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ aot_startup.9999.name: "MOD更新警告"
+ aot_startup.9999.desc: "你好！很不幸检测到了一个错误的mod配置。这意味着你正使用着不兼容的ACOT版本，或者正用新版AOT游玩旧存档。"
+ aot_startup.9999.a: "那么现在怎么办？"
+ aot_startup.9999.a1.response: "您正在使用的ACOT版本与此mod不兼容。因此，要么将ACOT降级到旧版本，要么从您的mod列表中删除AOT，直到它正确更新为止。"
+ aot_startup.9999.a2.response: "AOT（技术之握）mod刚刚进行了重大更新，你需要重新开始游戏，否则可能会遇到问题。"
+ aot_startup.9999.e: "我知道了，结束这把游戏吧。"
+ aot_startup.9999.e.tooltip: "你赢得了游戏，结束。"
+ aot_startup.9999.e.response: "好，非常好。拿好你的胜利。现在，抛弃这个存档，开个新的吧。"
+ aot_startup.9999.f: "我希望保持无知，就让我玩这个损坏的档。"
+ aot_startup.9999.f.tooltip: "您将继续进行游戏并自行承担风险，包括由此可能引起的所有问题。"
+ aot_startup.9999.f.response: "你大可以继续玩这个被上帝抛弃的游戏，但当发生一些奇奇怪怪的事时，别感到沮丧！\n\n§R你已经被警告过了！§!"

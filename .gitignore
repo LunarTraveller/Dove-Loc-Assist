@@ -1,0 +1,13 @@
+# 本机临时文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+~$*
+
+# 避免误提交本机凭据
+.env
+.env.*
+.credentials*
+*.pem
+*.key

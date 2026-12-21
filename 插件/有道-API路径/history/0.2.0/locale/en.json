@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Youdao translation",
+    "description": "Adds youdao_draft for text drafts plus youdao_file_upload, youdao_file_status and youdao_file_download for batch document translation. Text drafts protect color codes, variables, icon references and other markup. Document uploads use English to Simplified Chinese, domain=4 (games), without LLM translation, and keep a resumable task record for polling and downloads. Credentials are read from the local DSH credential record youdao-draft/default. All results are unproofread machine translation and must be checked against project rules before delivery."
+  }
+}

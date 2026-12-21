@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ KO_SmallWorldAfterall: "Small World Afterall"
+ KO_SmallWorldAfterall_desc: "§RWARNING: Potentially Challenging Origin§!\n\nThis civilization arose on a tiny, dense world whose immense gravity pressed upon every aspect of life. Over countless generations, its inhabitants adapted to the strain, becoming resilient and enduring beyond what lighter worlds could ever produce."
+ KO_SmallWorldAfterall_effects: "- $HOMEWORLD$$TABBED_NEW_LINE$- Size: £planetsize£ 12 with §IRare Planetary Features§!$TABBED_NEW_LINE$- Planet Modifier: ['concept_KO_SmallWorldAfterall_planetmod']\n- $SPECIES_TRAITS$ ['concept_KO_robust']\n\n§RPenalties:§!$TABBED_NEW_LINE$- Home Cluster:$TABBED_NEW_LINE$$t$- §YHabitable Worlds§!: Are NOT Spawned"
+ concept_KO_SmallWorldAfterall_planetmod: "$KO_SmallWorldAfterall_planetmod$"
+ concept_KO_SmallWorldAfterall_planetmod_desc: "- $mod_planet_miners_minerals_produces_add$: §G+1§!\n- $mod_planet_metallurgists_alloys_produces_add$: §G+1§!\n- £engineering£ Engineering Research from Jobs: §G+15%§!\n- Planetary Infrastructure Cost: §R+10%§!\n- Planetary Building Speed: §R-10%§!\n- Habitability: §R-20%§!\n\n§L$KO_SmallWorldAfterall_planetmod_desc$§!"
+ concept_KO_robust: "$trait_robust$"
+ concept_KO_robust_desc: "- §G+30%§! Habitability\n- §G+5%§! Job Efficiency\n- §G+50§! Years Leader Lifespan\n\n§L$trait_robust_desc$§!"
+ KO_SmallWorldAfterall_planetmod: "Dense World"
+ KO_SmallWorldAfterall_planetmod_desc: "A small but heavy rock with a gravity far greater than its size suggests. Its dense metal core and compressed terrain make every structure a feat of endurance. What it lacks in comfort, it repays in material strength and resource potential."

@@ -1,0 +1,13 @@
+﻿l_simp_chinese:
+ AAA_organic_remains: "有机遗骸"
+ AAA_organic_remains_desc_short: "一罐来自[fromfrom.Planet.GetName]且保存完好的普莱西人组织。"
+ AAA_organic_remains_desc_details: "这份组织是在一座普莱西人的克隆设施中寻获的，其据信是出自于他们物种中的一员。"
+ AAA_plexian_star_chart: "普莱西人星图"
+ AAA_plexian_star_chart_desc_short: "一份来自900万年前的星图，记录着普莱西蜂群的硏究站点网络的信息。"
+ AAA_plexian_star_chart_desc_details: "普莱西安人为这幅图像所展示的星座进行了命名，尽管星座本身早已不复存在，但这一行为向我们展示了普莱西安的自主子个体被赋予了何种程度的个性。"
+ AAA_plexian_tombstone: "普莱西人墓碑"
+ AAA_plexian_tombstone_desc_short: "一座发现于[fromfrom.Planet.GetName]的无铭墓碑。"
+ AAA_plexian_tombstone_desc_details: "这块岩石标示着一名值得尊敬的普莱西自律子个体长眠于此。据推测，他在[fromfrom.Planet.GetName]脱离泛星系集体后仍存活了数年。"
+ AAA_lartian_database: "数据方块"
+ AAA_lartian_database_desc_short: "一台高度压缩的数据存储设备"
+ AAA_lartian_database_desc_details: "这个数据方块曾在一台千年以前的战列巡航舰上用于信息存储。其加密方式高度复杂，当然，也有可能是数据损坏了。"

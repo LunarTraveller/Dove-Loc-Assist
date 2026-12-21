@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ mem_ancient_graveyard_category:0 "奇怪的图案"
+ mem_ancient_graveyard_category_desc:0 "我们的探测器在星球表面的山谷上采集到了奇怪的读数。山谷中似乎布满了以网格状排列的小型金属尖刺，然而其体积之小令我们难以在轨道上观察。我们应该凑近一些以仔细检查它们。"
+ mem_ancient_graveyard.1.name:0 "北邙垒垒"
+ mem_ancient_graveyard.1.desc:0 "我们的调查小组发现当地有数十亿支能量步枪枪口朝上地点缀在山谷中，每支枪的枪口上都挂着一个像是外星风格的头盔面甲的东西。这似乎是在一场早已被遗忘的战争中牺牲的无数士兵的安息之地。这里因近似真空的环境而保存得很好，我们的科学家对于那些独特的武器设计也有些兴趣。不过，我们对当地及其周边地区地下的深层扫描并没有发现更多东西，看来我们永远都无从得知在万古之前于此地发生的事实了。"
+ mem_ancient_graveyard.2.name:0 "假阳性反应"
+ mem_ancient_graveyard.2.desc:0 "看来，这个奇怪的图案只不过是一个没有校准的传感器引起的回声而已。我们的调查小组没能在下面发现任何东西，传感器的再次扫描也无法复现刚才的结果。"
+ mem_ancient_graveyard.1.default:0 "让他们安息吧。"
+ mem_ancient_graveyard.1.xenophobe:0 "又一堆死去的外星人，不是吧？"
+ mem_ancient_graveyard.2.dissapointing:0 "令人失望。"

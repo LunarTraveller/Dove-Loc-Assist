@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "domain": "4",
+  "langFrom": "en",
+  "langTo": "zh-CHS",
+  "createdAt": "2026-12-20T06:27:28.461Z",
+  "updatedAt": "2026-12-20T06:27:51.339Z",
+  "outputDir": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\pilot\\task-01",
+  "revision": 9,
+  "skipped": [],
+  "items": [
+    {
+      "index": 1,
+      "sourcePath": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\pilot\\adastra_pilot.xlsx",
+      "fileName": "adastra_pilot.xlsx",
+      "fileType": "xlsx",
+      "downloadFileType": "xlsx",
+      "sizeBytes": 6998,
+      "encodedChars": 9332,
+      "resultName": "adastra_pilot.zh-CHS.xlsx",
+      "uploadState": "uploaded",
+      "flownumber": "F55BDC2768624B71BE501A103F53AE7E",
+      "status": 4,
+      "statusString": "已完成",
+      "pageCount": 3,
+      "uploadError": null,
+      "queryError": null,
+      "downloadError": null,
+      "resultPath": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\pilot\\task-01\\adastra_pilot.zh-CHS.xlsx",
+      "resultBytes": 8474,
+      "resultSha256": "1199e6c922220bc6a3dc97cdbde04d5c3616b82da6bbb36bd207fe96d2389006",
+      "uploadedAt": "2026-12-20T06:27:29.243Z",
+      "downloadedAt": "2026-12-20T06:27:51.339Z"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "domain": "4",
+  "langFrom": "en",
+  "langTo": "zh-CHS",
+  "createdAt": "2026-12-20T06:29:17.338Z",
+  "updatedAt": "2026-12-20T06:29:45.654Z",
+  "outputDir": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\task-full-01",
+  "revision": 12,
+  "skipped": [],
+  "items": [
+    {
+      "index": 1,
+      "sourcePath": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\adastra_l_english.xlsx",
+      "fileName": "adastra_l_english.xlsx",
+      "fileType": "xlsx",
+      "downloadFileType": "xlsx",
+      "sizeBytes": 40102,
+      "encodedChars": 53472,
+      "resultName": "adastra_l_english.zh-CHS.xlsx",
+      "uploadState": "uploaded",
+      "flownumber": "E601CABE011240A1B9423846602A56B9",
+      "status": 4,
+      "statusString": "已完成",
+      "pageCount": 34,
+      "uploadError": null,
+      "queryError": null,
+      "downloadError": null,
+      "resultPath": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\task-full-01\\adastra_l_english.zh-CHS.xlsx",
+      "resultBytes": 42959,
+      "resultSha256": "81640a36eb43aa575cb88d641a034c56dea33ff58a3f64a21e210b2940633df1",
+      "uploadedAt": "2026-12-20T06:29:17.702Z",
+      "downloadedAt": "2026-12-20T06:29:45.653Z"
+    }
+  ]
+}

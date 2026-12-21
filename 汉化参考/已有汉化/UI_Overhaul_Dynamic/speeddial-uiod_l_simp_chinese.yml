@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ speeddial_uiod_hover: "点击并保持鼠标打开§HSpeedDial§!"
+ speeddial_title_extend_trader_tooltip: "展开§H商人城邦§!列表"
+ speeddial_title_retract_trader_tooltip: "收起§H商人城邦§!列表"
+ speeddial_title_extend_marauder_tooltip: "展开§H掠夺者帝国§!列表"
+ speeddial_title_retract_marauder_tooltip: "收起§H掠夺者帝国§!列表"
+ speeddial_button_contact_salvager_tooltip: "联系§H打捞者城邦§!"
+ speeddial_button_contact_shroudwalker_tooltip: "联系§H虚境行者城邦§!"
+ shroud_cooldown_2: "$shroud_cooldown$"
+ shroud_precog_cooldown_2: "$shroud_cooldown$"
+ speeddial_button_contact_mindwarden_tooltip: "联系§H灵督城邦§!"
+ speeddial_button_contact_mercenary_enclave_tooltip: "联系§H佣兵城邦§!"

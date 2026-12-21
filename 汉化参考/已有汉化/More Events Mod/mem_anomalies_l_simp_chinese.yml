@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+ mem_long_structure_category:0 "长条构造"
+ mem_long_structure_category_desc:0 "扫描仪在[Planet.GetName]表面探测到成簇的人造材料。看来，有人曾在[Planet.GetName]表面建造了某种用途不明的设施，其外形是一条笔直的长线。"
+ mem_anomalies.1.name:0 "你所有转动的纪念碑"
+ mem_anomalies.1.desc:0 "尽管该结构似乎可以抵御辐射和小行星撞击等环境危害，我们的科学家进入其中却毫无困难。\n\n[Leader.GetName]在里面的所见颇为不寻常。该结构似乎容纳着一长串简单的机械齿轮，它们彼此相连，逐级降低每个齿轮的转速，另有一个动力源驱动着第一个齿轮。在逐一记录每个齿轮之前，很难估算确切的减速比，但我们的星系很可能在最后一个齿轮开始转动之前就不复存在了。\n\n是谁又为何建造了它，仍是一个谜。"
+ mem_anomalies.1.b:0 "拆毁这座复合设施"
+ mem_anomalies.1.c:0 "时间的本质便是如此。"

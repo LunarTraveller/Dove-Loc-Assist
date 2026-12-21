@@ -1,0 +1,791 @@
+@@ ID 210 | adastra.5.a
+[原文]
+A balanced pace. (recommended)
+[现译]
+平衡的步伐。(推荐)
+
+@@ ID 211 | adastra.5.a.tooltip
+[原文]
+§YNormal§! ascension speed - the mod's original pace.
+[现译]
+§Y普通§!提升速度- mod的原始速度。
+
+@@ ID 212 | adastra.5.b
+[原文]
+History accelerates.
+[现译]
+历史加速。
+
+@@ ID 213 | adastra.5.b.tooltip
+[原文]
+§YFast§! ascent: §G+50%§! research speed.
+[现译]
+§Y快速§!上升：§G+50%§!研究速度
+
+@@ ID 214 | adastra.5.c
+[原文]
+Let us take the time to live each age.
+[现译]
+让我们从容地度过每一个时代。
+
+@@ ID 215 | adastra.5.c.tooltip
+[原文]
+§YSlow§! ascent: §R-33%§! research speed.
+[现译]
+§Y减速§!上升：§R-33%§!研究速度
+
+@@ ID 216 | adastra.5.d
+[原文]
+Let every age be an era of its own.
+[现译]
+让每个时代都成为它自己的时代。
+
+@@ ID 217 | adastra.5.d.tooltip
+[原文]
+§YVery slow§! ascent: §R-50%§! research speed. For the longest campaigns.
+[现译]
+§Y非常缓慢的§!上升：§R-50%§!的研究速度对于最长的战役。
+
+@@ ID 218 | adastra_progress_speed_fast
+[原文]
+Pace: accelerated history
+[现译]
+步伐：加速历史
+
+@@ ID 219 | adastra_progress_speed_slow
+[原文]
+Pace: slow ascent
+[现译]
+步伐：缓慢上升
+
+@@ ID 220 | adastra_progress_speed_veryslow
+[原文]
+Pace: very slow ascent
+[现译]
+步伐：非常缓慢的上升
+
+@@ ID 221 | decision_adastra_campaign_harvest
+[原文]
+Great Harvests
+[现译]
+大丰收
+
+@@ ID 222 | decision_adastra_campaign_harvest_desc
+[原文]
+Mobilise the countryside to take everything the land can give. The granaries will fill - but nobody can be in the fields and down the mine on the same day. §YOne campaign at a time.§!
+[现译]
+动员农村，夺取土地所能给予的一切。粮仓会被填满——但没有人能在同一天既在地里又在矿里。§Y一次只能参加一个战役。§!
+
+@@ ID 223 | decision_adastra_campaign_mining_desc
+[原文]
+Open galleries and quarries at forced pace. Stone and metal will pour in - and the fields will be left half worked. §YOne campaign at a time.§!
+[现译]
+强行开放画廊和采石场。石头和金属将倾泻而入，田地将只剩下一半的工作。§Y一次只能参加一个战役。§!
+
+@@ ID 224 | decision_adastra_campaign_mining
+[原文]
+Great Mining Levy
+[现译]
+采矿巨税
+
+@@ ID 225 | decision_adastra_campaign_fuel
+[原文]
+Wood, Coal and Peat
+[现译]
+木材、煤和泥炭
+
+@@ ID 226 | decision_adastra_campaign_fuel_desc
+[原文]
+Burn whatever the land offers to feed machines and hearths. £energy£ Energy will flow - at the cost of the forests, the lungs, and the hands taken from everything else. §YOne campaign at a time.§!
+[现译]
+燃烧土地提供的任何东西来喂养机器和壁炉。£energy£能量将会流动——以森林为代价，以肺部为代价，以双手为代价。§Y一次只能参加一个战役。§!
+
+@@ ID 227 | decision_adastra_campaign_industry
+[原文]
+Forced Cadences
+[现译]
+强迫观
+
+@@ ID 228 | decision_adastra_campaign_industry_desc
+[原文]
+Longer days, faster lines. £consumer_goods£ Goods will leave the workshops - while the grain runs short and the anger rises. §YOne campaign at a time.§!
+[现译]
+更长的工作时间，更快的队伍。£consumer_goods£货物将离开车间-当粮食短缺和愤怒上升。§Y一次只能参加一个战役。§!
+
+@@ ID 229 | adastra_campaign_harvest
+[原文]
+Great Harvests
+[现译]
+大丰收
+
+@@ ID 230 | adastra_campaign_harvest_desc
+[原文]
+£food£ Food +40%; £minerals£ minerals -25%, £consumer_goods£ goods -25%, growth -10%. Hands in the fields are hands missing everywhere else.
+[现译]
+£food£食品+40%；£minerals£矿物-25%，£consumer_goods£货物-25%，增长率-10%田野里的手是到处都缺少的手。
+
+@@ ID 231 | adastra_campaign_mining
+[原文]
+Great Mining Levy
+[现译]
+采矿巨税
+
+@@ ID 232 | adastra_campaign_mining_desc
+[原文]
+£minerals£ Minerals +40%; £food£ food -25%, £energy£ energy -15%, happiness -10%, stability -5.
+[现译]
+£minerals£矿物+40%；£food£食物-25%，£energy£能量-15%，幸福度-10%，稳定性-5。
+
+@@ ID 233 | adastra_campaign_fuel
+[原文]
+Wood, Coal and Peat
+[现译]
+木材、煤和泥炭
+
+@@ ID 234 | adastra_campaign_fuel_desc
+[原文]
+£energy£ Energy +40%; £minerals£ minerals -25%, £food£ food -15%, happiness -10%.
+[现译]
+£energy£能量+40%；£minerals£矿物-25%，£food£食物-15%，幸福度-10%
+
+@@ ID 235 | adastra_campaign_industry
+[原文]
+Forced Cadences
+[现译]
+强迫观
+
+@@ ID 236 | adastra_campaign_industry_desc
+[原文]
+£consumer_goods£ Consumer goods +40%; £food£ food -25%, £energy£ energy -15%, happiness -10%, stability -5.
+[现译]
+£consumer_goods£消费品+40%；£food£食物-25%，£energy£能量-15%，幸福度-10%，稳定性-5。
+
+@@ ID 237 | decision_adastra_national_programme
+[原文]
+National Programme
+[现译]
+国家计划
+
+@@ ID 238 | decision_adastra_national_programme_desc
+[原文]
+Choose the civil direction of our society for the next five years. The choices follow the current age; only one programme can be active at a time.
+[现译]
+选择未来五年我们社会的文明方向。选择遵循当前年龄；同一时间只能有一个程序处于活动状态。
+
+@@ ID 239 | adastra.140.name
+[原文]
+The National Programme
+[现译]
+国家方案
+
+@@ ID 240 | adastra.140.desc
+[原文]
+A civilisation does not advance through an undifferentiated accumulation of resources. It chooses what it organises, funds, and protects. This civil direction lasts §Yfive years§! and never replaces space programmes.
+[现译]
+一个文明不是通过无差别的资源积累而进步的。它选择组织、资助和保护的对象。这个民用方向持续§Y5年§!，永远不会取代太空计划。
+
+@@ ID 241 | adastra.140.stone_stores
+[原文]
+Build seasonal stores
+[现译]
+建造季节性商店
+
+@@ ID 242 | adastra.140.stone_craft
+[原文]
+Support stone workshops
+[现译]
+支撑石工坊
+
+@@ ID 243 | adastra.140.stone_clans
+[原文]
+Strengthen clan ties
+[现译]
+加强家族联系
+
+@@ ID 244 | adastra.140.bronze_granaries
+[原文]
+Fund public granaries
+[现译]
+资助公共粮仓
+
+@@ ID 245 | adastra.140.bronze_foundries
+[原文]
+Equip the foundries
+[现译]
+装备铸造厂
+
+@@ ID 246 | adastra.140.bronze_trade
+[原文]
+Protect exchange routes
+[现译]
+保护兑换路线
+
+@@ ID 247 | adastra.140.iron_cadastre
+[原文]
+Survey the lands
+[现译]
+调查土地
+
+@@ ID 248 | adastra.140.iron_civic_works
+[原文]
+Launch civic works
+[现译]
+展开土木工程
+
+@@ ID 249 | adastra.140.iron_markets
+[原文]
+Open the markets
+[现译]
+打开市场
+
+@@ ID 250 | adastra.140.medieval_guilds
+[原文]
+Grant guild charters
+[现译]
+授予公会执照
+
+@@ ID 251 | adastra.140.medieval_estates
+[原文]
+Reorganise the estates
+[现译]
+重新整理地产
+
+@@ ID 252 | adastra.140.medieval_royal_works
+[原文]
+Fund great works
+[现译]
+资助伟大的作品
+
+@@ ID 253 | adastra.140.renaissance_trade
+[原文]
+Back trading companies
+[现译]
+后台贸易公司
+
+@@ ID 254 | adastra.140.renaissance_workshops
+[原文]
+Expand manufactories
+[现译]
+扩大工厂
+
+@@ ID 255 | adastra.140.renaissance_patronage
+[原文]
+Patronise scholars
+[现译]
+光顾的学者
+
+@@ ID 256 | adastra.140.steam_rail
+[原文]
+Bind the country by rail
+[现译]
+用铁路把这个国家连接起来
+
+@@ ID 257 | adastra.140.steam_mechanisation
+[原文]
+Mechanise the countryside
+[现译]
+机械化乡村
+
+@@ ID 258 | adastra.140.steam_reform
+[原文]
+Reform the workshop
+[现译]
+改造工坊
+
+@@ ID 259 | adastra.140.industrial_mass_production
+[原文]
+Adopt mass production
+[现译]
+采用量产
+
+@@ ID 260 | adastra.140.industrial_public_education
+[原文]
+Generalise public education
+[现译]
+普及公共教育
+
+@@ ID 261 | adastra.140.industrial_extraction
+[原文]
+Accelerate extraction
+[现译]
+加速提取
+
+@@ ID 262 | adastra.140.machine_electrification
+[原文]
+Electrify the country
+[现译]
+通电全国
+
+@@ ID 263 | adastra.140.machine_consumption
+[原文]
+Support consumption
+[现译]
+支持消费
+
+@@ ID 264 | adastra.140.machine_public_health
+[原文]
+Deploy public health
+[现译]
+部署公共卫生
+
+@@ ID 265 | adastra.140.atomic_reconstruction
+[原文]
+Rebuild and modernise
+[现译]
+重建和现代化
+
+@@ ID 266 | adastra.140.atomic_civil_science
+[原文]
+Fund civilian science
+[现译]
+资助民用科学
+
+@@ ID 267 | adastra.140.atomic_strategic_industry
+[原文]
+Consolidate strategic industry
+[现译]
+巩固战略性产业
+
+@@ ID 268 | adastra.140.space_logistics
+[原文]
+Organise planetary logistics
+[现译]
+组织星球后勤
+
+@@ ID 269 | adastra.140.space_research
+[原文]
+Invest in advanced research
+[现译]
+投资高级研究
+
+@@ ID 270 | adastra.140.space_social_investment
+[原文]
+Strengthen social cohesion
+[现译]
+增强社会凝聚力
+
+@@ ID 271 | adastra_programme_stone_stores
+[原文]
+Seasonal Stores
+[现译]
+季节性的商店
+
+@@ ID 272 | adastra_programme_stone_stores_desc
+[原文]
+£food£ Food output +15%; logistic growth +5%.
+[现译]
+£food£粮食产量+15%；物流增长+5%
+
+@@ ID 273 | adastra_programme_stone_craft
+[原文]
+Stone Workshops
+[现译]
+石头研讨会
+
+@@ ID 274 | adastra_programme_stone_craft_desc
+[原文]
+£minerals£ Mineral output +15%; research speed +3%.
+[现译]
+£minerals£矿物产量+15%；科研速度+3%
+
+@@ ID 275 | adastra_programme_stone_clans
+[原文]
+Clan Ties
+[现译]
+家族关系
+
+@@ ID 276 | adastra_programme_stone_clans_desc
+[原文]
+£unity£ Unity output +12%; stability +1.
+[现译]
+£unity£统一输出+12%；稳定+ 1。
+
+@@ ID 277 | adastra_programme_bronze_granaries
+[原文]
+Public Granaries
+[现译]
+公共粮仓
+
+@@ ID 278 | adastra_programme_bronze_granaries_desc
+[原文]
+£food£ Food output +20%; logistic growth +5%.
+[现译]
+£food£粮食产量+20%；物流增长+5%
+
+@@ ID 279 | adastra_programme_bronze_foundries
+[原文]
+Royal Foundries
+[现译]
+皇家铸造厂
+
+@@ ID 280 | adastra_programme_bronze_foundries_desc
+[原文]
+£minerals£ Mineral output +20%; building construction speed +5%.
+[现译]
+£minerals£矿物产量+20%；建筑建造速度+5%
+
+@@ ID 281 | adastra_programme_bronze_trade
+[原文]
+Exchange Routes
+[现译]
+交换路由
+
+@@ ID 282 | adastra_programme_bronze_trade_desc
+[原文]
+£unity£ Unity output +10%; amenities +5%.
+[现译]
+£unity£统一输出+10%；设施+ 5%。
+
+@@ ID 283 | adastra_programme_iron_cadastre
+[原文]
+Land Cadastre
+[现译]
+土地地籍
+
+@@ ID 284 | adastra_programme_iron_cadastre_desc
+[原文]
+£food£ Food output +15%; £minerals£ mineral output +10%.
+[现译]
+£food£粮食产量+15%；£minerals£矿产量+10%
+
+@@ ID 285 | adastra_programme_iron_civic_works
+[原文]
+Civic Works
+[现译]
+公民的作品
+
+@@ ID 286 | adastra_programme_iron_civic_works_desc
+[原文]
+Building construction speed +10%; stability +2.
+[现译]
+建筑建造速度+10%；稳定+ 2。
+
+@@ ID 287 | adastra_programme_iron_markets
+[原文]
+Civic Markets
+[现译]
+民间市场
+
+@@ ID 288 | adastra_programme_iron_markets_desc
+[原文]
+Trade value +15%; £unity£ unity output +5%.
+[现译]
+交易价值+15%；£unity£统一产量+5%
+
+@@ ID 289 | adastra_programme_medieval_guilds
+[原文]
+Guild Charters
+[现译]
+协会章程
+
+@@ ID 290 | adastra_programme_medieval_guilds_desc
+[原文]
+£minerals£ Mineral output +15%; £food£ food output +10%.
+[现译]
+£minerals£矿物产量+15%；£food£粮食产量+10%
+
+@@ ID 291 | adastra_programme_medieval_estates
+[原文]
+Reorganised Estates
+[现译]
+重组房地产
+
+@@ ID 292 | adastra_programme_medieval_estates_desc
+[原文]
+£food£ Food output +20%; happiness -3%.
+[现译]
+£food£粮食产量+20%；幸福的-3%。
+
+@@ ID 293 | adastra_programme_medieval_royal_works
+[原文]
+Great Works
+[现译]
+伟大的作品
+
+@@ ID 294 | adastra_programme_medieval_royal_works_desc
+[原文]
+Building construction speed +10%; £unity£ unity output +8%.
+[现译]
+建筑建造速度+10%；£unity£统一产量+8%
+
+@@ ID 295 | adastra_programme_renaissance_trade
+[原文]
+Trading Companies
+[现译]
+贸易公司
+
+@@ ID 296 | adastra_programme_renaissance_trade_desc
+[原文]
+Trade value +20%; amenities +5%.
+[现译]
+交易价值+20%；设施+ 5%。
+
+@@ ID 297 | adastra_programme_renaissance_workshops
+[原文]
+Expanded Manufactories
+[现译]
+扩大工厂
+
+@@ ID 298 | adastra_programme_renaissance_workshops_desc
+[原文]
+£consumer_goods£ Consumer-goods output +15%; £minerals£ mineral output +10%.
+[现译]
+£consumer_goods£消费品产量+15%；£minerals£矿产量+10%
+
+@@ ID 299 | adastra_programme_renaissance_patronage
+[原文]
+Scholarly Patronage
+[现译]
+学术赞助
+
+@@ ID 300 | adastra_programme_renaissance_patronage_desc
+[原文]
+Research speed +8%; £unity£ unity output -5%.
+[现译]
+科研速度+8%；£unity£统一输出-5%
+
+@@ ID 301 | adastra_programme_steam_rail
+[原文]
+Coal and Rail
+[现译]
+煤炭和铁路
+
+@@ ID 302 | adastra_programme_steam_rail_desc
+[原文]
+£energy£ Energy output +20%; building construction speed +10%.
+[现译]
+£energy£能量输出+20%；建筑建造速度+10%
+
+@@ ID 303 | adastra_programme_steam_mechanisation
+[原文]
+Agricultural Mechanisation
+[现译]
+农业机械化
+
+@@ ID 304 | adastra_programme_steam_mechanisation_desc
+[原文]
+£food£ Food output +20%; £minerals£ mineral output +10%.
+[现译]
+£food£粮食产量+20%；£minerals£矿产量+10%
+
+@@ ID 305 | adastra_programme_steam_reform
+[原文]
+Workshop Reform
+[现译]
+车间改革
+
+@@ ID 306 | adastra_programme_steam_reform_desc
+[原文]
+£consumer_goods£ Consumer-goods output +15%; stability +2.
+[现译]
+£consumer_goods£消费品产量+15%；稳定+ 2。
+
+@@ ID 307 | adastra_programme_industrial_mass_production
+[原文]
+Mass Production
+[现译]
+大规模生产
+
+@@ ID 308 | adastra_programme_industrial_mass_production_desc
+[原文]
+£consumer_goods£ Consumer-goods output +20%; £alloys£ alloy output +10%; stability -2.
+[现译]
+£consumer_goods£消费品产量+20%；£alloys£合金产量+10%；稳定2。
+
+@@ ID 309 | adastra_programme_industrial_public_education
+[原文]
+Public Education
+[现译]
+公共教育
+
+@@ ID 310 | adastra_programme_industrial_public_education_desc
+[原文]
+Research speed +8%; £unity£ unity output +8%.
+[现译]
+科研速度+8%；£unity£统一输出+8%
+
+@@ ID 311 | adastra_programme_industrial_extraction
+[原文]
+Intensive Extraction
+[现译]
+密集的提取
+
+@@ ID 312 | adastra_programme_industrial_extraction_desc
+[原文]
+£minerals£ Mineral output +20%; £energy£ energy output +15%; happiness -5%.
+[现译]
+£minerals£矿物产量+20%；£energy£能量输出+15%；幸福的-5%。
+
+@@ ID 313 | adastra_programme_machine_electrification
+[原文]
+Electrification
+[现译]
+电气化
+
+@@ ID 314 | adastra_programme_machine_electrification_desc
+[原文]
+£energy£ Energy output +20%; amenities +10%.
+[现译]
+£energy£能量输出+20%；设施+ 10%。
+
+@@ ID 315 | adastra_programme_machine_consumption
+[原文]
+Consumer Society
+[现译]
+消费社会
+
+@@ ID 316 | adastra_programme_machine_consumption_desc
+[原文]
+£consumer_goods£ Consumer-goods output +20%; trade value +10%.
+[现译]
+£consumer_goods£消费品产量+20%；交易价值+10%
+
+@@ ID 317 | adastra_programme_machine_public_health
+[原文]
+Public Health
+[现译]
+公共卫生
+
+@@ ID 318 | adastra_programme_machine_public_health_desc
+[原文]
+Logistic growth +10%; happiness +5%.
+[现译]
+物流增长+10%；幸福+ 5%。
+
+@@ ID 319 | adastra_programme_atomic_reconstruction
+[原文]
+Reconstruction
+[现译]
+重建
+
+@@ ID 320 | adastra_programme_atomic_reconstruction_desc
+[原文]
+Building construction speed +15%; stability +3.
+[现译]
+建筑建造速度+15%；稳定+ 3。
+
+@@ ID 321 | adastra_programme_atomic_civil_science
+[原文]
+Civilian Science
+[现译]
+民用科学
+
+@@ ID 322 | adastra_programme_atomic_civil_science_desc
+[原文]
+Research speed +10%; £unity£ unity output +5%.
+[现译]
+科研速度+10%；£unity£统一输出+5%
+
+@@ ID 323 | adastra_programme_atomic_strategic_industry
+[原文]
+Strategic Industry
+[现译]
+战略产业
+
+@@ ID 324 | adastra_programme_atomic_strategic_industry_desc
+[原文]
+£alloys£ Alloy output +20%; £consumer_goods£ consumer-goods output +10%.
+[现译]
+£alloys£合金产量+20%；£consumer_goods£消费品产量+10%
+
+@@ ID 325 | adastra_programme_space_logistics
+[原文]
+Planetary Logistics
+[现译]
+行星物流
+
+@@ ID 326 | adastra_programme_space_logistics_desc
+[原文]
+Trade value +15%; £energy£ energy output +15%.
+[现译]
+交易价值+15%；£energy£能量输出+15%
+
+@@ ID 327 | adastra_programme_space_research
+[原文]
+Advanced Research
+[现译]
+高级研究
+
+@@ ID 328 | adastra_programme_space_research_desc
+[原文]
+Research speed +10%; amenities +5%.
+[现译]
+科研速度+10%；设施+ 5%。
+
+@@ ID 329 | adastra_programme_space_social_investment
+[原文]
+Social Investment
+[现译]
+社会投资
+
+@@ ID 330 | adastra_programme_space_social_investment_desc
+[原文]
+£unity£ Unity output +10%; happiness +5%.
+[现译]
+£unity£统一输出+10%；幸福+ 5%。
+
+@@ ID 331 | adastra_pace_fast
+[原文]
+Pace: Accelerated History
+[现译]
+步伐：加速历史
+
+@@ ID 332 | adastra_pace_fast_desc
+[原文]
+Period technologies are researched about §G50%§! faster. Chosen on day one.
+[现译]
+研究了§G50%提速§!的周期技术。第一天就选择了。
+
+@@ ID 333 | adastra_pace_slow
+[原文]
+Pace: Slow Ascent
+[现译]
+步伐：缓慢上升
+
+@@ ID 334 | adastra_pace_slow_desc
+[原文]
+Period technologies are researched about §R33%§! slower. Chosen on day one.
+[现译]
+研究了§R33%§!减速的周期技术。第一天就选择了。
+
+@@ ID 335 | adastra_pace_veryslow
+[原文]
+Pace: Very Slow Ascent
+[现译]
+步伐：非常缓慢的上升
+
+@@ ID 336 | adastra_pace_veryslow_desc
+[原文]
+Period technologies are researched about §R50%§! slower. Chosen on day one.
+[现译]
+研究了§R减速50%§!的周期技术。第一天就选择了。
+
+@@ ID 337 | origin_adastra
+[原文]
+Ad Astra
+[现译]
+广告阿斯特拉
+
+@@ ID 338 | origin_adastra_desc
+[原文]
+Per aspera ad astra - through hardships to the stars. This pre-FTL civilization has never left its homeworld. Every age of its history remains to be written, under a sky that may not be as empty as it seems.
+[现译]
+Per aspera ad astra -通过苦难到达星星。这个前超光速文明从未离开过它的母星。它的每一个时代的历史都有待书写，它的天空也许并不像看起来那么空。
+
+@@ ID 339 | origin_adastra_effects
+[原文]
+- Starts the game §Rwith no ships and no starbase§! : your civilization is confined to its homeworld.\n- Pick your §Hstarting age§! on day one, from the §H$stone_age$§! to the §H$early_space_age$§!; earlier starts are harsher. At emergence, choose one specialized §HLegacy of the Ascent§!.\n- §H250 period technologies§!, twenty-five per age, from the mastery of fire to the microprocessor. Research follows historical prerequisites: every completed period technology advances the §HBeyond the Stars§! situation.\n- §RYou do not leave an age while something is left to invent in it.§!\n- §HA resource does not exist before the invention that produces it§!: no energy before electricity, no alloys before bronze. And what you do not produce, you do not pay for.\n- At the §H$early_space_age$§!, base-game technologies become §Hfounding technologies to research§!: corvettes, starbases, thrusters. Four §Hspace programs§! paid in £influence£ influence and £minerals£ minerals lead to the £physics£ §HHyperdrive§! itself.\n- §HBase-game technologies wait for emergence.§! Only those a normal empire owns §Hfrom the first second§! can be researched during confinement — plus twelve exceptions that unlock a resource or a building an age needs. The rest of the tree opens at the breakthrough.\n- Regular §Hethics, civics and species traits§! remain available. Infrastructure that would be anachronistic is deferred until its age; at emergence, you receive one §Hfree government reform§! to redefine your civic project.\n- Live through observation from the observed side: UFOs, disappearances, signals out of the void...\n\n§RPenalties:§!\n- £research£ Research, £pops£ job output and £unity£ unity reduced according to the current age.\n- Reduced starting population depending on the chosen age.\n- §HTraditions locked§! until emergence.\n- If an empire settles in your home system before your breakthrough, your emergence will be negotiated with them...
+[现译]
+-§R游戏开始时，无船无星基地§!：您的文明被限制在母星。\n-第一天可以选择§H起薪年龄§!，从§H$stone_age$§!到§H$early_space_age$§!；越早开始越艰难。出现时，可任选一件专精§H登峰遗物§!。\n-§H250个时代的技术§!，每个时代25个，从掌握火到微处理器。研究遵循历史前提：每完成一个时期的技术都会推动§H超越星辰§!的情况。\n-§R如果有东西可以发明，你就不能留下一个时代。§!\n-§H一种资源在生产它的发明之前是不存在的§!：在电之前没有能量，在青铜之前没有合金。你不生产的东西，你就不用付钱。\n-在§H$early_space_age$§!中，基地游戏技术成为§H研究§!的基础技术：轻型护卫舰、星际基地、推进器。四个§H太空计划§!支付了£influence£影响力和£minerals£矿物，导致£physics£§H超光速器§!本身。\n-§H基础游戏科技等待出现§!只有普通帝国拥有的§H从第一秒开始§!才能在禁闭期间进行研究，另外还有12个例外，可以解锁一个时代需要的资源或建筑。树的其他部分在突破时打开。\n-常规§H伦理、公民和物种特性§!仍然可用。不合时宜的基础设施被推迟到它的时代；出现时，您将获得一次§H免费政府改革§!，重新定义您的公民项目。\n-从被观察的一方观察生活：不明飞行物，失踪，来自虚空的信号……\n\n§R惩罚：根据当前年龄降低§!\n£research£科研、£pops£作业产出、£unity£团结\n-根据选择的年龄减少初始人口\n-§H传统锁定§!，直到出现\n-如果一个帝国在你突破之前就在你的家园系统定居，你的出现将会与他们协商…
+
+@@ ID 340 | adastra_reverse_engineering
+[原文]
+Artifact Reverse-Engineering
+[现译]
+工件逆向工程
+
+@@ ID 341 | adastra_reverse_engineering_desc
+[原文]
+In hangars guarded day and night, our best minds disassemble fragments of a technology that should not exist.
+[现译]
+在无人值守的机库里，我们最优秀的人才在拆解一项本不应该存在的技术的碎片。

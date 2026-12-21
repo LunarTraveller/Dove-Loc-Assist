@@ -1,0 +1,497 @@
+@@ ID 418 | adastra.94.a
+[原文]
+Log the signal.
+[现译]
+记录信号。
+
+@@ ID 419 | adastra.94.a.tooltip
+[原文]
+Reveals only the star of §Y[event_target:adastra_astronomy_target.GetName]§!, at radio-observatory range.
+[现译]
+仅在射电天文台范围内显示§Y[event_target:adastra_astronomy_target.GetName]§!恒星。
+
+@@ ID 420 | adastra.95.name
+[原文]
+A System Resolved from Orbit
+[现译]
+从轨道上解决的系统
+
+@@ ID 421 | adastra.95.desc
+[原文]
+From above our atmosphere, our observatory has separated one distant light from the darkness around it. §Y[event_target:adastra_astronomy_target.GetName]§! is now fixed on our charts. Its spectral profile and broad orbital architecture are clearer than ever, but its planets, moons and resources still await direct exploration.
+[现译]
+在我们的大气层之上，我们的天文台将一束遥远的光从它周围的黑暗中分离出来。§Y[event_target:adastra_astronomy_target.GetName]§!现在固定在我们的图表上。它的光谱轮廓和广阔的轨道结构比以往任何时候都清晰，但它的行星、卫星和资源仍有待直接探索。
+
+@@ ID 422 | adastra.95.a
+[原文]
+Add it to the sky survey.
+[现译]
+把它添加到天空调查中。
+
+@@ ID 423 | adastra.95.a.tooltip
+[原文]
+Reveals only the star of §Y[event_target:adastra_astronomy_target.GetName]§!, at orbital-observatory range.
+[现译]
+在轨道观测范围内，仅显示§Y[event_target:adastra_astronomy_target.GetName]§!恒星。
+
+@@ ID 424 | adastra.4.a
+[原文]
+The road will be long. Let us walk it.
+[现译]
+这条路还很长。我们走一走吧。
+
+@@ ID 425 | adastra.4.a.tooltip
+[原文]
+Track your progress in the §Ysituation log§! (§YBeyond the Stars§!). Choose your §Yapproach§! there: continuity, forced march, or eyes on the sky.
+[现译]
+在§Y情况日志§!（§Y超越星辰§!）中记录你的进展。选择你的§Y接近§!：连续性，强制行军，或眼睛盯着天空。
+
+@@ ID 426 | adastra.20.name
+[原文]
+The Stars Are Ours
+[现译]
+星星是我们的
+
+@@ ID 427 | adastra.20.desc
+[原文]
+The prototype vanished from our radar screens - then reappeared, intact, beyond the orbit of our moon. Faster-than-light travel is no longer a dream: it is an engineering fact.\n\nOur orbital shipyard is already refitting our vessels with the new hyperdrives. Beyond the heliopause, the galaxy awaits. The long childhood of our species ends today.
+[现译]
+原型机从我们的雷达屏幕上消失了，然后完好无损地重新出现在我们的月球轨道之外。超光速旅行不再是一个梦想：它是一个工程事实。\n\n我们的轨道造船厂已经在用新的超光速驱动器改装我们的船只了。在日球层顶之外，星系正在等待。人类漫长的童年，今天就结束了。
+
+@@ ID 428 | adastra.20.a
+[原文]
+The cradle finally opens.
+[现译]
+摇篮终于打开了。
+
+@@ ID 429 | adastra.20.a.tooltip
+[原文]
+Your science and construction ships are §Yrefitted with the Hyperspace Drive§! (a starbase is provided if you lack one).\nTemporary bonus: §YStellar Dawn§!. You are now a §Yclassic spacefaring empire§!.
+[现译]
+你的科学和建筑船是§Y，改装了超空间驱动器§!（如果你没有星基地，可以提供一个）。\n临时加成：§Y星辰黎明§!你现在就是§Y经典航天帝国§!了。
+
+@@ ID 430 | adastra.22.name
+[原文]
+A Civilization Reaches the Stars
+[现译]
+文明到达星辰
+
+@@ ID 431 | adastra.22.desc
+[原文]
+Sensors confirm an unprecedented hyperspace signature: the pre-FTL civilization of [From.GetName], until now confined to its homeworld, has completed its first faster-than-light translation.\n\nA new voice rises in the galaxy.
+[现译]
+传感器证实了一个前所未有的超空间特征：[From.GetName]的前超光速文明，直到现在还被限制在它的母星，已经完成了第一次超光速的翻译。\n\n银河中响起了新的声音。
+
+@@ ID 432 | adastra.22.a
+[原文]
+Interesting.
+[现译]
+有趣。
+
+@@ ID 433 | adastra.25.name
+[原文]
+They Have Reached the Stars
+[现译]
+他们已经登上了星星
+
+@@ ID 434 | adastra.25.desc
+[原文]
+Priority report from our sensors: the pre-FTL civilization of [adastra_country.GetName], whose homeworld lies §Ywithin space we control§!, has completed its first hyperspace translation.\n\nThey claim the orbit of their own planet - and the starbase we maintain there. Our answer will define their place in the galaxy... and the image of us they will keep for centuries to come.
+[现译]
+来自传感器的优先级报告：母星[adastra_country.GetName]的超光速前文明§Y位于我们控制的空间§!内，已经完成了第一次超空间转换。\n\n他们声称自己星球的轨道——以及我们在那里维持的星基地。我们的答案将决定它们在银河系中的位置……在未来的几个世纪里，他们将保留我们的形象。
+
+@@ ID 435 | adastra.25.a
+[原文]
+Their system is theirs by right. Cede it.
+[现译]
+他们的制度是他们的。放弃它。
+
+@@ ID 436 | adastra.25.a.tooltip
+[原文]
+The home system's starbase is §Ytransferred§! to [adastra_country.GetName], which becomes an §Yindependent§! empire.
+[现译]
+主系统星基为§Y，将§!转移至[adastra_country.GetName]，成为§Y独立的§!帝国。
+
+@@ ID 437 | adastra.25.b
+[原文]
+They will emerge under our guidance - for their own good.
+[现译]
+他们将在我们的指导下出现——为了他们自己的利益。
+
+@@ ID 438 | adastra.25.b.tooltip
+[原文]
+The home system's starbase is §Ytransferred§! to [adastra_country.GetName], which becomes your §Yprotectorate§!.
+[现译]
+主系统的星基地是§Y，将§!转移到[adastra_country.GetName]，成为你的§Y的保护国§!。
+
+@@ ID 439 | adastra.26.name
+[原文]
+Free Among the Stars
+[现译]
+星间自由
+
+@@ ID 440 | adastra.26.desc
+[原文]
+We are not the first. For years, perhaps decades, an empire from elsewhere has controlled the void above our heads.\n\nAnd yet, the moment our ships crossed the hyperspace threshold, their emissaries sent us a message: the orbit of our world is ours. Their stations are withdrawing. We enter the galaxy free - and forewarned: we will never be alone in it.
+[现译]
+我们不是第一个。多年来，也许几十年来，一个来自其他地方的帝国控制着我们头顶上的虚空。\n\n然而，在我们的飞船越过超空间门槛的那一刻，他们的使者给我们发来了一条信息：我们的世界的轨道是我们的。他们的驻地正在撤离。我们自由地进入银河系——并且预先警告：我们在其中永远不会孤单。
+
+@@ ID 441 | adastra.26.a
+[原文]
+We will not forget this gesture.
+[现译]
+我们不会忘记这一姿态。
+
+@@ ID 442 | adastra.26.a.tooltip
+[原文]
+You recover the §Ystarbase§! of your home system and your civilian ships are §Yrefitted with the Hyperspace Drive§!. Temporary bonus: §YStellar Dawn§!.
+[现译]
+回收了主系统的§Y星基§!，民用飞船§Y改装了超空间驱动器§!。临时加成：§Y星辰黎明§!。
+
+@@ ID 443 | adastra.29.name
+[原文]
+A Charter for the Stars
+[现译]
+《星辰宪章》
+
+@@ ID 444 | adastra.29.desc
+[原文]
+Our institutions were forged for a single world. Now that the sky is open, they deserve to be examined in its light.\n\nYou may reform your government §Yonce, for free§!, whenever you are ready. Choose civics that fit the civilization you have become.
+[现译]
+我们的制度是为一个统一的世界而建立的。现在天空是开放的，他们应该在天空的光芒下接受检查。\n\n您可以随时§Y1次免费§!进行政府改革。选择适合你已经成为的文明的公民。
+
+@@ ID 445 | adastra.29.a
+[原文]
+The future is ours to write.
+[现译]
+未来由我们书写。
+
+@@ ID 446 | adastra.29.a.tooltip
+[原文]
+You have received one §Yfree government reform§!. Open the Government screen when you wish to use it.
+[现译]
+您已获得§Y免费政务改革§!一把。需要使用时，请打开政府界面。
+
+@@ ID 447 | adastra.30.name
+[原文]
+The Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 448 | adastra.30.desc
+[原文]
+Our history does not give us every tool at once: it teaches us how to use them. The longer our Ascent, the stronger its legacy. Now choose the specialty that will accompany our first step among the stars.
+[现译]
+我们的历史并没有一次给我们所有的工具，而是教会我们如何使用它们。我们的升华时间越长，它的遗产就越强大。现在选择伴随我们踏上星际之旅的特色菜。
+
+@@ ID 449 | adastra.30.a
+[原文]
+Scientific Legacy (§G+5%§! research speed, §G+5%§! Physics research)
+[现译]
+科学遗产（§G+5%§!的研究速度，§G+5%§!的物理研究）
+
+@@ ID 450 | adastra.30.b
+[原文]
+Industrial Legacy (§G+10%§! mining station output, §G-10%§! starbase influence cost)
+[现译]
+工业遗产（§G+10%§!矿站产量，§G-10%§!星基地影响力消耗）
+
+@@ ID 451 | adastra.30.c
+[原文]
+Civic Legacy (§G+5%§! unity, §G+3§! stability)
+[现译]
+思域传承（§G+5%§!统一性，§G+3§!稳定性）
+
+@@ ID 452 | adastra.30.d
+[原文]
+Pioneer Legacy (§G+25%§! colony development speed, §G-10%§! colony empire size)
+[现译]
+先锋遗产（§G+25%§!殖民地发展速度，§G-10%§!殖民地帝国规模）
+
+@@ ID 453 | adastra.30.e
+[原文]
+Orbital Legacy (§G+1§! sensor range, §G+10%§! research station output)
+[现译]
+轨道传承（§G+1个§!传感器量程，§G+10%§!研究站输出）
+
+@@ ID 454 | adastra_heritage_scientific
+[原文]
+Scientific Legacy
+[现译]
+科学遗产
+
+@@ ID 455 | adastra_heritage_scientific_desc
+[原文]
+The laboratories of our homeworld remain the foundation of our future.
+[现译]
+我们母星的实验室仍然是我们未来的基础。
+
+@@ ID 456 | adastra_heritage_industrial
+[原文]
+Industrial Legacy
+[现译]
+工业遗产
+
+@@ ID 457 | adastra_heritage_industrial_desc
+[原文]
+Our workshops and first orbital infrastructure accelerate expansion.
+[现译]
+我们的车间和第一轨道基础设施加速扩张。
+
+@@ ID 458 | adastra_heritage_civic
+[原文]
+Civic Legacy
+[现译]
+公民遗留
+
+@@ ID 459 | adastra_heritage_civic_desc
+[原文]
+Institutions refined before the stars give the empire cohesion.
+[现译]
+在星辰出现之前就已完善的制度赋予了帝国凝聚力。
+
+@@ ID 460 | adastra_heritage_pioneer
+[原文]
+Pioneer Legacy
+[现译]
+先锋的遗产
+
+@@ ID 461 | adastra_heritage_pioneer_desc
+[原文]
+The pioneers of our homeworld make the first colonies easier to establish.
+[现译]
+我们家园的先驱者使第一批殖民地更容易建立起来。
+
+@@ ID 462 | adastra_heritage_orbital
+[原文]
+Orbital Legacy
+[现译]
+轨道的遗产
+
+@@ ID 463 | adastra_heritage_orbital_desc
+[原文]
+An early mastery of the sky opens the way to observatories and research stations.
+[现译]
+对天空的早期掌握为天文台和研究站开辟了道路。
+
+@@ ID 464 | adastra_heritage_trial
+[原文]
+Trial of the Ascent
+[现译]
+攀登试炼
+
+@@ ID 465 | adastra_heritage_trial_desc
+[原文]
+The galaxy did not wait for our breakthrough. This trial has bound our civilization together.
+[现译]
+银河系并没有等待我们的突破。这次试炼将我们的文明联系在了一起。
+
+@@ ID 466 | adastra_heritage_depth_stone
+[原文]
+Long Ascent: Stone Age
+[现译]
+漫漫上坡：石器时代
+
+@@ ID 467 | adastra_heritage_depth_stone_desc
+[原文]
+From flint to hyperspace, our civilization learned to build every step for itself.
+[现译]
+从燧石到超空间，我们的文明学会了为自己建造每一步。
+
+@@ ID 468 | adastra_heritage_depth_bronze
+[原文]
+Long Ascent: Bronze Age
+[现译]
+漫漫上坡：青铜时代
+
+@@ ID 469 | adastra_heritage_depth_bronze_desc
+[原文]
+Our civilization forged its path to the stars from the first metals.
+[现译]
+我们的文明从最初的金属开始就开辟了通往恒星的道路。
+
+@@ ID 470 | adastra_heritage_depth_iron
+[原文]
+Long Ascent: Iron Age
+[现译]
+长驱直入：铁器时代
+
+@@ ID 471 | adastra_heritage_depth_iron_desc
+[原文]
+From forge to stars, our civilization crossed the ages by its own means.
+[现译]
+从锻造到星辰，我们的文明以自己的方式跨越了时代。
+
+@@ ID 472 | adastra_heritage_depth_medieval
+[原文]
+Long Ascent: Medieval Age
+[现译]
+漫长的上升：中世纪
+
+@@ ID 473 | adastra_heritage_depth_medieval_desc
+[原文]
+A long march of learning, cities and discoveries carries our breakthrough.
+[现译]
+学习、城市和发现的漫长征程承载着我们的突破。
+
+@@ ID 474 | adastra_heritage_depth_renaissance
+[原文]
+Long Ascent: Renaissance
+[现译]
+漫漫上坡·复兴
+
+@@ ID 475 | adastra_heritage_depth_renaissance_desc
+[原文]
+Our view of the world grew until it reached for the stars.
+[现译]
+我们对世界的视野越来越大，一直延伸到天上的星星。
+
+@@ ID 476 | adastra_heritage_depth_steam
+[原文]
+Long Ascent: Steam Age
+[现译]
+漫长的上升：蒸汽时代
+
+@@ ID 477 | adastra_heritage_depth_steam_desc
+[原文]
+The engines of our first expansion prepared our conquest of the sky.
+[现译]
+我们第一次扩张的引擎为我们征服天空做好了准备。
+
+@@ ID 478 | adastra_heritage_depth_industrial
+[原文]
+Prepared Ascent: Industrial Age
+[现译]
+预备上升：工业时代
+
+@@ ID 479 | adastra_heritage_depth_industrial_desc
+[原文]
+Our civilization enters the stars with the momentum of industrialization.
+[现译]
+我们的文明以工业化的势头进入星空。
+
+@@ ID 480 | adastra_heritage_depth_machine
+[原文]
+Prepared Ascent: Machine Age
+[现译]
+预备攀登：机器时代
+
+@@ ID 481 | adastra_heritage_depth_machine_desc
+[原文]
+Our networks and machines narrowed the distance between world and sky.
+[现译]
+我们的网络和机器拉近了世界和天空之间的距离。
+
+@@ ID 482 | adastra_heritage_depth_atomic
+[原文]
+Prepared Ascent: Atomic Age
+[现译]
+预备上升：原子时代
+
+@@ ID 483 | adastra_heritage_depth_atomic_desc
+[原文]
+Mastering the atom made the stars an attainable horizon.
+[现译]
+掌握原子使星星成为可以企及的地平线。
+
+@@ ID 484 | adastra_heritage_depth_space
+[原文]
+Prepared Ascent: Early Space Age
+[现译]
+预备上升：早期太空时代
+
+@@ ID 485 | adastra_heritage_depth_space_desc
+[原文]
+Our world was already looking to the sky before its hyperspace breakthrough.
+[现译]
+我们的世界在超空间突破之前就已经仰望天空了。
+
+@@ ID 486 | adastra.27.name
+[原文]
+Under a Giant's Wing
+[现译]
+在巨人的羽翼之下
+
+@@ ID 487 | adastra.27.desc
+[原文]
+The sky was not empty. It never was. At the very moment our first hyperspace vessel returned in triumph, their ambassadors were already in orbit.\n\nTheir message was courteous but final: our emergence will happen under their protection. Their flag flies beside ours on the starbase they hand over. Here we are in the galaxy - vassals before we are even voyagers. That, too, may one day change.
+[现译]
+天空不是空的。从来没有。就在我们的第一艘超空间飞船凯旋而归的那一刻，他们的大使已经在轨道上了。\n\n他们的信息很客气，但很明确：我们的出现将在他们的保护下进行。他们的旗帜在他们上交的星基地上飘扬在我们的旗帜旁边。在银河系中，我们甚至在成为旅行者之前就已经是诸侯了。这种情况也可能有一天会改变。
+
+@@ ID 488 | adastra.27.a
+[原文]
+One day, we will fly on our own wings.
+[现译]
+总有一天，我们会靠自己的翅膀飞翔。
+
+@@ ID 489 | adastra.27.a.tooltip
+[原文]
+You become the occupying empire's §Yprotectorate§!, but recover your home system's §Ystarbase§! and your ships refitted with the §YHyperspace Drive§!. Temporary bonus: §YStellar Dawn§!.
+[现译]
+你成为了占领帝国的§Y的保护国§!，但恢复了你的家园系统的§Y星际基地§!，以及改装了§Y超空间驱动器§!的飞船。临时附赠：§Y星晓§!
+
+@@ ID 490 | adastra_fleet_science
+[原文]
+Inaugural Science Expedition
+[现译]
+首次科学考察
+
+@@ ID 491 | adastra_fleet_constructor
+[原文]
+Builders' Corps
+[现译]
+建筑商的队
+
+@@ ID 492 | adastra_fleet_navy
+[原文]
+First Flotilla
+[现译]
+第一舰队
+
+@@ ID 493 | adastra.age.ok
+[原文]
+A new page of our history.
+[现译]
+历史掀开了新的一页。
+
+@@ ID 494 | adastra.50.desc
+[原文]
+Around the fires, among flint points and tanned hides, something unique awakens: stories, rites, questions. The first age of our species has begun.
+[现译]
+在火堆周围，在燧石和鞣制的兽皮之间，某种独特的东西觉醒了：故事、仪式和问题。人类的第一个时代开始了。
+
+@@ ID 495 | adastra.51.desc
+[原文]
+Molten metal flows into clay molds. Tools, weapons, ornaments: bronze changes the hands that hold it, and the first cities raise their walls toward the sky.
+[现译]
+熔化的金属流入粘土模具。工具、武器、装饰品：青铜改变了持有它的人的手，第一批城市的城墙直指天空。
+
+@@ ID 496 | adastra.52.desc
+[原文]
+Iron, harder and more abundant, arms fields and armies alike. Kingdoms rise and fall, and writing now preserves what memory once lost.
+[现译]
+铁，更坚硬，更丰富，兵种和军队都一样。王国兴衰，文字保存了曾经丢失的记忆。
+
+@@ ID 497 | adastra.53.desc
+[原文]
+Castles, guilds and charters: power becomes codified. Along the trade routes, ideas travel faster than the caravans that carry them.
+[现译]
+城堡、公会和宪章：权力被编纂成法典。在贸易路线上，思想的传播速度比运送思想的商队要快。
+
+@@ ID 498 | adastra.54.desc
+[原文]
+The arts are reborn, ships venture beyond the maps, and daring minds presume to measure the sky. Our world suddenly seems smaller - and the universe larger.
+[现译]
+艺术重生，船只在地图之外冒险，大胆的人敢于测量天空。我们的世界突然变小了，而宇宙却变大了。
+
+@@ ID 499 | adastra.55.desc
+[原文]
+Steam hisses in the boilers. Distances melt before the rail, and factories redraw the cities. Nature no longer sets the pace: we do.
+[现译]
+蒸汽在锅炉里嘶嘶作响。距离在铁路面前融化，工厂重新描绘城市。不再是大自然设定节奏，而是我们。
+
+@@ ID 500 | adastra.56.desc
+[原文]
+Production lines run day and night and agriculture feeds entire metropolises. An industrial civilization now looks at the sky with different eyes.
+[现译]
+生产线日夜运转，农业养活了整个大都市。一个工业文明现在用不同的眼睛看天空。

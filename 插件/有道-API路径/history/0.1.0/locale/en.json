@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Youdao draft translation",
+    "description": "Adds the youdao_draft tool. It sends English text to Youdao's text translation API for a first-pass Simplified Chinese draft while protecting color codes, variables, icon references and other markup. Credentials are read from the local DSH credential record youdao-draft/default. The draft is not proofread and must be checked against the project rules before delivery."
+  }
+}

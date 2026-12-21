@@ -1,0 +1,701 @@
+@@ ID 93 | core_mod_premier_corps_desc
+[原文]
+A mission has reached another celestial body. Its lasting public momentum fades after ten years.
+[现译]
+任务已到达其他天体它持续的公众势头在十年后就会消退。
+
+@@ ID 94 | core_mod_station_permanente
+[原文]
+Permanent Orbital Presence
+[现译]
+永久轨道存在
+
+@@ ID 95 | mod_core_mod_station_permanente
+[原文]
+Permanent Orbital Presence
+[现译]
+永久轨道存在
+
+@@ ID 96 | core_mod_station_permanente_desc
+[原文]
+Humanity lives and works above its homeworld. Its first-decade momentum fades after ten years.
+[现译]
+人类生活和工作在它的母星之上。第一个十年的势头在十年后就会消退。
+
+@@ ID 97 | decision_adastra_hyperdrive
+[原文]
+Hyperspace Program
+[现译]
+多维空间计划
+
+@@ ID 98 | decision_adastra_hyperdrive_desc
+[原文]
+Mobilize all our scientific and industrial resources toward a single goal: unlocking the secret of faster-than-light travel.
+[现译]
+动员我们所有的科学和工业资源来实现一个目标：解开超光速旅行的秘密。
+
+@@ ID 99 | decision_adastra_hyperdrive_tooltip
+[原文]
+Launches the Hyperspace Programme. This is the last act of the ascent.\n\n§HWhat this programme brings:§!\n£ship_size_science£ unlocks research of the §YHyperdrive§!\n£ship_size_science£ its discovery ends the confinement and opens normal Stellaris\n\n§ROnce only. Requires every founding technology.§!
+[现译]
+启动超空间计划。这是上升的最后一步。\n\n§H本程序带来的好处：§!\n£ship_size_science£解锁§Y超空间机§!\n£ship_size_science£发现超空间机后，结束禁闭，开启普通恒星\n\n§R仅限一次。需要所有的创建技术。§!
+
+@@ ID 100 | adastra.80.name
+[原文]
+The Space Exploration Program
+[现译]
+太空探索计划
+
+@@ ID 101 | adastra.80.desc
+[原文]
+The ages of our world are behind us. Ahead: the void, and everything it hides.\n\nOur engineers stand ready to assemble our first true spaceship - no hyperdrive, a prisoner of the system, but free to unlock all of its secrets. The government awaits only the launch order.
+[现译]
+我们世界的时代已经过去了。前方是虚空，以及它所隐藏的一切。\n\n我们的工程师已经准备好组装我们的第一艘真正的宇宙飞船——没有超空间推进器，是系统的囚徒，但可以自由地解开它的所有秘密。政府只等待发射命令。
+
+@@ ID 102 | adastra.80.a
+[原文]
+Let the exploration begin.
+[现译]
+开始探索吧。
+
+@@ ID 103 | adastra.80.a.tooltip
+[原文]
+The §YSpace Exploration Program§! decision is available on your capital (£energy£ 500 energy, £minerals£ 300 minerals, £alloys£ 150 alloys - 6 months). Research §YSpace Construction§! and §YColonization§! to complete this stage. The delivered ship can survey the system independently.
+[现译]
+§Y空间探索计划§!决定可在您的资金（£energy£500能源，£minerals£300矿物，£alloys£150合金- 6个月）。研究§Y空间建造§!和§Y殖民§!即可完成该阶段。交付船可独立测量该系统。
+
+@@ ID 104 | adastra.81.name
+[原文]
+The Orbital Construction Program
+[现译]
+轨道建设计划
+
+@@ ID 105 | adastra.81.desc
+[原文]
+The exploration programme has done its work. We can now build the tool that will give our civilization a lasting foothold in the void.
+[现译]
+勘探计划已经完成了它的工作。我们现在可以建造一种工具，让我们的文明在虚空中有一个持久的立足点。
+
+@@ ID 106 | adastra.81.a
+[原文]
+Build the first Builder.
+[现译]
+建造第一个建造者
+
+@@ ID 107 | adastra.81.a.tooltip
+[原文]
+The §YOrbital Construction Program§! decision becomes available on the capital. It delivers a construction ship, not a starbase.
+[现译]
+§Y轨道建设计划§!决定在首都生效。运送的是建造船，不是星基地。
+
+@@ ID 108 | adastra.82.name
+[原文]
+The First Outpost
+[现译]
+第一个前哨站
+
+@@ ID 109 | adastra.82.desc
+[原文]
+Our Builder is ready. The outpost anchoring our presence must be built by us, around the home system's star.
+[现译]
+我们的建造者准备好了。锚定我们存在的前哨站必须由我们建造，围绕家园系统的恒星。
+
+@@ ID 110 | adastra.82.a
+[原文]
+Lay our first stone in the void.
+[现译]
+在虚空中放置我们的第一块石头。
+
+@@ ID 111 | adastra.82.a.tooltip
+[原文]
+Research §YStarbase§!, then select the Builder and construct the outpost from system view.
+[现译]
+研究§Y星基地§!，在系统视图下选择建造者建造前哨站
+
+@@ ID 112 | adastra.83.name
+[原文]
+Orbital Infrastructure
+[现译]
+轨道基础设施
+
+@@ ID 113 | adastra.83.desc
+[原文]
+Our outpost holds the orbit. It must now become useful: stations, modules and a support network.
+[现译]
+我们的前哨站控制着轨道。它现在必须变得有用：工作站、模块和支持网络。
+
+@@ ID 114 | adastra.83.a
+[原文]
+Put the system to work.
+[现译]
+让系统工作。
+
+@@ ID 115 | adastra.83.a.tooltip
+[原文]
+Research the starbase technologies, then build at least one mining or research station.
+[现译]
+研究星基科技，然后建造至少一个采矿站或科研站。
+
+@@ ID 116 | adastra.84.name
+[原文]
+The Hyperspace Program
+[现译]
+超空间计划
+
+@@ ID 117 | adastra.84.desc
+[原文]
+Our stations work around the cradle. Hyperspace is the final threshold.
+[现译]
+我们的电台围绕着摇篮工作。超空间是最后的门槛。
+
+@@ ID 118 | adastra.84.a
+[原文]
+To infinity.
+[现译]
+到无穷。
+
+@@ ID 119 | adastra.84.a.tooltip
+[原文]
+Enact the §YHyperspace Program§!, then research the §YHyperspace Drive§!.
+[现译]
+制定§Y超空间程序§!，研究§Y超空间驱动器§!。
+
+@@ ID 120 | adastra_focus_130.name
+[原文]
+First Flight
+[现译]
+第一次飞行
+
+@@ ID 121 | adastra_focus_130.desc
+[原文]
+Launch our first science ship.
+[现译]
+发射我们的第一艘科学船。
+
+@@ ID 122 | adastra_focus_130.hint
+[原文]
+Enact the §YSpace Exploration Program§! decision on your capital.
+[现译]
+在首都颁布§Y太空探索计划§!决议。
+
+@@ ID 123 | adastra_focus_130.lore
+[原文]
+It will never leave the system. It does not need to: it is a beginning.
+[现译]
+它永远不会离开这个系统。不需要：这只是一个开始。
+
+@@ ID 124 | adastra_focus_130.fail
+[原文]
+Launch the science ship
+[现译]
+发射科学船
+
+@@ ID 125 | adastra_focus_130.success
+[原文]
+Our first ship flies
+[现译]
+我们的第一艘船飞了起来
+
+@@ ID 126 | adastra_focus_135.name
+[原文]
+The Great Survey
+[现译]
+大调查
+
+@@ ID 127 | adastra_focus_135.desc
+[原文]
+Survey the entire home system.
+[现译]
+调查整个家庭系统。
+
+@@ ID 128 | adastra_focus_135.hint
+[原文]
+In system view, right-click each body → §YSurvey§! with your science ship (the star is already known).
+[现译]
+在系统视图中，右键单击每个天体→§Y用科学船调查§!（恒星已经知道）。
+
+@@ ID 129 | adastra_focus_135.lore
+[原文]
+Every rock in the sky now has a name.
+[现译]
+现在天上的每一块石头都有名字了。
+
+@@ ID 130 | adastra_focus_135.fail
+[原文]
+Survey the entire home system
+[现译]
+调查整个家庭系统
+
+@@ ID 131 | adastra_focus_135.success
+[原文]
+The home system is charted
+[现译]
+家庭系统被绘制成图表
+
+@@ ID 132 | adastra_focus_140.name
+[原文]
+The Industrious Orbit
+[现译]
+勤勉的轨道
+
+@@ ID 133 | adastra_focus_140.desc
+[原文]
+Build the starbase and exploit the system.
+[现译]
+建造星基地，利用系统。
+
+@@ ID 134 | adastra_focus_140.hint
+[原文]
+Enact the §YStarbase Program§! decision, then build at least 1 mining or research station.
+[现译]
+颁布《§Y星基地计划§!》决策，并建造至少1个采矿站或科研站
+
+@@ ID 135 | adastra_focus_140.lore
+[原文]
+The void is not empty: it is full of riches, waiting.
+[现译]
+虚空并非空空如也，而是充满了财富，等待着。
+
+@@ ID 136 | adastra_focus_140.fail
+[原文]
+Build the base and exploit the system
+[现译]
+建立基础，利用制度
+
+@@ ID 137 | adastra_focus_140.success
+[原文]
+Our system works for us
+[现译]
+我们的系统为我们工作
+
+@@ ID 138 | adastra_focus_100.name
+[原文]
+The Century of Steam
+[现译]
+蒸汽世纪
+
+@@ ID 139 | adastra_focus_100.desc
+[原文]
+Bring our civilization into the $steam_age$.
+[现译]
+将我们的文明带入$steam_age$。
+
+@@ ID 140 | adastra_focus_100.hint
+[原文]
+Progress through the §YBeyond the Stars§! situation up to the $steam_age$.
+[现译]
+通关§Y“星之彼岸”§!关卡，直至$steam_age$
+
+@@ ID 141 | adastra_focus_100.lore
+[原文]
+Nature will no longer set the pace: we will.
+[现译]
+自然将不再决定步伐：我们将决定。
+
+@@ ID 142 | adastra_focus_100.fail
+[原文]
+Reach the $steam_age$
+[现译]
+到达$steam_age$
+
+@@ ID 143 | adastra_focus_100.success
+[原文]
+The $steam_age$ has been reached
+[现译]
+已到达$steam_age$
+
+@@ ID 144 | adastra_focus_105.name
+[原文]
+Electricity and Steel
+[现译]
+电与钢
+
+@@ ID 145 | adastra_focus_105.desc
+[原文]
+Bring our civilization into the $machine_age$.
+[现译]
+将我们的文明带入$machine_age$。
+
+@@ ID 146 | adastra_focus_105.hint
+[原文]
+Progress through the §YBeyond the Stars§! situation up to the $machine_age$.
+[现译]
+通关§Y星际之巅§!关卡，直至$machine_age$
+
+@@ ID 147 | adastra_focus_105.lore
+[原文]
+In ministry basements, the first calculating engines are already humming.
+[现译]
+在国防部的地下室里，第一台计算引擎已经在嗡嗡作响。
+
+@@ ID 148 | adastra_focus_105.fail
+[原文]
+Reach the $machine_age$
+[现译]
+到达$machine_age$
+
+@@ ID 149 | adastra_focus_105.success
+[原文]
+The $machine_age$ has been reached
+[现译]
+已到达$machine_age$
+
+@@ ID 150 | adastra_focus_110.name
+[原文]
+The Fire at the Heart of Matter
+[现译]
+物质核心的火焰
+
+@@ ID 151 | adastra_focus_110.desc
+[原文]
+Bring our civilization into the $atomic_age$.
+[现译]
+将我们的文明带入$atomic_age$。
+
+@@ ID 152 | adastra_focus_110.hint
+[原文]
+Progress through the §YBeyond the Stars§! situation up to the $atomic_age$.
+[现译]
+通关§Y星际之巅§!关卡，直至$atomic_age$
+
+@@ ID 153 | adastra_focus_110.lore
+[原文]
+A flash brighter than the sun, and the world will never be the same.
+[现译]
+比太阳还亮的闪光，世界就会焕然一新。
+
+@@ ID 154 | adastra_focus_110.fail
+[原文]
+Reach the $atomic_age$
+[现译]
+到达$atomic_age$
+
+@@ ID 155 | adastra_focus_110.success
+[原文]
+The $atomic_age$ has been reached
+[现译]
+已到达$atomic_age$
+
+@@ ID 156 | adastra_focus_115.name
+[原文]
+Leaving the Cradle
+[现译]
+离开摇篮
+
+@@ ID 157 | adastra_focus_115.desc
+[原文]
+Bring our civilization into the $early_space_age$.
+[现译]
+将我们的文明带入$early_space_age$。
+
+@@ ID 158 | adastra_focus_115.hint
+[原文]
+Progress through the §YBeyond the Stars§! situation up to the $early_space_age$.
+[现译]
+通关§Y星际之巅§!关卡，直至$early_space_age$
+
+@@ ID 159 | adastra_focus_115.lore
+[原文]
+A tiny capsule, ninety minutes, and the whole world in a porthole.
+[现译]
+一个小小的胶囊，90分钟，整个世界就在一个舷窗里。
+
+@@ ID 160 | adastra_focus_115.fail
+[原文]
+Reach the $early_space_age$
+[现译]
+到达$early_space_age$
+
+@@ ID 161 | adastra_focus_115.success
+[原文]
+The $early_space_age$ has been reached
+[现译]
+已到达$early_space_age$
+
+@@ ID 162 | adastra_focus_120.name
+[原文]
+The Hyperspace Equations
+[现译]
+超空间方程
+
+@@ ID 163 | adastra_focus_120.desc
+[原文]
+Research the §YHyperspace Drive§! technology.
+[现译]
+研究§Y超空间驱动器§!技术。
+
+@@ ID 164 | adastra_focus_120.hint
+[原文]
+Complete the §YBeyond the Stars§! situation, then research the §YHyperspace Drive§! in physics.
+[现译]
+完成§Y星际之外§!情境，在物理中研究§Y超空间驱动器§!。
+
+@@ ID 165 | adastra_focus_120.lore
+[原文]
+On a chalk-covered blackboard, a handful of symbols tips history over.
+[现译]
+在用粉笔覆盖的黑板上，几个符号将历史掀翻。
+
+@@ ID 166 | adastra_focus_120.fail
+[原文]
+Research the §YHyperspace Drive§!
+[现译]
+研究§Y超空间驱动器§!
+
+@@ ID 167 | adastra_focus_120.success
+[原文]
+The §YHyperspace Drive§! is mastered
+[现译]
+掌握§Y超空间驱动器§!
+
+@@ ID 168 | adastra_focus_125.name
+[原文]
+Ad Astra
+[现译]
+广告阿斯特拉
+
+@@ ID 169 | adastra_focus_125.desc
+[原文]
+Launch the space program and emerge into the galaxy.
+[现译]
+启动太空计划，出现在银河系中。
+
+@@ ID 170 | adastra_focus_125.hint
+[原文]
+Enact the §YLaunch the Space Program§! decision on your capital.
+[现译]
+在你的首都颁布§Y启动太空计划§!决定。
+
+@@ ID 171 | adastra_focus_125.lore
+[原文]
+Per aspera ad astra. The long childhood of our species comes to an end.
+[现译]
+Per aspera ad astra。人类漫长的童年即将结束。
+
+@@ ID 172 | adastra_focus_125.fail
+[原文]
+Emerge into the galaxy
+[现译]
+现身星河
+
+@@ ID 173 | adastra_focus_125.success
+[原文]
+Our civilization has joined the stars
+[现译]
+我们的文明已经加入了星空
+
+@@ ID 174 | adastra.16.name
+[原文]
+The Equations Are Ours
+[现译]
+方程式是我们的
+
+@@ ID 175 | adastra.16.desc
+[原文]
+Years of calculation, fortunes spent, entire careers consumed - and this morning, on a chalk-covered blackboard, the last unknown fell.\n\nHyperspace is no longer a conjecture. Our laboratories can now turn theory into machine.
+[现译]
+多年的计算，花费的财富，整个职业生涯——今天早上，在一块粉笔覆盖的黑板上，最后一个未知数落下了。\n\n超空间不再是猜测。我们的实验室现在可以把理论变成机器。
+
+@@ ID 176 | adastra.16.a
+[原文]
+The last step.
+[现译]
+最后一步。
+
+@@ ID 177 | adastra.16.a.tooltip
+[原文]
+The £physics£ §YHyperspace Drive§! technology is available in physics research. Its discovery §Ycompletes the Ascent§!: you will become a classic spacefaring empire, with your ships, your starbase and your system.
+[现译]
+£physics£§Y超空间驱动器§!技术可用于物理研究。它的发现§Y完成了上升§!：你将成为一个经典的太空帝国，拥有你的飞船，你的星基地和你的系统。
+
+@@ ID 178 | adastra_approach_tradition_extra
+[原文]
+Taking our time: research slows, society breathes.\n
+[现译]
+不紧不慢：研究放缓，社会呼吸。\n
+
+@@ ID 179 | adastra_approach_forced_march_extra
+[原文]
+Forcing the pace: research speeds up, society pays.\n
+[现译]
+加快步伐：研究加快，社会买单。\n
+
+@@ ID 180 | adastra_approach_skywatchers_extra
+[原文]
+Eyes on the sky: research speeds up, unity frays.\n
+[现译]
+天空之眼：科研加速，团结磨损。\n
+
+@@ ID 181 | adastra_progress_tradition
+[原文]
+Careful Continuity
+[现译]
+仔细的连续性
+
+@@ ID 182 | adastra_heritage_1
+[原文]
+Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 183 | adastra_heritage_1_desc
+[原文]
+Our civilization climbed the last steps to the stars on its own. That memory will stay with it forever.
+[现译]
+我们的文明靠自己爬上了通往星星的最后台阶。这段记忆将永远伴随着它。
+
+@@ ID 184 | mod_adastra_heritage_1
+[原文]
+Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 185 | mod_adastra_heritage_1_desc
+[原文]
+Our civilization climbed the last steps to the stars on its own.
+[现译]
+我们的文明靠自己爬上了通往星星的最后台阶。
+
+@@ ID 186 | adastra_heritage_2
+[原文]
+Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 187 | adastra_heritage_2_desc
+[原文]
+From the smoke of industry to the fires of orbit: our people forged their own road. That memory makes them unshakeable.
+[现译]
+从工业的烟雾到轨道的火焰：我们的人民开辟了自己的道路。这段记忆让他们无法动摇。
+
+@@ ID 188 | mod_adastra_heritage_2
+[原文]
+Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 189 | mod_adastra_heritage_2_desc
+[原文]
+From the smoke of industry to the fires of orbit: our people forged their own road.
+[现译]
+从工业的烟雾到轨道的火焰：我们的人民开辟了自己的道路。
+
+@@ ID 190 | adastra_heritage_3
+[原文]
+Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 191 | adastra_heritage_3_desc
+[原文]
+From parchments to rockets, our people crossed half a millennium of trials. Their patience has become a strength.
+[现译]
+从羊皮纸到火箭，我们的人民跨越了五千年的考验。他们的耐心变成了一种力量。
+
+@@ ID 192 | mod_adastra_heritage_3
+[原文]
+Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 193 | mod_adastra_heritage_3_desc
+[原文]
+From parchments to rockets, our people crossed half a millennium of trials.
+[现译]
+从羊皮纸到火箭，我们的人民跨越了五千年的考验。
+
+@@ ID 194 | adastra_heritage_4
+[原文]
+Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 195 | adastra_heritage_4_desc
+[原文]
+From flint to hyperspace: no civilization in the galaxy has come so far by its own strength. Nothing can ever stop us again.
+[现译]
+从燧石到超空间：银河系中没有一个文明是靠自己的力量走到今天的。再也没有什么能阻止我们了。
+
+@@ ID 196 | mod_adastra_heritage_4
+[原文]
+Legacy of the Ascent
+[现译]
+攀登的遗产
+
+@@ ID 197 | mod_adastra_heritage_4_desc
+[原文]
+From flint to hyperspace: no civilization has come so far alone.
+[现译]
+从燧石到超空间：没有一个文明能独自走到这一步。
+
+@@ ID 198 | adastra_dormant_galaxy
+[原文]
+Slumbering Galaxy
+[现译]
+沉睡的星系
+
+@@ ID 199 | adastra_dormant_galaxy_desc
+[原文]
+Galactic time seems suspended: the great stellar powers barely advance, as if history were waiting for someone.
+[现译]
+银河系的时间似乎暂停了：伟大的恒星力量几乎没有前进，好像历史在等待着什么人。
+
+@@ ID 200 | mod_adastra_dormant_galaxy
+[原文]
+Slumbering Galaxy
+[现译]
+沉睡的星系
+
+@@ ID 201 | mod_adastra_dormant_galaxy_desc
+[原文]
+Galactic time seems suspended, as if history were waiting for someone.
+[现译]
+银河时间似乎暂停了，好像历史在等待某人。
+
+@@ ID 202 | adastra.7.name
+[原文]
+The Pace of the Galaxy
+[现译]
+银河的步伐
+
+@@ ID 203 | adastra.7.desc
+[原文]
+One last question remains before our chronicle begins: while our civilization climbs through its ages, what does the rest of the galaxy do?\n\nThe other stellar empires can live their history at their normal pace - exploring, expanding, warring - or the galaxy can hold its breath until our emergence, so the race starts on equal footing.
+[现译]
+在我们的编年史开始之前，还有最后一个问题：当我们的文明经历了它的时代，银河系的其他地方在做什么？\n\n其他的恒星帝国可以按照他们正常的节奏——探索、扩张、交战——来度过他们的历史，或者星系可以屏住呼吸，直到我们出现，所以比赛在平等的基础上开始。
+
+@@ ID 204 | adastra.7.a
+[原文]
+The galaxy lives its life. We will arrive late - so what?
+[现译]
+星系有它的生命。我们要迟到了，那又如何？
+
+@@ ID 205 | adastra.7.a.tooltip
+[原文]
+No change: AI empires play normally during your ascent. §RThey will have a considerable head start.§!
+[现译]
+没有变化：AI帝国在你的上升过程中正常运行。§R他们会有相当大的领先优势。§!
+
+@@ ID 206 | adastra.7.b
+[原文]
+Let the galaxy hold its breath until our emergence.
+[现译]
+让星系屏住呼吸，直到我们出现。
+
+@@ ID 207 | adastra.7.b.tooltip
+[原文]
+All AI empires are §Ydisabled§!: no more expansion, research, diplomacy or wars. They will awaken at your §YFTL breakthrough§!.
+[现译]
+所有AI帝国都是§Y禁用的§!：不再扩张，研究，外交或战争。他们将在你的§Y超光速突破§!时觉醒。
+
+@@ ID 208 | adastra.5.name
+[原文]
+The Pace of the Ascent
+[现译]
+上升的速度
+
+@@ ID 209 | adastra.5.desc
+[原文]
+Will the ages of our world follow one another like a torrent, or like a quiet river?\n\nThis choice sets how fast our civilization climbs through its ages. Nothing else changes: penalties, rewards and the space program remain identical.
+[现译]
+我们这个世界的时代会像洪流一样，还是像平静的河流一样，彼此追随？\n\n这个选择决定了我们文明的发展速度。其他都没有改变：惩罚、奖励和太空计划保持不变。

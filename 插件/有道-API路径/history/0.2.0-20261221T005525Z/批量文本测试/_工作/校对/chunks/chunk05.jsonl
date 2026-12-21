@@ -1,0 +1,83 @@
+{"id": 418, "key": "adastra.94.a", "source": "Log the signal.", "current": "记录信号。"}
+{"id": 419, "key": "adastra.94.a.tooltip", "source": "Reveals only the star of §Y[event_target:adastra_astronomy_target.GetName]§!, at radio-observatory range.", "current": "仅在射电天文台范围内显示§Y[event_target:adastra_astronomy_target.GetName]§!恒星。"}
+{"id": 420, "key": "adastra.95.name", "source": "A System Resolved from Orbit", "current": "从轨道上解决的系统"}
+{"id": 421, "key": "adastra.95.desc", "source": "From above our atmosphere, our observatory has separated one distant light from the darkness around it. §Y[event_target:adastra_astronomy_target.GetName]§! is now fixed on our charts. Its spectral profile and broad orbital architecture are clearer than ever, but its planets, moons and resources still await direct exploration.", "current": "在我们的大气层之上，我们的天文台将一束遥远的光从它周围的黑暗中分离出来。§Y[event_target:adastra_astronomy_target.GetName]§!现在固定在我们的图表上。它的光谱轮廓和广阔的轨道结构比以往任何时候都清晰，但它的行星、卫星和资源仍有待直接探索。"}
+{"id": 422, "key": "adastra.95.a", "source": "Add it to the sky survey.", "current": "把它添加到天空调查中。"}
+{"id": 423, "key": "adastra.95.a.tooltip", "source": "Reveals only the star of §Y[event_target:adastra_astronomy_target.GetName]§!, at orbital-observatory range.", "current": "在轨道观测范围内，仅显示§Y[event_target:adastra_astronomy_target.GetName]§!恒星。"}
+{"id": 424, "key": "adastra.4.a", "source": "The road will be long. Let us walk it.", "current": "这条路还很长。我们走一走吧。"}
+{"id": 425, "key": "adastra.4.a.tooltip", "source": "Track your progress in the §Ysituation log§! (§YBeyond the Stars§!). Choose your §Yapproach§! there: continuity, forced march, or eyes on the sky.", "current": "在§Y情况日志§!（§Y超越星辰§!）中记录你的进展。选择你的§Y接近§!：连续性，强制行军，或眼睛盯着天空。"}
+{"id": 426, "key": "adastra.20.name", "source": "The Stars Are Ours", "current": "星星是我们的"}
+{"id": 427, "key": "adastra.20.desc", "source": "The prototype vanished from our radar screens - then reappeared, intact, beyond the orbit of our moon. Faster-than-light travel is no longer a dream: it is an engineering fact.\\n\\nOur orbital shipyard is already refitting our vessels with the new hyperdrives. Beyond the heliopause, the galaxy awaits. The long childhood of our species ends today.", "current": "原型机从我们的雷达屏幕上消失了，然后完好无损地重新出现在我们的月球轨道之外。超光速旅行不再是一个梦想：它是一个工程事实。\\n\\n我们的轨道造船厂已经在用新的超光速驱动器改装我们的船只了。在日球层顶之外，星系正在等待。人类漫长的童年，今天就结束了。"}
+{"id": 428, "key": "adastra.20.a", "source": "The cradle finally opens.", "current": "摇篮终于打开了。"}
+{"id": 429, "key": "adastra.20.a.tooltip", "source": "Your science and construction ships are §Yrefitted with the Hyperspace Drive§! (a starbase is provided if you lack one).\\nTemporary bonus: §YStellar Dawn§!. You are now a §Yclassic spacefaring empire§!.", "current": "你的科学和建筑船是§Y，改装了超空间驱动器§!（如果你没有星基地，可以提供一个）。\\n临时加成：§Y星辰黎明§!你现在就是§Y经典航天帝国§!了。"}
+{"id": 430, "key": "adastra.22.name", "source": "A Civilization Reaches the Stars", "current": "文明到达星辰"}
+{"id": 431, "key": "adastra.22.desc", "source": "Sensors confirm an unprecedented hyperspace signature: the pre-FTL civilization of [From.GetName], until now confined to its homeworld, has completed its first faster-than-light translation.\\n\\nA new voice rises in the galaxy.", "current": "传感器证实了一个前所未有的超空间特征：[From.GetName]的前超光速文明，直到现在还被限制在它的母星，已经完成了第一次超光速的翻译。\\n\\n银河中响起了新的声音。"}
+{"id": 432, "key": "adastra.22.a", "source": "Interesting.", "current": "有趣。"}
+{"id": 433, "key": "adastra.25.name", "source": "They Have Reached the Stars", "current": "他们已经登上了星星"}
+{"id": 434, "key": "adastra.25.desc", "source": "Priority report from our sensors: the pre-FTL civilization of [adastra_country.GetName], whose homeworld lies §Ywithin space we control§!, has completed its first hyperspace translation.\\n\\nThey claim the orbit of their own planet - and the starbase we maintain there. Our answer will define their place in the galaxy... and the image of us they will keep for centuries to come.", "current": "来自传感器的优先级报告：母星[adastra_country.GetName]的超光速前文明§Y位于我们控制的空间§!内，已经完成了第一次超空间转换。\\n\\n他们声称自己星球的轨道——以及我们在那里维持的星基地。我们的答案将决定它们在银河系中的位置……在未来的几个世纪里，他们将保留我们的形象。"}
+{"id": 435, "key": "adastra.25.a", "source": "Their system is theirs by right. Cede it.", "current": "他们的制度是他们的。放弃它。"}
+{"id": 436, "key": "adastra.25.a.tooltip", "source": "The home system's starbase is §Ytransferred§! to [adastra_country.GetName], which becomes an §Yindependent§! empire.", "current": "主系统星基为§Y，将§!转移至[adastra_country.GetName]，成为§Y独立的§!帝国。"}
+{"id": 437, "key": "adastra.25.b", "source": "They will emerge under our guidance - for their own good.", "current": "他们将在我们的指导下出现——为了他们自己的利益。"}
+{"id": 438, "key": "adastra.25.b.tooltip", "source": "The home system's starbase is §Ytransferred§! to [adastra_country.GetName], which becomes your §Yprotectorate§!.", "current": "主系统的星基地是§Y，将§!转移到[adastra_country.GetName]，成为你的§Y的保护国§!。"}
+{"id": 439, "key": "adastra.26.name", "source": "Free Among the Stars", "current": "星间自由"}
+{"id": 440, "key": "adastra.26.desc", "source": "We are not the first. For years, perhaps decades, an empire from elsewhere has controlled the void above our heads.\\n\\nAnd yet, the moment our ships crossed the hyperspace threshold, their emissaries sent us a message: the orbit of our world is ours. Their stations are withdrawing. We enter the galaxy free - and forewarned: we will never be alone in it.", "current": "我们不是第一个。多年来，也许几十年来，一个来自其他地方的帝国控制着我们头顶上的虚空。\\n\\n然而，在我们的飞船越过超空间门槛的那一刻，他们的使者给我们发来了一条信息：我们的世界的轨道是我们的。他们的驻地正在撤离。我们自由地进入银河系——并且预先警告：我们在其中永远不会孤单。"}
+{"id": 441, "key": "adastra.26.a", "source": "We will not forget this gesture.", "current": "我们不会忘记这一姿态。"}
+{"id": 442, "key": "adastra.26.a.tooltip", "source": "You recover the §Ystarbase§! of your home system and your civilian ships are §Yrefitted with the Hyperspace Drive§!. Temporary bonus: §YStellar Dawn§!.", "current": "回收了主系统的§Y星基§!，民用飞船§Y改装了超空间驱动器§!。临时加成：§Y星辰黎明§!。"}
+{"id": 443, "key": "adastra.29.name", "source": "A Charter for the Stars", "current": "《星辰宪章》"}
+{"id": 444, "key": "adastra.29.desc", "source": "Our institutions were forged for a single world. Now that the sky is open, they deserve to be examined in its light.\\n\\nYou may reform your government §Yonce, for free§!, whenever you are ready. Choose civics that fit the civilization you have become.", "current": "我们的制度是为一个统一的世界而建立的。现在天空是开放的，他们应该在天空的光芒下接受检查。\\n\\n您可以随时§Y1次免费§!进行政府改革。选择适合你已经成为的文明的公民。"}
+{"id": 445, "key": "adastra.29.a", "source": "The future is ours to write.", "current": "未来由我们书写。"}
+{"id": 446, "key": "adastra.29.a.tooltip", "source": "You have received one §Yfree government reform§!. Open the Government screen when you wish to use it.", "current": "您已获得§Y免费政务改革§!一把。需要使用时，请打开政府界面。"}
+{"id": 447, "key": "adastra.30.name", "source": "The Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 448, "key": "adastra.30.desc", "source": "Our history does not give us every tool at once: it teaches us how to use them. The longer our Ascent, the stronger its legacy. Now choose the specialty that will accompany our first step among the stars.", "current": "我们的历史并没有一次给我们所有的工具，而是教会我们如何使用它们。我们的升华时间越长，它的遗产就越强大。现在选择伴随我们踏上星际之旅的特色菜。"}
+{"id": 449, "key": "adastra.30.a", "source": "Scientific Legacy (§G+5%§! research speed, §G+5%§! Physics research)", "current": "科学遗产（§G+5%§!的研究速度，§G+5%§!的物理研究）"}
+{"id": 450, "key": "adastra.30.b", "source": "Industrial Legacy (§G+10%§! mining station output, §G-10%§! starbase influence cost)", "current": "工业遗产（§G+10%§!矿站产量，§G-10%§!星基地影响力消耗）"}
+{"id": 451, "key": "adastra.30.c", "source": "Civic Legacy (§G+5%§! unity, §G+3§! stability)", "current": "思域传承（§G+5%§!统一性，§G+3§!稳定性）"}
+{"id": 452, "key": "adastra.30.d", "source": "Pioneer Legacy (§G+25%§! colony development speed, §G-10%§! colony empire size)", "current": "先锋遗产（§G+25%§!殖民地发展速度，§G-10%§!殖民地帝国规模）"}
+{"id": 453, "key": "adastra.30.e", "source": "Orbital Legacy (§G+1§! sensor range, §G+10%§! research station output)", "current": "轨道传承（§G+1个§!传感器量程，§G+10%§!研究站输出）"}
+{"id": 454, "key": "adastra_heritage_scientific", "source": "Scientific Legacy", "current": "科学遗产"}
+{"id": 455, "key": "adastra_heritage_scientific_desc", "source": "The laboratories of our homeworld remain the foundation of our future.", "current": "我们母星的实验室仍然是我们未来的基础。"}
+{"id": 456, "key": "adastra_heritage_industrial", "source": "Industrial Legacy", "current": "工业遗产"}
+{"id": 457, "key": "adastra_heritage_industrial_desc", "source": "Our workshops and first orbital infrastructure accelerate expansion.", "current": "我们的车间和第一轨道基础设施加速扩张。"}
+{"id": 458, "key": "adastra_heritage_civic", "source": "Civic Legacy", "current": "公民遗留"}
+{"id": 459, "key": "adastra_heritage_civic_desc", "source": "Institutions refined before the stars give the empire cohesion.", "current": "在星辰出现之前就已完善的制度赋予了帝国凝聚力。"}
+{"id": 460, "key": "adastra_heritage_pioneer", "source": "Pioneer Legacy", "current": "先锋的遗产"}
+{"id": 461, "key": "adastra_heritage_pioneer_desc", "source": "The pioneers of our homeworld make the first colonies easier to establish.", "current": "我们家园的先驱者使第一批殖民地更容易建立起来。"}
+{"id": 462, "key": "adastra_heritage_orbital", "source": "Orbital Legacy", "current": "轨道的遗产"}
+{"id": 463, "key": "adastra_heritage_orbital_desc", "source": "An early mastery of the sky opens the way to observatories and research stations.", "current": "对天空的早期掌握为天文台和研究站开辟了道路。"}
+{"id": 464, "key": "adastra_heritage_trial", "source": "Trial of the Ascent", "current": "攀登试炼"}
+{"id": 465, "key": "adastra_heritage_trial_desc", "source": "The galaxy did not wait for our breakthrough. This trial has bound our civilization together.", "current": "银河系并没有等待我们的突破。这次试炼将我们的文明联系在了一起。"}
+{"id": 466, "key": "adastra_heritage_depth_stone", "source": "Long Ascent: Stone Age", "current": "漫漫上坡：石器时代"}
+{"id": 467, "key": "adastra_heritage_depth_stone_desc", "source": "From flint to hyperspace, our civilization learned to build every step for itself.", "current": "从燧石到超空间，我们的文明学会了为自己建造每一步。"}
+{"id": 468, "key": "adastra_heritage_depth_bronze", "source": "Long Ascent: Bronze Age", "current": "漫漫上坡：青铜时代"}
+{"id": 469, "key": "adastra_heritage_depth_bronze_desc", "source": "Our civilization forged its path to the stars from the first metals.", "current": "我们的文明从最初的金属开始就开辟了通往恒星的道路。"}
+{"id": 470, "key": "adastra_heritage_depth_iron", "source": "Long Ascent: Iron Age", "current": "长驱直入：铁器时代"}
+{"id": 471, "key": "adastra_heritage_depth_iron_desc", "source": "From forge to stars, our civilization crossed the ages by its own means.", "current": "从锻造到星辰，我们的文明以自己的方式跨越了时代。"}
+{"id": 472, "key": "adastra_heritage_depth_medieval", "source": "Long Ascent: Medieval Age", "current": "漫长的上升：中世纪"}
+{"id": 473, "key": "adastra_heritage_depth_medieval_desc", "source": "A long march of learning, cities and discoveries carries our breakthrough.", "current": "学习、城市和发现的漫长征程承载着我们的突破。"}
+{"id": 474, "key": "adastra_heritage_depth_renaissance", "source": "Long Ascent: Renaissance", "current": "漫漫上坡·复兴"}
+{"id": 475, "key": "adastra_heritage_depth_renaissance_desc", "source": "Our view of the world grew until it reached for the stars.", "current": "我们对世界的视野越来越大，一直延伸到天上的星星。"}
+{"id": 476, "key": "adastra_heritage_depth_steam", "source": "Long Ascent: Steam Age", "current": "漫长的上升：蒸汽时代"}
+{"id": 477, "key": "adastra_heritage_depth_steam_desc", "source": "The engines of our first expansion prepared our conquest of the sky.", "current": "我们第一次扩张的引擎为我们征服天空做好了准备。"}
+{"id": 478, "key": "adastra_heritage_depth_industrial", "source": "Prepared Ascent: Industrial Age", "current": "预备上升：工业时代"}
+{"id": 479, "key": "adastra_heritage_depth_industrial_desc", "source": "Our civilization enters the stars with the momentum of industrialization.", "current": "我们的文明以工业化的势头进入星空。"}
+{"id": 480, "key": "adastra_heritage_depth_machine", "source": "Prepared Ascent: Machine Age", "current": "预备攀登：机器时代"}
+{"id": 481, "key": "adastra_heritage_depth_machine_desc", "source": "Our networks and machines narrowed the distance between world and sky.", "current": "我们的网络和机器拉近了世界和天空之间的距离。"}
+{"id": 482, "key": "adastra_heritage_depth_atomic", "source": "Prepared Ascent: Atomic Age", "current": "预备上升：原子时代"}
+{"id": 483, "key": "adastra_heritage_depth_atomic_desc", "source": "Mastering the atom made the stars an attainable horizon.", "current": "掌握原子使星星成为可以企及的地平线。"}
+{"id": 484, "key": "adastra_heritage_depth_space", "source": "Prepared Ascent: Early Space Age", "current": "预备上升：早期太空时代"}
+{"id": 485, "key": "adastra_heritage_depth_space_desc", "source": "Our world was already looking to the sky before its hyperspace breakthrough.", "current": "我们的世界在超空间突破之前就已经仰望天空了。"}
+{"id": 486, "key": "adastra.27.name", "source": "Under a Giant's Wing", "current": "在巨人的羽翼之下"}
+{"id": 487, "key": "adastra.27.desc", "source": "The sky was not empty. It never was. At the very moment our first hyperspace vessel returned in triumph, their ambassadors were already in orbit.\\n\\nTheir message was courteous but final: our emergence will happen under their protection. Their flag flies beside ours on the starbase they hand over. Here we are in the galaxy - vassals before we are even voyagers. That, too, may one day change.", "current": "天空不是空的。从来没有。就在我们的第一艘超空间飞船凯旋而归的那一刻，他们的大使已经在轨道上了。\\n\\n他们的信息很客气，但很明确：我们的出现将在他们的保护下进行。他们的旗帜在他们上交的星基地上飘扬在我们的旗帜旁边。在银河系中，我们甚至在成为旅行者之前就已经是诸侯了。这种情况也可能有一天会改变。"}
+{"id": 488, "key": "adastra.27.a", "source": "One day, we will fly on our own wings.", "current": "总有一天，我们会靠自己的翅膀飞翔。"}
+{"id": 489, "key": "adastra.27.a.tooltip", "source": "You become the occupying empire's §Yprotectorate§!, but recover your home system's §Ystarbase§! and your ships refitted with the §YHyperspace Drive§!. Temporary bonus: §YStellar Dawn§!.", "current": "你成为了占领帝国的§Y的保护国§!，但恢复了你的家园系统的§Y星际基地§!，以及改装了§Y超空间驱动器§!的飞船。临时附赠：§Y星晓§!"}
+{"id": 490, "key": "adastra_fleet_science", "source": "Inaugural Science Expedition", "current": "首次科学考察"}
+{"id": 491, "key": "adastra_fleet_constructor", "source": "Builders' Corps", "current": "建筑商的队"}
+{"id": 492, "key": "adastra_fleet_navy", "source": "First Flotilla", "current": "第一舰队"}
+{"id": 493, "key": "adastra.age.ok", "source": "A new page of our history.", "current": "历史掀开了新的一页。"}
+{"id": 494, "key": "adastra.50.desc", "source": "Around the fires, among flint points and tanned hides, something unique awakens: stories, rites, questions. The first age of our species has begun.", "current": "在火堆周围，在燧石和鞣制的兽皮之间，某种独特的东西觉醒了：故事、仪式和问题。人类的第一个时代开始了。"}
+{"id": 495, "key": "adastra.51.desc", "source": "Molten metal flows into clay molds. Tools, weapons, ornaments: bronze changes the hands that hold it, and the first cities raise their walls toward the sky.", "current": "熔化的金属流入粘土模具。工具、武器、装饰品：青铜改变了持有它的人的手，第一批城市的城墙直指天空。"}
+{"id": 496, "key": "adastra.52.desc", "source": "Iron, harder and more abundant, arms fields and armies alike. Kingdoms rise and fall, and writing now preserves what memory once lost.", "current": "铁，更坚硬，更丰富，兵种和军队都一样。王国兴衰，文字保存了曾经丢失的记忆。"}
+{"id": 497, "key": "adastra.53.desc", "source": "Castles, guilds and charters: power becomes codified. Along the trade routes, ideas travel faster than the caravans that carry them.", "current": "城堡、公会和宪章：权力被编纂成法典。在贸易路线上，思想的传播速度比运送思想的商队要快。"}
+{"id": 498, "key": "adastra.54.desc", "source": "The arts are reborn, ships venture beyond the maps, and daring minds presume to measure the sky. Our world suddenly seems smaller - and the universe larger.", "current": "艺术重生，船只在地图之外冒险，大胆的人敢于测量天空。我们的世界突然变小了，而宇宙却变大了。"}
+{"id": 499, "key": "adastra.55.desc", "source": "Steam hisses in the boilers. Distances melt before the rail, and factories redraw the cities. Nature no longer sets the pace: we do.", "current": "蒸汽在锅炉里嘶嘶作响。距离在铁路面前融化，工厂重新描绘城市。不再是大自然设定节奏，而是我们。"}
+{"id": 500, "key": "adastra.56.desc", "source": "Production lines run day and night and agriculture feeds entire metropolises. An industrial civilization now looks at the sky with different eyes.", "current": "生产线日夜运转，农业养活了整个大都市。一个工业文明现在用不同的眼睛看天空。"}

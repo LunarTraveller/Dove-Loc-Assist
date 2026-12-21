@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "domain": "4",
+  "langFrom": "en",
+  "langTo": "zh-CHS",
+  "createdAt": "2026-12-20T06:30:26.894Z",
+  "updatedAt": "2026-12-20T06:30:59.200Z",
+  "outputDir": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\repair-01\\task-01",
+  "revision": 12,
+  "skipped": [],
+  "items": [
+    {
+      "index": 1,
+      "sourcePath": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\repair-01\\adastra_repair.xlsx",
+      "fileName": "adastra_repair.xlsx",
+      "fileType": "xlsx",
+      "downloadFileType": "xlsx",
+      "sizeBytes": 28293,
+      "encodedChars": 37724,
+      "resultName": "adastra_repair.zh-CHS.xlsx",
+      "uploadState": "uploaded",
+      "flownumber": "D5E031E475754449A3509064BB99C377",
+      "status": 4,
+      "statusString": "已完成",
+      "pageCount": 47,
+      "uploadError": null,
+      "queryError": null,
+      "downloadError": null,
+      "resultPath": "E:\\群星汉化\\批量\\_工作\\adastra_xlsx\\repair-01\\task-01\\adastra_repair.zh-CHS.xlsx",
+      "resultBytes": 32199,
+      "resultSha256": "97740d0a2080b5a69000327082149dbfdaa278e7a95ee87a2c1ce02daa201931",
+      "uploadedAt": "2026-12-20T06:30:27.271Z",
+      "downloadedAt": "2026-12-20T06:30:59.199Z"
+    }
+  ]
+}

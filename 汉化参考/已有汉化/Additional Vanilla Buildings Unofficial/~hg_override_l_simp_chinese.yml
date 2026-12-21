@@ -1,0 +1,3 @@
+﻿l_simp_chinese:
+ job_necro_apprentice_effect_desc_base:0 "每隔[This.getNecrophageTime]年，将会在一场§Y升格仪式§!中将£job_necro_apprentice£$job_necro_apprentice_plural$转化为§Y[This.Owner.GetSpeciesNamePlural]§!。"
+ trait_robot_digital_2_tt: "$trait_robot_digital_1_tt$\n岗位产出的资源：§G+[This.Owner.digital_trait_bonus]%§!（每个殖民地§R-25%§!）\n人口维护费：每殖民地§R+0.1§!£energy£§Y能量币§!"

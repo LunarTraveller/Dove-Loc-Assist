@@ -1,0 +1,253 @@
+{
+  "rows": [
+    {
+      "id": 1,
+      "name": "braces-spaced",
+      "key": "adastra_focus_145.hint",
+      "style": "braces_spaced",
+      "source": "Enact the optional §YOrbital Fleet Program§! decision (after the starbase, before the Hyperspace Drive).",
+      "masked": "Enact the optional  {{PH0001}} Orbital Fleet Program {{PH0002}}  decision (after the starbase, before the Hyperspace Drive).",
+      "tokens": [
+        {
+          "token": " {{PH0001}} ",
+          "literal": "§Y"
+        },
+        {
+          "token": " {{PH0002}} ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "letters-spaced",
+      "key": "adastra_focus_145.hint",
+      "style": "letters_spaced",
+      "source": "Enact the optional §YOrbital Fleet Program§! decision (after the starbase, before the Hyperspace Drive).",
+      "masked": "Enact the optional  ZXPH0003XZ Orbital Fleet Program ZXPH0004XZ  decision (after the starbase, before the Hyperspace Drive).",
+      "tokens": [
+        {
+          "token": " ZXPH0003XZ ",
+          "literal": "§Y"
+        },
+        {
+          "token": " ZXPH0004XZ ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "underscores-spaced",
+      "key": "adastra_focus_145.hint",
+      "style": "underscores_spaced",
+      "source": "Enact the optional §YOrbital Fleet Program§! decision (after the starbase, before the Hyperspace Drive).",
+      "masked": "Enact the optional  __PH0005__ Orbital Fleet Program __PH0006__  decision (after the starbase, before the Hyperspace Drive).",
+      "tokens": [
+        {
+          "token": " __PH0005__ ",
+          "literal": "§Y"
+        },
+        {
+          "token": " __PH0006__ ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "cjk-spaced",
+      "key": "adastra_focus_145.hint",
+      "style": "cjk_brackets_spaced",
+      "source": "Enact the optional §YOrbital Fleet Program§! decision (after the starbase, before the Hyperspace Drive).",
+      "masked": "Enact the optional  【PH0007】 Orbital Fleet Program 【PH0008】  decision (after the starbase, before the Hyperspace Drive).",
+      "tokens": [
+        {
+          "token": " 【PH0007】 ",
+          "literal": "§Y"
+        },
+        {
+          "token": " 【PH0008】 ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "square-spaced",
+      "key": "adastra_focus_145.hint",
+      "style": "square_spaced",
+      "source": "Enact the optional §YOrbital Fleet Program§! decision (after the starbase, before the Hyperspace Drive).",
+      "masked": "Enact the optional  [[PH0009]] Orbital Fleet Program [[PH0010]]  decision (after the starbase, before the Hyperspace Drive).",
+      "tokens": [
+        {
+          "token": " [[PH0009]] ",
+          "literal": "§Y"
+        },
+        {
+          "token": " [[PH0010]] ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "hash-spaced",
+      "key": "adastra_focus_145.hint",
+      "style": "hash_spaced",
+      "source": "Enact the optional §YOrbital Fleet Program§! decision (after the starbase, before the Hyperspace Drive).",
+      "masked": "Enact the optional  #PH0011# Orbital Fleet Program #PH0012#  decision (after the starbase, before the Hyperspace Drive).",
+      "tokens": [
+        {
+          "token": " #PH0011# ",
+          "literal": "§Y"
+        },
+        {
+          "token": " #PH0012# ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "braces-spaced-tooltip",
+      "key": "decision_adastra_navy_tooltip",
+      "style": "braces_spaced",
+      "source": "Launches the Military Fleet Programme.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\\n£ship_size_science£ lets us defend ourselves before we even have a starbase\\n\\n§ROptional and repeatable. Disappears at Hyperdrive.§!",
+      "masked": "Launches the Military Fleet Programme. {{PH0013}}  {{PH0014}}  {{PH0015}} What this programme brings: {{PH0016}}  {{PH0017}}  {{PH0018}}  delivers  {{PH0019}} corvettes {{PH0020}}  without an orbital shipyard {{PH0021}}  {{PH0022}}  lets us defend ourselves before we even have a starbase {{PH0023}}  {{PH0024}}  {{PH0025}} Optional and repeatable. Disappears at Hyperdrive. {{PH0026}} ",
+      "tokens": [
+        {
+          "token": " {{PH0013}} ",
+          "literal": "\\n"
+        },
+        {
+          "token": " {{PH0014}} ",
+          "literal": "\\n"
+        },
+        {
+          "token": " {{PH0015}} ",
+          "literal": "§H"
+        },
+        {
+          "token": " {{PH0016}} ",
+          "literal": "§!"
+        },
+        {
+          "token": " {{PH0017}} ",
+          "literal": "\\n"
+        },
+        {
+          "token": " {{PH0018}} ",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": " {{PH0019}} ",
+          "literal": "§Y"
+        },
+        {
+          "token": " {{PH0020}} ",
+          "literal": "§!"
+        },
+        {
+          "token": " {{PH0021}} ",
+          "literal": "\\n"
+        },
+        {
+          "token": " {{PH0022}} ",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": " {{PH0023}} ",
+          "literal": "\\n"
+        },
+        {
+          "token": " {{PH0024}} ",
+          "literal": "\\n"
+        },
+        {
+          "token": " {{PH0025}} ",
+          "literal": "§R"
+        },
+        {
+          "token": " {{PH0026}} ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "letters-spaced-tooltip",
+      "key": "decision_adastra_navy_tooltip",
+      "style": "letters_spaced",
+      "source": "Launches the Military Fleet Programme.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\\n£ship_size_science£ lets us defend ourselves before we even have a starbase\\n\\n§ROptional and repeatable. Disappears at Hyperdrive.§!",
+      "masked": "Launches the Military Fleet Programme. ZXPH0027XZ  ZXPH0028XZ  ZXPH0029XZ What this programme brings: ZXPH0030XZ  ZXPH0031XZ  ZXPH0032XZ  delivers  ZXPH0033XZ corvettes ZXPH0034XZ  without an orbital shipyard ZXPH0035XZ  ZXPH0036XZ  lets us defend ourselves before we even have a starbase ZXPH0037XZ  ZXPH0038XZ  ZXPH0039XZ Optional and repeatable. Disappears at Hyperdrive. ZXPH0040XZ ",
+      "tokens": [
+        {
+          "token": " ZXPH0027XZ ",
+          "literal": "\\n"
+        },
+        {
+          "token": " ZXPH0028XZ ",
+          "literal": "\\n"
+        },
+        {
+          "token": " ZXPH0029XZ ",
+          "literal": "§H"
+        },
+        {
+          "token": " ZXPH0030XZ ",
+          "literal": "§!"
+        },
+        {
+          "token": " ZXPH0031XZ ",
+          "literal": "\\n"
+        },
+        {
+          "token": " ZXPH0032XZ ",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": " ZXPH0033XZ ",
+          "literal": "§Y"
+        },
+        {
+          "token": " ZXPH0034XZ ",
+          "literal": "§!"
+        },
+        {
+          "token": " ZXPH0035XZ ",
+          "literal": "\\n"
+        },
+        {
+          "token": " ZXPH0036XZ ",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": " ZXPH0037XZ ",
+          "literal": "\\n"
+        },
+        {
+          "token": " ZXPH0038XZ ",
+          "literal": "\\n"
+        },
+        {
+          "token": " ZXPH0039XZ ",
+          "literal": "§R"
+        },
+        {
+          "token": " ZXPH0040XZ ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "plain",
+      "key": "plain",
+      "style": null,
+      "source": "Orbital Fleet Program",
+      "masked": "Orbital Fleet Program",
+      "tokens": []
+    }
+  ]
+}

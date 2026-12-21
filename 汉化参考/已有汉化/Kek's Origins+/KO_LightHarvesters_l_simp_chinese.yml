@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ KO_LightHarvesters: "Light Harvesters"
+ KO_LightHarvesters_desc: "This empire built its first orbital mirror after a simple calculation: look at your own star, measure what it was wasting, and stop wasting it. The dyson swarm arrays in their home system are not a recent development. They are the reason this civilization had the energy surplus to reach the stars in the first place."
+ KO_LightHarvesters_effects: "- Homeworld: Initial ['concept_generator_district', £district£ $district_generator_plural$] replaced with a mixture of ['concept_mining_district', £district£ $district_mining_plural$] and ['concept_city_district', £district£ $district_city_plural$]\n- Home System: ['concept_KO_Dyson_Swarm_array'] constructed around the §YSystem Star§!\n- Additional Starting Technologies: ['concept_KO_Dyson_Swarm_Tech', £physics_research£ $tech_dyson_swarm$]\n- Guaranteed Research Options: ['concept_mega_engineering', £engineering_research£ $tech_mega_engineering$] upon constructing a second Dyson Swarm\n\n§RPenalties:§!\n- Initial £pops£ §YPops§!: §R-300§!\n- Homeworld Size: £planetsize£ 15"
+ KOLightHarvesters.3.name: "Reaching for the Stars"
+ KOLightHarvesters.3.desc: "The second §YDyson Swarm§! is complete. Two stars now work for us - their light caught, bound, and put to use across the void between them.\n\nWe did not invent fire, nor did we split the atom. We rung §Y[LightHarvestersStar2.GetName]§! with mirrors and forced it to shine for us, just as we did with §Y[LightHarvestersStar.GetName]§!.\n\nFar more than the resources this will provide, our work here has opened the door to projects of titanic size and scale.\n\nThe void is not empty. It is full of stars we have not yet reached."
+ concept_KO_Dyson_Swarm_array: "Dyson Swarm: Array"
+ concept_KO_Dyson_Swarm_array_desc: "§EEffects:§!$NEW_LINE$$dyson_swarm_1_mod_tooltip$\n\n§L$tech_dyson_swarm_desc$§!"
+ concept_KO_Dyson_Swarm_Tech: "Dyson Swarm"
+ concept_KO_Dyson_Swarm_Tech_desc: "§IUnlocks Megastructure:§! $dyson_swarm_1$ $DOUBLE_NEW_LINE$§L$tech_dyson_swarm_desc$§!"

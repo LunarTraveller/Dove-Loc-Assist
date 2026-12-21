@@ -1,0 +1,2 @@
+# 保留原始字节和换行；YML 可能含 UTF-8 BOM/LF，xlsx 等为二进制
+* -text

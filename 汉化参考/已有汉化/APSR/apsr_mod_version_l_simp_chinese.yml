@@ -1,0 +1,6 @@
+﻿l_simp_chinese:
+ apsr_current_mod_version:0 "§W    版本：§G$apsr_mod_version$§!§!\n§W    修订：§Y$apsr_mod_revision$§!§!\n§W    日期：§H$apsr_mod_date$§!§!\n\n§W   游戏版本：§B$apsr_game_version$§!§!"
+ apsr_mod_version:0 "4.00.9"
+ apsr_mod_revision:0 "4018"
+ apsr_mod_date:0 "23.09.2025"
+ apsr_game_version:0 "4.1.0+"

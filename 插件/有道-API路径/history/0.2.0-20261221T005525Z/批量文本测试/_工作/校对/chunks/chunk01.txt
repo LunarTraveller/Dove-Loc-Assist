@@ -1,0 +1,551 @@
+@@ ID 1 | decision_adastra_navy
+[原文]
+Orbital Fleet Program
+[现译]
+轨道舰队计划
+
+@@ ID 2 | decision_adastra_navy_desc
+[原文]
+The void above our heads may not be as empty as it seems. A flotilla of corvettes, even confined to the system, would guarantee that no one takes our orbit without paying for it.
+[现译]
+我们头顶上的虚空可能并不像看起来那么空。一支由轻型护卫舰组成的舰队，即使被限制在这个系统内，也能保证没有人在不支付费用的情况下进入我们的轨道。
+
+@@ ID 3 | decision_adastra_navy_tooltip
+[原文]
+Launches the Military Fleet Programme.\n\n§HWhat this programme brings:§!\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\n£ship_size_science£ lets us defend ourselves before we even have a starbase\n\n§ROptional and repeatable. Disappears at Hyperdrive.§!
+[现译]
+启动舰队计划。\n\n§H这个计划带来的是：§!\n£ship_size_science£提供§Y轻型护卫舰§!没有轨道造船厂\n£ship_size_science£让我们在拥有星基地之前就可以保护自己\n\n§R可选和可重复。在超光速消失。§!
+
+@@ ID 4 | adastra_focus_145.name
+[原文]
+The Cradle's Shield
+[现译]
+摇篮之盾
+
+@@ ID 5 | adastra_focus_145.desc
+[原文]
+Raise our first military flotilla before the breakthrough.
+[现译]
+在突破前召集我们的第一支舰队。
+
+@@ ID 6 | adastra_focus_145.hint
+[原文]
+Enact the optional §YOrbital Fleet Program§! decision (after the starbase, before the Hyperspace Drive).
+[现译]
+制定可选的§Y轨道舰队计划§!决定（在星基地之后，超空间驱动器之前）。
+
+@@ ID 7 | adastra_focus_145.lore
+[原文]
+No one will take our orbit without paying for it.
+[现译]
+没有人会在不付钱的情况下进入我们的轨道。
+
+@@ ID 8 | adastra_focus_145.fail
+[原文]
+Raise a military flotilla
+[现译]
+召集一支舰队
+
+@@ ID 9 | adastra_focus_145.success
+[原文]
+The cradle has its shield
+[现译]
+摇篮有它的盾牌
+
+@@ ID 10 | adastra_finisher_title
+[原文]
+Upon completion: emergence
+[现译]
+通关后：涌现
+
+@@ ID 11 | adastra_finisher_desc
+[原文]
+Discovering the §YHyperspace Drive§! completes the Ascent: your civilization emerges into the galaxy as a classic spacefaring empire - ships refitted with the Hyperspace Drive and one permanent §YLegacy of the Ascent§!.
+[现译]
+发现§Y超空间驱动器§!完成上升：你的文明以一个经典的太空帝国的身份出现在银河系中-飞船改装了超空间驱动器和一个永久的§Y上升遗产§!。
+
+@@ ID 12 | NAME_Adastra_Science_FTL
+[原文]
+Science Vessel
+[现译]
+科学船
+
+@@ ID 13 | NAME_Adastra_Constructor_FTL
+[原文]
+Construction Ship
+[现译]
+施工船舶
+
+@@ ID 14 | NAME_Adastra_Science
+[原文]
+'Pioneer' Science Vessel
+[现译]
+“先锋”号科学船
+
+@@ ID 15 | NAME_Adastra_Constructor
+[原文]
+'Builder' Construction Ship
+[现译]
+“建造者”建造船
+
+@@ ID 16 | adastra_progress_program
+[原文]
+Space program underway (milestone-based progress)
+[现译]
+太空计划正在进行中（基于里程碑的进展）
+
+@@ ID 17 | adastra_progress_verrou
+[原文]
+§RAge lock§!: §Yall twenty-five technologies§! of this age must be researched before the next one opens
+[现译]
+§R时代锁§!:§Y本时代的25项科技§!必须全部研究完，才能开启下一个时代
+
+@@ ID 18 | adastra_progress_epuise
+[原文]
+§GNothing left to invent in this age§!: the climb quickens
+[现译]
+§G这个时代已经没有什么可以发明的了§!：攀登的速度加快了
+
+@@ ID 19 | adastra_tech_marque_stone
+[原文]
+§YStone Age - period technology§!
+[现译]
+§Y石器时代的技术§!
+
+@@ ID 20 | adastra_tech_marque_bronze
+[原文]
+§YBronze Age - period technology§!
+[现译]
+§Y青铜时代的技术§!
+
+@@ ID 21 | adastra_tech_marque_iron
+[原文]
+§YIron Age - period technology§!
+[现译]
+§Y铁器时代的技术§!
+
+@@ ID 22 | adastra_tech_marque_medieval
+[原文]
+§YLate Medieval Age - period technology§!
+[现译]
+§Y中世纪晚期-时期的技术§!
+
+@@ ID 23 | adastra_tech_marque_renaissance
+[原文]
+§YRenaissance - period technology§!
+[现译]
+§Y文艺复兴时期技术§!
+
+@@ ID 24 | adastra_tech_marque_steam
+[原文]
+§YSteam Age - period technology§!
+[现译]
+§Y蒸汽时代的技术§!
+
+@@ ID 25 | adastra_tech_marque_industrial
+[原文]
+§YIndustrial Age - period technology§!
+[现译]
+§Y工业时代时期的技术§!
+
+@@ ID 26 | adastra_tech_marque_machine
+[原文]
+§YMachine Age - period technology§!
+[现译]
+§Y机器时代时期的技术§!
+
+@@ ID 27 | adastra_tech_marque_atomic
+[原文]
+§YAtomic Age - period technology§!
+[现译]
+§Y原子时代时期的技术§!
+
+@@ ID 28 | adastra_tech_marque_space
+[原文]
+§YEarly Space Age - period technology§!
+[现译]
+§Y早期太空时代的技术§!
+
+@@ ID 29 | adastra_tech_marque_desc
+[原文]
+One of this age's twenty-five technologies. §YAll of them§! must be researched before the Ascent resumes.
+[现译]
+这个时代的25项技术之一。§Y全部§!需要研究后才能恢复上升。
+
+@@ ID 30 | adastra_tech_marque_base_renaissance
+[原文]
+§YRenaissance: base-game technology§!
+[现译]
+§Y文艺复兴：基础游戏技术§!
+
+@@ ID 31 | adastra_tech_marque_base_steam
+[原文]
+§YSteam Age: base-game technology§!
+[现译]
+§YSteam时代：基础游戏技术§!
+
+@@ ID 32 | adastra_tech_marque_base_industrial
+[原文]
+§YIndustrial Age: base-game technology§!
+[现译]
+§Y工业时代：基础游戏技术§!
+
+@@ ID 33 | adastra_tech_marque_base_machine
+[原文]
+§YMachine Age: base-game technology§!
+[现译]
+§Y机器时代：基础游戏技术§!
+
+@@ ID 34 | adastra_tech_marque_base_atomic
+[原文]
+§YAtomic Age: base-game technology§!
+[现译]
+§Y原子时代：基础游戏技术§!
+
+@@ ID 35 | adastra_tech_marque_base_space
+[原文]
+§YSpace Age: base-game technology§!
+[现译]
+§Y太空时代：基础游戏技术§!
+
+@@ ID 36 | adastra_tech_marque_base_desc
+[原文]
+Base-game technology attached to this age.
+[现译]
+这个时代的基础游戏技术。
+
+@@ ID 37 | adastra_progress_verrou_stone
+[原文]
+§RAge lock§!: the Stone Age still has technologies left to research
+[现译]
+§R时代锁§!：石器时代还有科技待研究
+
+@@ ID 38 | adastra_progress_verrou_bronze
+[原文]
+§RAge lock§!: the Bronze Age still has technologies left to research
+[现译]
+§R时代锁§!：青铜时代还有科技待研究
+
+@@ ID 39 | adastra_progress_verrou_iron
+[原文]
+§RAge lock§!: the Iron Age still has technologies left to research
+[现译]
+§R时代锁§!：铁器时代还有科技待研究
+
+@@ ID 40 | adastra_progress_verrou_medieval
+[原文]
+§RAge lock§!: the Late Medieval Age still has technologies left to research
+[现译]
+§R时代锁§!：中世纪晚期仍有技术待研究
+
+@@ ID 41 | adastra_progress_verrou_renaissance
+[原文]
+§RAge lock§!: the Renaissance still has technologies left to research
+[现译]
+§R时代锁§!：文艺复兴还有科技待研究
+
+@@ ID 42 | adastra_progress_verrou_steam
+[原文]
+§RAge lock§!: the Steam Age still has technologies left to research
+[现译]
+§R时代锁§!：蒸汽时代还有科技待研究
+
+@@ ID 43 | adastra_progress_verrou_industrial
+[原文]
+§RAge lock§!: the Industrial Age still has technologies left to research
+[现译]
+§R时代锁§!：工业时代还有技术待研究
+
+@@ ID 44 | adastra_progress_verrou_machine
+[原文]
+§RAge lock§!: the Machine Age still has technologies left to research
+[现译]
+§R时代锁§!：机器时代还有技术待研究
+
+@@ ID 45 | adastra_progress_verrou_atomic
+[原文]
+§RAge lock§!: the Atomic Age still has technologies left to research
+[现译]
+§R时代锁§!：原子时代还有技术待研究
+
+@@ ID 46 | adastra_progress_verrou_space
+[原文]
+§RAge lock§!: the Early Space Age still has technologies left to research
+[现译]
+§R时代锁§!：早期太空时代仍有技术待研究
+
+@@ ID 47 | adastra_stage_program_explore
+[原文]
+Space Exploration Program
+[现译]
+太空探索计划
+
+@@ ID 48 | adastra_stage_program_explore_desc
+[原文]
+Research §YSpace Construction§! and §YColonization§!, then enact the §YSpace Exploration Program§!. The delivered science ship can survey the home system independently.
+[现译]
+研究§Y太空建筑§!和§Y殖民§!，制定§Y太空探索计划§!。交付的科考船可以独立对国内系统进行调查。
+
+@@ ID 49 | adastra_stage_program_constructor
+[原文]
+Orbital Construction Program
+[现译]
+轨道建设计划
+
+@@ ID 50 | adastra_stage_program_constructor_desc
+[原文]
+Research the foundations of construction and enact the program to receive the first construction ship.
+[现译]
+研究建造的基础，制定接收第一艘建造船的计划。
+
+@@ ID 51 | adastra_stage_program_outpost
+[原文]
+First Outpost
+[现译]
+第一个前哨
+
+@@ ID 52 | adastra_stage_program_outpost_desc
+[原文]
+Research the first starbase technology, then build your own §Youtpost§! in the home system.
+[现译]
+研究第一个星基科技，然后在家园系统中建造自己的§Y前哨站§!。
+
+@@ ID 53 | adastra_stage_program_orbital
+[原文]
+Orbital Infrastructure
+[现译]
+轨道基础设施
+
+@@ ID 54 | adastra_stage_program_orbital_desc
+[原文]
+Add modules to the outpost and build at least one mining or research station.
+[现译]
+为前哨站添加模块，至少建造一个采矿站或科研站。
+
+@@ ID 55 | adastra_stage_program_hyperdrive
+[原文]
+Hyperspace Program
+[现译]
+多维空间计划
+
+@@ ID 56 | adastra_stage_program_hyperdrive_desc
+[原文]
+Enact the §YHyperspace Program§! — it requires all §Ysixteen founding technologies§! of the base game to be researched. Then research the £physics£ §YHyperdrive§! to complete the Ascent.
+[现译]
+制定§Y超空间计划§!——要求对基础游戏§Y的全部16项创始技术§!进行研究。然后研究£physics£§Y超空间驱动器§!，完成腾跃。
+
+@@ ID 57 | decision_adastra_explore
+[原文]
+Space Exploration Program
+[现译]
+太空探索计划
+
+@@ ID 58 | decision_adastra_explore_desc
+[原文]
+Assemble our first true spaceship: a sublight science vessel, unable to leave the system, but able to unlock all of its secrets.
+[现译]
+组装我们的第一艘真正的宇宙飞船：一艘亚光速科学飞船，无法离开星系，但能够解开它的所有秘密。
+
+@@ ID 59 | decision_adastra_explore_tooltip
+[原文]
+Launches the Space Exploration Programme.\n\n§HWhat this programme brings:§!\n£ship_size_science£ delivers a sublight §Yscience ship§!\n£ship_size_science£ it surveys the bodies of the home system, one by one\n\n§RRepeatable: every relaunch costs more than the last.§!
+[现译]
+发射太空探索计划。\n\n§H:§!\n£ship_size_science£提供了一艘亚光§Y科学船§!\n£ship_size_science£它调查了家庭系统的主体，一个接一个\n\n§R可重复：每次重新发射的成本都比上一次高。§!
+
+@@ ID 60 | adastra.89.name
+[原文]
+The Sky Is Already Taken
+[现译]
+天已被占领
+
+@@ ID 61 | adastra.89.desc
+[原文]
+Our engineers went up with their blueprints, their girders and their air bottles. They came back down without having set anything in place.\n\nA station that is not ours already occupies our orbit. It was there before our first section left the ground, and nobody down here remembers watching it arrive.\n\nWe will not take it apart. We have neither the means nor the right — and supposing we had both, it would be the opening move of a war we cannot fight.\n\n§YThe shipyard blueprints are ours to keep§!, and the §YStarbase Program§! remains available. The day that orbit clears, our girders will be ready.
+[现译]
+我们的工程师带着他们的蓝图、大梁和气瓶上去了。他们什么都没做就回来了。\n\n非我们的空间站已经占据了我们的轨道。在我们的第一部分离开地面之前，它就在那里，这里没有人记得看到它到达。\n\n我们不会拆解它。我们既没有手段，也没有权利——即使我们两者都有，这将是一场我们无法打的战争的开端。\n\n§Y船坞图纸将由我们保留§!，§Y星基地计划§!仍可使用。轨道清空的那一天，我们的大梁就会准备好。
+
+@@ ID 62 | adastra.89.a
+[原文]
+Then we will wait for them to leave.
+[现译]
+那我们就等他们离开吧。
+
+@@ ID 63 | adastra.89.a.tooltip
+[原文]
+The §YStarbase Program§! stays available for as long as the orbit is occupied.
+[现译]
+只要轨道被占用，§Y星基地计划§!就会保持可用。
+
+@@ ID 64 | decision_adastra_constructor
+[原文]
+Orbital Construction Program
+[现译]
+轨道建设计划
+
+@@ ID 65 | decision_adastra_colony
+[原文]
+Colonization Program
+[现译]
+殖民计划
+
+@@ ID 66 | decision_adastra_colony_desc
+[原文]
+There is, somewhere above our heads, a place where people could live. A moon, a second planet, or merely a hull we will have built ourselves. All that remains is to send people who will not be coming back.
+[现译]
+在我们头顶的某个地方，有一个可以居住的地方。月球，第二颗行星，或者仅仅是我们自己建造的一艘船。剩下的就是送去那些不会回来的人。
+
+@@ ID 67 | decision_adastra_colony_tooltip
+[原文]
+Launches the Colonisation Programme.\n\n§HWhat this programme brings:§!\n£ship_size_science£ delivers a §Ycolony ship§!\n£ship_size_science£ opens settlement beyond the homeworld\n\n§RRepeatable.§!
+[现译]
+启动殖民计划。\n\n§H本项目带来的内容：§!\n£ship_size_science£提供一艘§Y殖民地船§!\n£ship_size_science£在家园之外开放定居点\n\n§R可重复使用。§!
+
+@@ ID 68 | decision_adastra_constructor_desc
+[原文]
+Build the first vessel able to turn our world's orbit into real infrastructure.
+[现译]
+建造第一艘能够把我们世界的轨道变成真正的基础设施的飞船。
+
+@@ ID 69 | decision_adastra_constructor_tooltip
+[原文]
+Launches the Orbital Construction Programme.\n\n§HWhat this programme brings:§!\n£ship_size_science£ delivers a §Yconstruction ship§!\n£ship_size_science£ it lets us build our first §Ystarbase§! ourselves\n\n§ROnce only.§! The starbase is never given: it is built.
+[现译]
+启动轨道建设计划。\n\n§H该计划带来的好处：§!\n£ship_size_science£提供了一艘§Y建造船§!\n£ship_size_science£它可以让我们自己建造第一个§Y星基地§!\n\n§R只能建造一次。§!星基不给，建好了
+
+@@ ID 70 | building_core_observatory
+[原文]
+Astronomical Observatory
+[现译]
+天文台
+
+@@ ID 71 | building_core_observatory_desc
+[原文]
+A permanent place devoted to the methodical study of the sky. It can later be upgraded with radio, then orbital instruments.\n\n§YEnables the Astronomical Observation decision (range 35). Upgrades to the Radio Array with Radio Astronomy.§!
+[现译]
+天体观测站用于系统地研究天空的永久场所之后可以用无线电和轨道仪器对其进行升级。\n\n§Y开启天文观测决策（射程35）。升级为带有射电天文学的射电阵。§!
+
+@@ ID 72 | building_core_radio_telescope
+[原文]
+Astronomical Observatory: Radio Array
+[现译]
+天文台：无线电阵列
+
+@@ ID 73 | building_core_radio_telescope_desc
+[原文]
+An upgrade of the observatory. Radio instruments extend its range and sharpen its view of neighbouring systems.\n\n§YRaises Astronomical Observation to range 75 and can chart bodies of the discovered system. Upgrades to the Orbital Array with Remote Sensing.§!
+[现译]
+天文台的升级版。无线电仪器扩大了它的范围，使它对邻近系统的视野更加清晰。\n\n§Y将天文观测范围提高到75，可以绘制发现系统的天体图。轨道阵列遥感升级。§!
+
+@@ ID 74 | building_core_space_telescope
+[原文]
+Astronomical Observatory: Orbital Array
+[现译]
+天文台：轨道阵列
+
+@@ ID 75 | building_core_space_telescope_desc
+[原文]
+The orbital upgrade of the observatory. Above the atmosphere it reaches farther and resolves the nearby sky more finely.\n\n§YRaises Astronomical Observation to 140, its maximum range, with the best odds of charting the discovered system's bodies.§!
+[现译]
+天文台的轨道升级。在大气层之上，它能到达更远的地方，并能更精细地分辨出附近的天空。\n\n§Y将天文观测提升至最大范围140，最大概率绘制已发现星系的天体图。§!
+
+@@ ID 76 | decision_core_astronomical_observation
+[原文]
+Astronomical Observation
+[现译]
+天文观测
+
+@@ ID 77 | decision_core_astronomical_observation_desc
+[原文]
+Commit our astronomers and observatory to a long, funded campaign studying the nearby sky.
+[现译]
+让我们的天文学家和天文台投入一项长期的、有资助的运动来研究附近的天空。
+
+@@ ID 78 | decision_core_astronomical_observation_tooltip
+[原文]
+Dedicates an observation campaign to one region of the sky.\n\n§HWhat this programme delivers:§!\n£ship_size_science£ reveals §Ya single§! neighbouring system, drawn at random\n£ship_size_science£ only the star is charted: no planets, no moons, no resources\n£ship_size_science£ range depends on the telescope built: §Y35§! (observatory), §Y75§! (radio array), §Y140§! (orbital array)\n\n§RRepeatable: each campaign makes the next one 30% dearer.§!
+[现译]
+对天空的某一区域进行观测活动。\n\n§H此程序提供的内容：§!\n£ship_size_science£显示§Y单个§!邻近系统，随机抽取\n£ship_size_science£只有恒星被绘制：没有行星，没有卫星，没有资源\n£ship_size_science£范围取决于建造的望远镜：§Y35§!（天文台），§Y75§!（无线电阵列），§Y140§!（轨道阵列）\n\n§R可重复：每个活动都会使下一个活动的价格上涨30%。§!
+
+@@ ID 79 | core_mod_suborbital
+[原文]
+Suborbital Flight
+[现译]
+亚轨道飞行
+
+@@ ID 80 | mod_core_mod_suborbital
+[原文]
+Suborbital Flight
+[现译]
+亚轨道飞行
+
+@@ ID 81 | core_mod_suborbital_desc
+[原文]
+The first launches proved that space can be reached. This momentum lasts ten years.
+[现译]
+第一次发射证明了太空是可以到达的。这种势头可以持续十年。
+
+@@ ID 82 | core_mod_echec_lancement
+[原文]
+Launch Program Delayed
+[现译]
+启动计划延迟
+
+@@ ID 83 | mod_core_mod_echec_lancement
+[原文]
+Launch Program Delayed
+[现译]
+启动计划延迟
+
+@@ ID 84 | core_mod_echec_lancement_desc
+[原文]
+An accident demands a careful review of procedures.
+[现译]
+事故需要仔细审查程序。
+
+@@ ID 85 | core_mod_satellites
+[原文]
+First Satellites
+[现译]
+第一个人造卫星
+
+@@ ID 86 | mod_core_mod_satellites
+[原文]
+First Satellites
+[现译]
+第一个人造卫星
+
+@@ ID 87 | core_mod_satellites_desc
+[原文]
+Orbital instruments extend our knowledge of the sky for ten years.
+[现译]
+轨道仪器将我们对天空的认识扩展了十年。
+
+@@ ID 88 | core_mod_vol_habite
+[原文]
+Crewed Flight
+[现译]
+载人飞行
+
+@@ ID 89 | mod_core_mod_vol_habite
+[原文]
+Crewed Flight
+[现译]
+载人飞行
+
+@@ ID 90 | core_mod_vol_habite_desc
+[原文]
+Our species has crossed the boundary of the atmosphere. Public momentum lasts ten years.
+[现译]
+人类已经跨越了大气层的边界。公共动力持续十年。
+
+@@ ID 91 | core_mod_premier_corps
+[原文]
+First Visited World
+[现译]
+首次造访的世界
+
+@@ ID 92 | mod_core_mod_premier_corps
+[原文]
+First Visited World
+[现译]
+首次造访的世界

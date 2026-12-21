@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ KO_CodomEvolution: "Codominant Evolution"
+ KO_CodomEvolution_desc: "Our civilization was not forged by one rising over the other, but by growing side by side - shaping culture, technology, and identity together. Two species, one world. United not by conquest, but by coexistence."
+ origin_tooltip_codomevo_effects: "- $HOMEWORLD$$TABBED_NEW_LINE$- £pop£ §IOrganic Pops§! with §YFull Citizenship§!: 1/2 of $TABBED_NEW_LINE$Starting Population$TABBED_NEW_LINE$- Starting Leaders include members of this$TABBED_NEW_LINE$Species$TABBED_NEW_LINE$- $PLANETARY_MODIFIERS$ ['concept_prosp_uni']"
+ KO_CodomEvoSecondSpecies: "Codominant Species"

@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ mem_star_survey_star_pictures:0 "恒星制导"
+ mem_star_survey_powerplant_tuning:0 "恒星数据校准"
+ paul_star_pictures:0 "$mem_star_survey_star_pictures$"
+ paul_powerplant_tuning:0 "$mem_star_survey_powerplant_tuning$"

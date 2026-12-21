@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ KO_HiveAmalgam: "Amalgamation"
+ KO_HiveAmalgam_desc: "This hive consumed its homeworld entirely, reshaping every surface into pulsing biomass and synaptic networks. Only the collective will remains."
+ KO_HiveAmalgam_effects: "- Homeworld:$TABBED_NEW_LINE$- ['concept_KO_HiveWorld']$TABBED_NEW_LINE$- Planetary Features: ['concept_KO_consolidated_resources']$TABBED_NEW_LINE$- If any owned species has the §YOrganic§! trait:$TABBED_NEW_LINE$$t$- Planetary Features: ['concept_organic_slurry']\n- Waives §YTechnology§! requirements for the §YHive Worlds§! Ascension Perk\n\n§RPenalties:§!$TABBED_NEW_LINE$- $HOME_SYSTEM$ Planets are ['concept_pc_molten', Molten Worlds] or ['concept_pc_barren', Barren Worlds] devoid of any resources"
+ concept_KO_HiveWorld: "Deficient $pc_hive$"
+ concept_KO_HiveWorld_desc: "- Base Habitability: §Y0%§!\n- Resources from Jobs: §G+10%§!\n- Automatic Resettlement Destination Chance: §G+50%§!\n- Initial £blocker£ Blockers reduce Jobs from Districts, Housing, and District Capacity.\n\n§L$pc_hive_desc$§!"
+ KO_neural_clot: "Neural Clot"
+ KO_neural_clot_desc: "A blockage in the hive's synaptic network has rendered a vital node inert, crippling development in this region."
+ KO_DormantBiomass: "Dormant Biomass"
+ KO_DormantBiomass_desc: "A portion of the organism stalled mid-growth. The tissue is viable but inert, waiting for a directive to finish what was started."

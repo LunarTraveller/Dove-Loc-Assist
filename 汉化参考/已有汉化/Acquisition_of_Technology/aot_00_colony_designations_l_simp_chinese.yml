@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+ col_habitat_dm: "$sr_dark_matter$居住站"
+ col_habitat_dm_desc: "暗物质和$acot_sr_dark_energy$产生器在建筑和居民的日常生活中随处可见。"
+ col_habitat_stellarite: "$acot_sr_stellarite$居住站"
+ col_habitat_stellarite_desc: "$acot_sr_stellarite$产生器和工厂在四处轰鸣，已经成为非常普遍和平凡的景象。"
+ col_phanon_macripp: "符文能量星球"
+ col_phanon_macripp_desc: "符文能量产生器和工厂占据了地表的大部分，其景象随处可见但宛如鬼斧神工。"
+ col_habitat_phanon: "$phanon_tier$居住站"
+ col_habitat_phanon_desc: "符文能量产生器和工厂在四处轰鸣，已经成为非常普遍和平凡的景象。"
+ col_sigma_solaripp: "$acot_sr_stellarite$能量星球"
+ col_sigma_solaripp_desc: "$acot_sr_stellarite$能量产生器和工厂占据了地表的大部分，其景象随处可见但宛如鬼斧神工。"
