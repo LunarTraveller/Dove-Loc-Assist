@@ -3,6 +3,12 @@
 importScripts('src/config.js');
 const RUNTIME_CONFIG = globalThis.PTA2.config;
 const CHANNEL = 'paratranz-autofill-2';
+const TAB_SESSION_PREFIX = 'pta2-tab-session:';
+
+function tabSessionKey(sender) {
+  const tabId = sender && sender.tab && sender.tab.id;
+  return Number.isInteger(tabId) ? TAB_SESSION_PREFIX + tabId : null;
+}
 
 function baseFor(target) {
   if (target === 'vscode') return RUNTIME_CONFIG.vscode;
@@ -74,11 +80,24 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message.type === 'session-get') {
-    chrome.storage.session.get(message.defaults || {}, result => sendResponse(result));
+    const defaults = message.defaults || {};
+    const key = tabSessionKey(sender);
+    if (!key) {
+      sendResponse({ ...defaults });
+      return false;
+    }
+    chrome.storage.session.get(key, result => {
+      sendResponse({ ...defaults, ...(result && result[key] || {}) });
+    });
     return true;
   }
   if (message.type === 'session-set') {
-    chrome.storage.session.set(message.values || {}, () => {
+    const key = tabSessionKey(sender);
+    if (!key) {
+      sendResponse({ ok: false, error: 'tab_context_missing' });
+      return false;
+    }
+    chrome.storage.session.set({ [key]: message.values || {} }, () => {
       if (chrome.runtime.lastError) {
         sendResponse({ ok: false, error: chrome.runtime.lastError.message });
       } else {
@@ -88,4 +107,32 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   return false;
+});
+
+async function stopHunyuanAfterLastSmallTab() {
+  try {
+    await fetch(RUNTIME_CONFIG.dsh.base + '/v1/hunyuan/stop', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-PTA-Token': RUNTIME_CONFIG.dsh.token },
+      body: '{}'
+    });
+  } catch { /* best-effort cleanup when the gateway is unavailable */ }
+}
+
+// One tab's mode/confirmation never becomes another tab's session. Closing a
+// small-mode tab stops Hunyuan only when no other live tab still uses it.
+chrome.tabs.onRemoved.addListener(tabId => {
+  const key = TAB_SESSION_PREFIX + tabId;
+  chrome.storage.session.get(key, record => {
+    const removed = record && record[key];
+    chrome.storage.session.remove(key, () => {
+      void chrome.runtime.lastError;
+      if (!removed || removed.mode !== 'small') return;
+      chrome.storage.session.get(null, all => {
+        const anotherSmallTab = Object.entries(all || {}).some(([name, value]) =>
+          name.startsWith(TAB_SESSION_PREFIX) && value && value.mode === 'small');
+        if (!anotherSmallTab) void stopHunyuanAfterLastSmallTab();
+      });
+    });
+  });
 });

@@ -212,6 +212,52 @@
       :host([data-theme="light"]) .directory-empty { color: #6b7c93; }
       :host([data-theme="light"]) .directory-status { color: #475569; }
       :host([data-theme="light"]) .directory-status.error { color: #b91c1c; }
+      .confirm-backdrop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+        padding: 16px; background: rgba(6, 9, 14, .72); backdrop-filter: blur(2px); }
+      .confirm-dialog { box-sizing: border-box; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto;
+        overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; padding: 16px;
+        border: 1px solid rgba(125, 145, 180, .42); border-radius: 14px; background: #191c22; color: #e6e9ef;
+        box-shadow: 0 18px 55px rgba(0, 0, 0, .55); font: 13px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        text-align: left; overflow-wrap: anywhere; }
+      .confirm-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .confirm-title { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+      .confirm-close { all: unset; flex: none; padding: 2px 7px; border-radius: 6px; color: #9da9ba; font-size: 21px; line-height: 1.2;
+        cursor: pointer; }
+      .confirm-close:hover { background: #2a3140; color: #e6e9ef; }
+      .confirm-message { color: #c5cfdf; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .confirm-message:empty { display: none; }
+      .confirm-details { margin: 0; padding: 8px 10px 8px 26px; display: grid; gap: 4px; border: 1px solid #303b4d; border-radius: 8px;
+        background: #13161c; color: #b8c6da; font-size: 12px; line-height: 1.5; }
+      .confirm-detail { overflow-wrap: anywhere; }
+      .confirm-detail::marker { color: #6cb6ff; }
+      .confirm-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 2px; }
+      .confirm-button { max-width: 100%; padding: 6px 13px; border: 1px solid #42516a; border-radius: 7px;
+        background: #242b37; color: #dce4ef; font: inherit; font-size: 12.5px; line-height: 1.4; cursor: pointer;
+        white-space: normal; overflow-wrap: anywhere; text-align: center; }
+      .confirm-button:hover { background: #2d3a4d; border-color: #58a6ff; }
+      .confirm-button.primary { border-color: #2f8fef; background: #2f8fef; color: #fff; font-weight: 650; }
+      .confirm-button.primary:hover { background: #43a0f5; border-color: #58a6ff; }
+      .confirm-dialog[data-kind="stop-hunyuan"] .confirm-button.primary { border-color: #c2832f; background: #a96b22; color: #fff; }
+      .confirm-dialog[data-kind="stop-hunyuan"] .confirm-button.primary:hover { background: #c07b29; border-color: #e0a04c; }
+      :host([data-theme="light"]) .confirm-backdrop { background: rgba(15, 23, 42, .38); }
+      :host([data-theme="light"]) .confirm-dialog {
+        border-color: #cbd5e1; background: #ffffff; color: #1f2937; box-shadow: 0 18px 55px rgba(31, 56, 88, .28);
+      }
+      :host([data-theme="light"]) .confirm-close { color: #64748b; }
+      :host([data-theme="light"]) .confirm-close:hover { background: #eff6ff; color: #111827; }
+      :host([data-theme="light"]) .confirm-message { color: #475569; }
+      :host([data-theme="light"]) .confirm-details { border-color: #d7e2ef; background: #f8fbff; color: #334155; }
+      :host([data-theme="light"]) .confirm-detail::marker { color: #1677ff; }
+      :host([data-theme="light"]) .confirm-button { border-color: #cbd5e1; background: #f8fbff; color: #334155; }
+      :host([data-theme="light"]) .confirm-button:hover { background: #eaf3ff; border-color: #1677ff; }
+      :host([data-theme="light"]) .confirm-button.primary { border-color: #1677ff; background: #1677ff; color: #ffffff; }
+      :host([data-theme="light"]) .confirm-button.primary:hover { border-color: #0e64d2; background: #0e64d2; }
+      :host([data-theme="light"]) .confirm-dialog[data-kind="stop-hunyuan"] .confirm-button.primary {
+        border-color: #b45309; background: #b45309; color: #ffffff;
+      }
+      :host([data-theme="light"]) .confirm-dialog[data-kind="stop-hunyuan"] .confirm-button.primary:hover {
+        border-color: #92400e; background: #92400e;
+      }
       @keyframes pulse { 50% { opacity: .35; } }
     `;
 
@@ -251,7 +297,7 @@
       ['api', 'API 模式', '有道初译 → 默认由 DSH 校对 → 填入'],
       ['app', 'APP 模式', '经有道翻译软件取初稿 → DSH 校对 → 填入'],
       ['document', '文档模式', '从指定目录打开本地译文并填入'],
-      ['small', '小模型模式', '待部署混元（MT3）的设备启用']
+      ['small', '小模型模式', '混元（MT3）初译 → DSH 校对 → 填入（点击后确认）']
     ];
     for (const [mode, name, description] of choices) {
       const button = element('button', 'mode-button');
@@ -259,11 +305,9 @@
       button.dataset.mode = mode;
       button.append(element('span', 'mode-name', name), element('span', 'mode-desc', description));
       if (mode === 'small') {
-        button.disabled = true;
-        button.title = '本机尚未部署混元（MT3）小模型，待另一台设备完成接入后启用。';
-      } else {
-        button.addEventListener('click', () => callbacks.onChooseMode?.(mode));
+        button.title = '点击后确认是否启动本机混元（MT3）并处理当前词条。';
       }
+      button.addEventListener('click', () => callbacks.onChooseMode?.(mode));
       modeButtons.appendChild(button);
     }
     chooser.appendChild(modeButtons);
@@ -380,7 +424,35 @@
       directoryQuickLabel, directoryQuick, directoryList, directoryStatus, directoryFooter
     );
     directoryBackdrop.appendChild(directoryDialog);
-    shadow.append(style, panel, directoryBackdrop);
+    const confirmBackdrop = element('div', 'confirm-backdrop');
+    confirmBackdrop.hidden = true;
+    confirmBackdrop.dataset.kind = 'default';
+    const confirmDialog = element('section', 'confirm-dialog');
+    confirmDialog.setAttribute('role', 'dialog');
+    confirmDialog.setAttribute('aria-modal', 'true');
+    confirmDialog.setAttribute('aria-labelledby', 'paratranz-autofill-2-confirm-title');
+    confirmDialog.setAttribute('aria-describedby', 'paratranz-autofill-2-confirm-message');
+    confirmDialog.dataset.kind = 'default';
+    const confirmHeader = element('div', 'confirm-header');
+    const confirmTitle = element('h2', 'confirm-title', '请确认操作');
+    confirmTitle.id = 'paratranz-autofill-2-confirm-title';
+    const confirmClose = element('button', 'confirm-close', '×');
+    confirmClose.type = 'button';
+    confirmClose.setAttribute('aria-label', '关闭确认弹窗');
+    confirmHeader.append(confirmTitle, confirmClose);
+    const confirmMessage = element('div', 'confirm-message');
+    confirmMessage.id = 'paratranz-autofill-2-confirm-message';
+    const confirmDetails = element('ul', 'confirm-details');
+    confirmDetails.hidden = true;
+    const confirmFooter = element('div', 'confirm-footer');
+    const confirmCancel = element('button', 'confirm-button', '取消');
+    confirmCancel.type = 'button';
+    const confirmConfirm = element('button', 'confirm-button primary', '确认');
+    confirmConfirm.type = 'button';
+    confirmFooter.append(confirmCancel, confirmConfirm);
+    confirmDialog.append(confirmHeader, confirmMessage, confirmDetails, confirmFooter);
+    confirmBackdrop.appendChild(confirmDialog);
+    shadow.append(style, panel, directoryBackdrop, confirmBackdrop);
     host.style.cssText = 'all: initial; position: fixed; right: 16px; bottom: 16px; z-index: 2147483647; display: block;';
 
     let state = {
@@ -395,6 +467,8 @@
     let currentDirectory = '';
     let parentDirectory = null;
     let lastDirectory = '';
+    let confirmResolver = null;
+    let confirmReturnFocus = null;
     toggle.addEventListener('click', () => callbacks.onToggle?.(!state.enabled));
     proofreadModelSelect.addEventListener('change', () => callbacks.onProofreadModelChange?.(proofreadModelSelect.value));
     proofreadEffortSelect.addEventListener('change', () => callbacks.onProofreadEffortChange?.(proofreadEffortSelect.value));
@@ -554,8 +628,76 @@
       if (event.key === 'Escape') { event.preventDefault(); closeDirectoryBrowser(); }
     });
 
+    function confirmString(value, fallback) {
+      return typeof value === 'string' && value.trim() ? value : fallback;
+    }
+
+    function settleConfirm(value) {
+      if (!confirmResolver) return false;
+      const resolve = confirmResolver;
+      const restoreTarget = confirmReturnFocus;
+      confirmResolver = null;
+      confirmReturnFocus = null;
+      confirmBackdrop.hidden = true;
+      try { resolve(Boolean(value)); } catch {}
+      if (restoreTarget && restoreTarget !== documentLike.body && restoreTarget.isConnected !== false &&
+          typeof restoreTarget.focus === 'function') {
+        try { restoreTarget.focus(); } catch {}
+      }
+      return true;
+    }
+
+    function confirmAction(options = {}) {
+      const opts = options && typeof options === 'object' ? options : {};
+      if (confirmResolver) settleConfirm(false);
+      confirmReturnFocus = shadow.activeElement || documentLike.activeElement || null;
+      const kind = typeof opts.kind === 'string' ? opts.kind.trim() : '';
+      const defaultTitle = kind === 'start-hunyuan'
+        ? '开始运行混元（MT3）？'
+        : kind === 'stop-hunyuan'
+          ? '停止运行混元（MT3）？'
+          : '请确认操作';
+      const defaultConfirmLabel = kind === 'start-hunyuan'
+        ? '确认并开始'
+        : kind === 'stop-hunyuan'
+          ? '确认停止'
+          : '确认';
+      const details = Array.isArray(opts.details)
+        ? opts.details.filter(item => typeof item === 'string' && item.trim()).map(item => item.trim())
+        : [];
+      confirmDialog.dataset.kind = kind || 'default';
+      confirmBackdrop.dataset.kind = kind || 'default';
+      confirmTitle.textContent = confirmString(opts.title, defaultTitle);
+      confirmMessage.textContent = confirmString(opts.message, '请确认是否继续此操作。');
+      confirmDetails.replaceChildren(...details.map(item => element('li', 'confirm-detail', item)));
+      confirmDetails.hidden = details.length === 0;
+      confirmConfirm.textContent = confirmString(opts.confirmLabel, defaultConfirmLabel);
+      confirmCancel.textContent = confirmString(opts.cancelLabel, '取消');
+      confirmBackdrop.hidden = false;
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        try { (kind === 'stop-hunyuan' ? confirmCancel : confirmConfirm).focus(); } catch {}
+      });
+    }
+
+    confirmConfirm.addEventListener('click', () => { settleConfirm(true); });
+    confirmCancel.addEventListener('click', () => { settleConfirm(false); });
+    confirmClose.addEventListener('click', () => { settleConfirm(false); });
+    confirmBackdrop.addEventListener('click', event => {
+      if (event.target === confirmBackdrop) settleConfirm(false);
+    });
+    documentLike.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !confirmResolver) return;
+      event.preventDefault();
+      event.stopPropagation();
+      settleConfirm(false);
+    }, true);
+
     function renderProofreadSettings() {
       const options = state.proofreadOptions;
+      const helpText = state.mode === 'small'
+        ? '仅影响 DSH 校对；小模型模式必须经过 DSH 校对，不能跳过。'
+        : '仅影响 DSH 校对；跳过校对时不调用模型。';
       const defaultTarget = options && options.default ? options.default : null;
       const models = options && Array.isArray(options.models) ? options.models : [];
       const target = state.proofreadTarget || defaultTarget;
@@ -587,7 +729,7 @@
         proofreadEffortSelect.disabled = true;
         proofreadHelp.textContent = state.proofreadCatalogStatus === 'error'
           ? '无法读取 DSH 模型列表；仍可使用当前设置，重新展开可重试。'
-          : '仅影响 DSH 校对；跳过校对时不调用模型。';
+          : helpText;
         return;
       }
 
@@ -616,7 +758,7 @@
         proofreadEffortSelect.appendChild(option);
       }
       proofreadEffortSelect.disabled = currentModel.efforts.length === 0;
-      proofreadHelp.textContent = '仅影响 DSH 校对；跳过校对时不调用模型。';
+      proofreadHelp.textContent = helpText;
     }
 
     function setSession(next) {
@@ -666,7 +808,7 @@
       }
     }
 
-    return { host, panel, setSession, setStatus, setWarning, openDirectoryBrowser, closeDirectoryBrowser };
+    return { host, panel, setSession, setStatus, setWarning, openDirectoryBrowser, closeDirectoryBrowser, confirmAction };
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { createPanel };

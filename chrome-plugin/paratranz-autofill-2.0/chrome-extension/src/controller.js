@@ -1,9 +1,9 @@
 (function attachController(root) {
   'use strict';
 
-  const MODES = ['api', 'app', 'document'];
-  const GATEWAY_MODES = ['api', 'app'];
-  const LABELS = { api: 'API 模式', app: 'APP 模式', document: '文档模式' };
+  const MODES = ['api', 'app', 'document', 'small'];
+  const GATEWAY_MODES = ['api', 'app', 'small'];
+  const LABELS = { api: 'API 模式', app: 'APP 模式', document: '文档模式', small: '小模型模式' };
   const UNVERIFIED_WARNING = '有道机器初稿，尚未经过 DSH 校对，请自行校对。';
   const isGatewayMode = value => GATEWAY_MODES.includes(value);
 
@@ -43,6 +43,9 @@
     const now = deps.now || Date.now;
     const retryDelay = deps.retryDelay || 1800;
     const autoSaveTimeout = deps.autoSaveTimeout || 8000;
+    const confirmAction = typeof deps.confirmAction === 'function'
+      ? deps.confirmAction
+      : (typeof ui.confirmAction === 'function' ? options => ui.confirmAction(options) : () => Promise.resolve(false));
 
     let initialized = false;
     let enabled = true;
@@ -61,6 +64,9 @@
     let proofreadOptions = null;
     let proofreadCatalogStatus = 'idle';
     let proofreadOptionsPromise = null;
+    let modeTransition = false;
+    let switchingFromSmall = null;
+    let stopWarning = null;
 
     function persistSession() {
       return storage.setSession({ mode, skipProofread: isGatewayMode(mode) ? skipProofread : false }).catch(() => {});
@@ -80,6 +86,10 @@
     }
 
     function showWarning(warning) {
+      if (stopWarning) {
+        if (warning && warning !== stopWarning) return;
+        warning = stopWarning;
+      }
       if (!warning) {
         if (warningCache !== '') {
           warningCache = '';
@@ -127,11 +137,13 @@
 
     function statusForJob(job) {
       const app = job.provider === 'app';
+      const hunyuan = job.provider === 'hunyuan';
       switch (job.stage || job.status) {
         case 'youdao_draft': return app ? '有道 APP 翻译中…' : '有道初译中…';
+        case 'hunyuan_draft': return '混元（MT3）初译中…';
         case 'dsh_proofreading': return 'DSH 校对中…';
         case 'validating': return '正在校验保护片段…';
-        case 'queued': return app ? 'APP 任务排队中…' : 'DSH 任务排队中…';
+        case 'queued': return hunyuan ? '混元（MT3）任务排队中…' : (app ? 'APP 任务排队中…' : 'DSH 任务排队中…');
         default: return '正在等待 DSH 任务结果…';
       }
     }
@@ -202,15 +214,18 @@
       const message = result && result.message || '';
       const retry = { kind: 'retry', label: '重试' };
       const app = req.provider === 'app';
+      const hunyuan = req.provider === 'hunyuan';
       const draftVia = app ? '有道翻译软件取稿仍由 DSH 网关执行' : '有道初译仍由 DSH 网关执行';
       if (isTransportFailure(result)) {
         setRetryFailure(req.signature, true);
         ui.setStatus('warning', 'DSH 未启动或网关未连接');
         showWarning({
-          text: skipProofread
-            ? `DSH 未启动或网关未连接。即使已勾选跳过校对，${draftVia}；请启动 DSH，恢复后会自动重试。`
-            : 'DSH 未启动或校对网关未连接。请启动 DSH；恢复后会自动重试。也可以主动选择跳过校对，只填入有道初稿并自行校对。',
-          actions: skipProofread ? [retry] : [retry, skipAction()]
+          text: hunyuan
+            ? 'DSH 未启动或网关未连接。请启动 DSH，恢复后会自动重试；小模型模式必须经过 DSH 网关与校对，不会直连混元或填入未校对初稿。'
+            : (skipProofread
+              ? `DSH 未启动或网关未连接。即使已勾选跳过校对，${draftVia}；请启动 DSH，恢复后会自动重试。`
+              : 'DSH 未启动或校对网关未连接。请启动 DSH；恢复后会自动重试。也可以主动选择跳过校对，只填入有道初稿并自行校对。'),
+          actions: hunyuan ? [retry] : (skipProofread ? [retry] : [retry, skipAction()])
         });
         return;
       }
@@ -228,15 +243,17 @@
         setRetryFailure(req.signature, true);
         ui.setStatus('warning', 'DSH 校对器不可用');
         showWarning({
-          text: message || 'DSH 当前没有可用的默认校对模型。请检查 DSH 模型配置，或主动跳过校对。',
-          actions: skipProofread ? [retry] : [retry, skipAction()]
+          text: message || (hunyuan
+            ? 'DSH 当前没有可用的校对模型。小模型模式必须经过 DSH 校对，请检查 DSH 模型配置。'
+            : 'DSH 当前没有可用的默认校对模型。请检查 DSH 模型配置，或主动跳过校对。'),
+          actions: hunyuan || skipProofread ? [retry] : [retry, skipAction()]
         });
         return;
       }
       if (code === 'proofread_failed') {
         setRetryFailure(req.signature, false);
         ui.setStatus('error', 'DSH 校对失败，本次未填入');
-        showWarning({ text: message || 'DSH 校对失败，本次未填入。', actions: [retry, skipAction()] });
+        showWarning({ text: message || 'DSH 校对失败，本次未填入。', actions: hunyuan ? [retry] : [retry, skipAction()] });
         return;
       }
       if (code === 'validation_failed' || code === 'empty_candidate') {
@@ -249,6 +266,21 @@
         setRetryFailure(req.signature, false);
         ui.setStatus('error', 'DSH 任务已丢失');
         showWarning({ text: '翻译任务已丢失（DSH 可能已重启），本次未填入。', actions: [retry] });
+        return;
+      }
+      if (code.startsWith('hunyuan_')) {
+        setRetryFailure(req.signature, false);
+        const statusByCode = {
+          hunyuan_start_failed: '混元（MT3）启动失败，未填入',
+          hunyuan_port_conflict: '混元（MT3）端口被占用，未填入',
+          hunyuan_prepare_failed: 'DSH 准备混元提示包失败，未填入',
+          hunyuan_bad_result: '混元初稿未通过保护校验，未填入',
+          hunyuan_timeout: '混元初译超时，未填入',
+          hunyuan_call_failed: '混元初译失败，未填入',
+          hunyuan_unavailable: '本机混元（MT3）不可用，未填入'
+        };
+        ui.setStatus('error', statusByCode[code] || '混元（MT3）初译失败，未填入');
+        showWarning({ text: message || '本机混元（MT3）未能完成初译，本次未填入。', actions: [retry] });
         return;
       }
       if (code.startsWith('youdao_app_')) {
@@ -270,9 +302,12 @@
         return;
       }
       setRetryFailure(req.signature, false);
-      const label = app ? 'APP 模式' : 'API 模式';
+      const label = app ? 'APP 模式' : (hunyuan ? '小模型模式' : 'API 模式');
       ui.setStatus('error', `${label}失败，未填入`);
-      showWarning({ text: message || result?.detail || `${label}失败（${code}）`, actions: [retry, skipAction()] });
+      showWarning({
+        text: message || result?.detail || `${label}失败（${code}）`,
+        actions: hunyuan ? [retry] : [retry, skipAction()]
+      });
     }
 
     async function startDocument(req) {
@@ -307,7 +342,10 @@
 
     async function startGateway(req, provider) {
       const app = provider === 'app';
-      ui.setStatus('checking', app ? '正在连接 DSH 网关并检查有道翻译软件…' : '正在连接 DSH 网关…');
+      const hunyuan = provider === 'hunyuan';
+      ui.setStatus('checking', hunyuan
+        ? '正在连接 DSH 网关并检查混元（MT3）…'
+        : (app ? '正在连接 DSH 网关并检查有道翻译软件…' : '正在连接 DSH 网关…'));
       const health = await transport('dsh', 'GET', '/health', undefined, 5000);
       if (active !== req) return;
       if (!health || !health.ok) {
@@ -316,7 +354,7 @@
         return;
       }
       gatewayStatus = health;
-      if (!app && !health.credentialsConfigured) {
+      if (provider === 'api' && !health.credentialsConfigured) {
         active = null;
         mapGatewayFailure(req, { error: 'credentials_missing', message: '尚未配置有道凭据' });
         return;
@@ -334,14 +372,34 @@
         });
         return;
       }
+      if (hunyuan && health.hunyuanModeAvailable === false) {
+        active = null;
+        mapGatewayFailure(req, {
+          error: 'hunyuan_unavailable',
+          message: '当前 DSH 网关未启用本机混元（MT3），请更新并重新加载网关后重试。'
+        });
+        return;
+      }
+      if (hunyuan) {
+        ui.setStatus('checking', '正在启动混元（MT3）并等待就绪…');
+        const started = await transport('dsh', 'POST', '/v1/hunyuan/start', {}, 125000);
+        if (active !== req) return;
+        if (!started || !started.ok) {
+          active = null;
+          mapGatewayFailure(req, started || { error: 'hunyuan_start_failed' });
+          return;
+        }
+      }
       showWarning(null);
-      ui.setStatus('checking', app ? '正在提交 APP 翻译任务…' : '正在提交有道初译任务…');
+      ui.setStatus('checking', hunyuan
+        ? '正在提交混元初译任务…'
+        : (app ? '正在提交 APP 翻译任务…' : '正在提交有道初译任务…'));
       const jobInput = {
         source: req.entry.source,
         key: req.entry.key,
         filePath: req.entry.filePath,
         project: req.entry.projectId || '',
-        skipProofread,
+        skipProofread: hunyuan ? false : skipProofread,
         provider
       };
       if (proofreadTarget) jobInput.proofreadTarget = stripProofreadTarget(proofreadTarget);
@@ -384,7 +442,7 @@
         }
         ui.setStatus('checking', '与 DSH 的连接暂时中断，正在重试任务…');
         showWarning({
-          text: '与 DSH 的连接暂时中断，任务编号仍保留，正在自动重试；不会重复提交有道请求。',
+          text: `与 DSH 的连接暂时中断，任务编号仍保留，正在自动重试；不会重复提交${req.provider === 'hunyuan' ? '混元' : '有道'}请求。`,
           actions: [{ kind: 'retry', label: '重试' }]
         });
         return;
@@ -431,7 +489,7 @@
         warnings: Array.isArray(result.warnings) ? result.warnings.filter(item => typeof item === 'string') : [],
         autoSaveSafe: result.autoSaveSafe === true && !unverified && result.uncertain !== true,
         model: result.model || null,
-        draftProvider: job.provider === 'app' ? 'app' : 'api'
+        draftProvider: job.provider === 'app' ? 'app' : (job.provider === 'hunyuan' ? 'hunyuan' : 'api')
       };
       if (unverified && req.skipProofread && !candidate.warnings.some(item => item.includes('尚未经过 DSH 校对'))) {
         candidate.warnings.push(UNVERIFIED_WARNING);
@@ -457,19 +515,25 @@
         };
       }
       if (candidate.warnings.length > 0 || candidate.uncertain) {
+        const fromHunyuan = candidate.draftProvider === 'hunyuan';
         return {
           state: 'warning',
-          text: '已填入带提醒的 DSH 校稿，请人工确认',
-          tooltip: 'DSH 已校对，但存在需要人工确认的提示，因此不会自动保存。\n' + candidate.warnings.join('\n')
+          text: fromHunyuan ? '已填入带提醒的混元初稿 DSH 校稿，请人工确认' : '已填入带提醒的 DSH 校稿，请人工确认',
+          tooltip: (fromHunyuan ? '混元（MT3）初稿已经 DSH 校对，' : 'DSH 已校对，') +
+            '但存在需要人工确认的提示，因此不会自动保存。\n' + candidate.warnings.join('\n')
         };
       }
       const model = candidate.model || {};
       const modelLabel = model.name || model.model || '';
       const effortLabel = model.reasoningEffort ? ` · 思考 ${model.reasoningEffort}` : '';
+      const fromHunyuan = candidate.draftProvider === 'hunyuan';
       return {
         state: 'success',
-        text: '已填入 DSH 校对译稿' + (modelLabel ? ` · ${modelLabel}${effortLabel}` : ''),
-        tooltip: '已填入经 DSH 校对并通过保护片段校验的译稿。请检查后决定是否保存。' +
+        text: (fromHunyuan ? '已填入混元初稿经 DSH 校稿' : '已填入 DSH 校对译稿') +
+          (modelLabel ? ` · ${modelLabel}${effortLabel}` : ''),
+        tooltip: (fromHunyuan
+          ? '已填入由混元（MT3）初译、经 DSH 校对并通过保护片段校验的译稿。'
+          : '已填入经 DSH 校对并通过保护片段校验的译稿。') + '请检查后决定是否保存。' +
           (candidate.warnings.length ? '\n' + candidate.warnings.join('\n') : '')
       };
     }
@@ -565,7 +629,7 @@
     }
 
     async function tick() {
-      if (!initialized || !enabled || !mode) return;
+      if (!initialized || !enabled || !mode || modeTransition) return;
       const entry = page.readCurrentEntry();
       if (!entry) {
         if (lastSeen !== null || handled) {
@@ -632,7 +696,7 @@
         signature,
         entry,
         jobId: null,
-        provider: mode === 'app' ? 'app' : 'api',
+        provider: mode === 'app' ? 'app' : (mode === 'small' ? 'hunyuan' : 'api'),
         skipProofread: isGatewayMode(mode) ? skipProofread : false
       };
       active = req;
@@ -640,8 +704,7 @@
       else await startGateway(req, req.provider);
     }
 
-    function chooseMode(next) {
-      if (!MODES.includes(next)) return;
+    function selectMode(next) {
       mode = next;
       skipProofread = false;
       resetEntryState();
@@ -654,9 +717,141 @@
       }
       ui.setStatus('checking', '已选择模式，正在等待词条编辑器…');
       tick();
+      return true;
+    }
+
+    async function confirm(options) {
+      try {
+        return Boolean(await confirmAction(options));
+      } catch {
+        return false;
+      }
+    }
+
+    async function enterSmallMode() {
+      const confirmed = await confirm({
+        kind: 'start-hunyuan',
+        title: '开始运行混元（MT3）？',
+        message: '将使用本机混元（MT3）为当前词条生成初稿，再由 DSH 校对；只有通过最终校验的译文才会填入空译文框。',
+        details: [
+          '若混元尚未运行，会先在后台加载本地模型；首次加载需要一些时间。',
+          '混元只出初稿，本模式必须经过 DSH 校对，不能跳过。',
+          '确认后，本次小模型模式内的后续词条会自动处理；页面刷新或重新选择小模型模式时需要再次确认。',
+          '切换到其他模式时会再次确认，并停止混元以释放显存。'
+        ],
+        confirmLabel: '确认并开始',
+        cancelLabel: '取消'
+      });
+      if (!confirmed || modeTransition) return false;
+      return selectMode('small');
+    }
+
+    async function stopHunyuanForModeChange(nextMode = '') {
+      const targetLabel = nextMode ? LABELS[nextMode] || nextMode : '';
+      const confirmed = await confirm({
+        kind: 'stop-hunyuan',
+        title: '切换模式并停止混元（MT3）？',
+        message: targetLabel
+          ? `切换到${targetLabel}会停止本机混元（MT3）并释放显存，当前未完成的混元任务将被取消。`
+          : '离开小模型模式会停止本机混元（MT3）并释放显存，当前未完成的混元任务将被取消。',
+        details: [
+          '确认后会关闭本机混元模型；即使当前没有正在翻译的任务，也会释放它占用的显存。',
+          '取消则留在小模型模式，混元模型和当前任务保持原状。',
+          ...(targetLabel ? [] : ['确认后返回模式选择页，不会自动进入其他模式。'])
+        ],
+        confirmLabel: '停止混元并切换',
+        cancelLabel: '留在此模式'
+      });
+      if (!confirmed || mode !== 'small') return false;
+      modeTransition = true;
+      cancelActive();
+      resetEntryState();
+      ui.setStatus('checking', '正在停止混元（MT3）并释放显存…');
+      let result;
+      try {
+        result = await transport('dsh', 'POST', '/v1/hunyuan/stop', {}, 30000);
+      } catch (error) {
+        result = { ok: false, error: 'channel_error', detail: String(error && error.message || error) };
+      }
+      mode = null;
+      skipProofread = false;
+      resetEntryState();
+      syncUi();
+      persistSession();
+      modeTransition = false;
+      if (!result || !result.ok) {
+        const detail = result && (result.message || result.detail) || 'DSH 网关未确认停止结果';
+        ui.setStatus('warning', '已离开小模型模式，但混元可能仍在运行');
+        stopWarning = {
+          text: `未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动运行混元目录中的 stop_server.cmd。`,
+          actions: [{ kind: 'retry-stop-hunyuan', label: '重试停止混元' }]
+        };
+        warningCache = '';
+        showWarning(stopWarning);
+      } else if (!enabled) {
+        stopWarning = null;
+        showWarning(null);
+        ui.setStatus('off', '已关闭');
+      } else {
+        stopWarning = null;
+        showWarning(null);
+        ui.setStatus('checking', '已停止混元并释放显存，请选择翻译模式');
+      }
+      return true;
+    }
+
+    async function retryStopHunyuan() {
+      if (!stopWarning) return false;
+      ui.setStatus('checking', '正在重试停止混元（MT3）并释放显存…');
+      let result;
+      try {
+        result = await transport('dsh', 'POST', '/v1/hunyuan/stop', {}, 30000);
+      } catch (error) {
+        result = { ok: false, error: 'channel_error', detail: String(error && error.message || error) };
+      }
+      if (result && result.ok) {
+        stopWarning = null;
+        showWarning(null);
+        if (!mode) ui.setStatus(enabled ? 'checking' : 'off', enabled ? '已停止混元并释放显存，请选择翻译模式' : '已关闭');
+        return true;
+      }
+      const detail = result && (result.message || result.detail) || 'DSH 网关未确认停止结果';
+      stopWarning = {
+        text: `未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动运行混元目录中的 stop_server.cmd。`,
+        actions: [{ kind: 'retry-stop-hunyuan', label: '重试停止混元' }]
+      };
+      warningCache = '';
+      showWarning(stopWarning);
+      if (!mode) ui.setStatus('warning', '混元可能仍在运行，显存可能尚未释放');
+      return false;
+    }
+
+    function switchAwayFromSmall() {
+      if (switchingFromSmall) return switchingFromSmall;
+      switchingFromSmall = (async () => {
+        try {
+          return await stopHunyuanForModeChange();
+        } finally {
+          switchingFromSmall = null;
+        }
+      })();
+      return switchingFromSmall;
+    }
+
+    function chooseMode(next) {
+      if (!MODES.includes(next)) return false;
+      if (next === 'small') return enterSmallMode();
+      if (mode === 'small') {
+        return (async () => {
+          const switched = await switchAwayFromSmall();
+          return switched ? selectMode(next) : false;
+        })();
+      }
+      return selectMode(next);
     }
 
     function switchMode() {
+      if (mode === 'small') return switchAwayFromSmall();
       mode = null;
       skipProofread = false;
       resetEntryState();
@@ -664,6 +859,7 @@
       syncUi();
       persistSession();
       ui.setStatus(enabled ? 'checking' : 'off', enabled ? '请选择翻译模式' : '已关闭');
+      return true;
     }
 
     function toggleEnabled(next) {
@@ -795,7 +991,7 @@
 
     function setSkipProofread(next) {
       if (!isGatewayMode(mode)) return;
-      skipProofread = Boolean(next);
+      skipProofread = mode === 'small' ? false : Boolean(next);
       persistSession();
       syncUi();
       resetEntryState();
@@ -867,6 +1063,7 @@
       else if (kind === 'select-root') selectRoot();
       else if (kind === 'credentials') openCredentials();
       else if (kind === 'skip-proofread') setSkipProofread(true);
+      else if (kind === 'retry-stop-hunyuan') retryStopHunyuan();
     }
 
     async function init() {
@@ -878,12 +1075,34 @@
       autoSave = local.autoSave === true;
       theme = local.theme === 'light' ? 'light' : 'dark';
       proofreadTarget = sanitizeProofreadTarget(local.proofreadTarget);
-      mode = MODES.includes(session.mode) ? session.mode : null;
+      const persistedSmall = session.mode === 'small';
+      mode = MODES.includes(session.mode) && !persistedSmall ? session.mode : null;
       skipProofread = isGatewayMode(mode) && session.skipProofread === true;
+      if (persistedSmall) await persistSession();
       initialized = true;
       syncUi();
+      if (persistedSmall) {
+        // A page reload/end never inherits the previous confirmation. Stop any
+        // model left over from that small-mode session before offering modes.
+        ui.setStatus('checking', '正在清理上次小模型会话并释放显存…');
+        let cleanup;
+        try {
+          cleanup = await transport('dsh', 'POST', '/v1/hunyuan/stop', {}, 30000);
+        } catch (error) {
+          cleanup = { ok: false, error: 'channel_error', detail: String(error && error.message || error) };
+        }
+        if (!cleanup || !cleanup.ok) {
+          const detail = cleanup && (cleanup.message || cleanup.detail) || 'DSH 网关未确认停止结果';
+          ui.setStatus('warning', '上次小模型会话已结束，但混元可能仍在运行');
+          showWarning({
+            text: `页面刷新后旧的运行确认已失效，但未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动运行混元目录中的 stop_server.cmd。`,
+            actions: []
+          });
+          return;
+        }
+      }
       if (!mode) {
-        ui.setStatus('off', '请选择翻译模式');
+        ui.setStatus('off', persistedSmall ? '已停止上次的混元并释放显存，请选择翻译模式' : '请选择翻译模式');
         return;
       }
       if (!enabled) {
@@ -902,7 +1121,7 @@
         return {
           initialized, enabled, mode, autoSave, skipProofread, theme,
           proofreadTarget, proofreadOptions, proofreadCatalogStatus,
-          active, handled, lastFailure, gatewayStatus
+          active, handled, lastFailure, gatewayStatus, stopWarning
         };
       }
     };

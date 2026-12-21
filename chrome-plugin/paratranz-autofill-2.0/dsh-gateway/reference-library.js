@@ -6,6 +6,19 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const MAX_BASELINE_TERMS = 28
 const MAX_CONFIRMED_TERMS = 24
 const MAX_MEMORY = 5
+const MAX_HUNYUAN_EXAMPLES = 2
+const SIMILARITY_STOPWORDS = new Set([
+  'a', 'about', 'after', 'again', 'all', 'also', 'an', 'and', 'any', 'are', 'as',
+  'at', 'be', 'because', 'been', 'before', 'being', 'between', 'both', 'but', 'by',
+  'can', 'could', 'did', 'do', 'does', 'each', 'even', 'for', 'from', 'had', 'has',
+  'have', 'he', 'her', 'here', 'him', 'his', 'how', 'if', 'in', 'into', 'is', 'it',
+  'its', 'just', 'may', 'more', 'most', 'no', 'not', 'now', 'of', 'on', 'one',
+  'only', 'or', 'other', 'our', 'out', 'over', 'own', 'same', 'she', 'should', 'so',
+  'some', 'such', 'than', 'that', 'the', 'their', 'them', 'then', 'there', 'these',
+  'they', 'this', 'those', 'through', 'to', 'too', 'under', 'up', 'very', 'was',
+  'we', 'were', 'what', 'when', 'where', 'which', 'while', 'who', 'will', 'with',
+  'would', 'you', 'your', 'still', 'ever', 'every', 'much', 'many',
+])
 
 export function findWorkspaceRoot(start = HERE) {
   let current = path.resolve(start)
@@ -40,6 +53,22 @@ function includesPhrase(sourceLower, phrase) {
   const value = phrase.trim().toLowerCase()
   if (value.length < 2 || !/[\p{L}\p{N}]/u.test(value)) return false
   return sourceLower.includes(value)
+}
+
+function similarityTokens(text) {
+  const result = new Set()
+  for (let word of String(text || '').toLowerCase().match(/[a-z][a-z0-9']+/g) || []) {
+    if (word.length < 3 || SIMILARITY_STOPWORDS.has(word)) continue
+    if (word.length > 4 && word.endsWith('ies')) word = word.slice(0, -3) + 'y'
+    else if (word.length > 4 && word.endsWith('es')) word = word.slice(0, -2)
+    else if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) word = word.slice(0, -1)
+    result.add(word)
+  }
+  return result
+}
+
+function normalizeSourceForComparison(value) {
+  return String(value || '').replace(/\r\n?/g, '\n').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US')
 }
 
 function parseReferenceText(text) {
@@ -247,6 +276,50 @@ export class ReferenceLibrary {
       baselineTerms: baseline,
       translationMemory: memory,
       references,
+    }
+  }
+
+  /**
+   * Additional plain-text style examples for 混元 only. Exact source matches
+   * are deliberately excluded: a current entry's own reference answer must
+   * never be fed back to the draft model, and markup-free examples avoid
+   * confusing its placeholder vocabulary with real protected spans.
+   */
+  similarExamples({ source, filePath }) {
+    const base = this.loadBase()
+    const hints = this.projectHints(filePath)
+    const normalizedSource = normalizeSourceForComparison(source)
+    const wanted = similarityTokens(source)
+    if (wanted.size === 0) return []
+    const ranked = []
+    let order = 0
+    for (const row of base.translationMemory) {
+      order += 1
+      if (typeof row.source !== 'string' || typeof row.target !== 'string') continue
+      if (!this.projectMatches(row.project, hints)) continue
+      const rowSource = row.source.trim()
+      const rowTarget = row.target.trim()
+      if (!rowSource || !rowTarget || normalizeSourceForComparison(rowSource) === normalizedSource) continue
+      if (rowSource.length > 650 || rowTarget.length > 650) continue
+      if (/[§$£\[\]\\]/.test(row.source) || /[§$£\[\]\\]/.test(row.target)) continue
+      let score = 0
+      for (const token of similarityTokens(rowSource)) if (wanted.has(token)) score += 1
+      if (score > 0) ranked.push({ score, order, source: rowSource, target: rowTarget })
+    }
+    ranked.sort((left, right) => right.score - left.score || left.order - right.order)
+    return ranked.slice(0, MAX_HUNYUAN_EXAMPLES).map(({ score, source: exampleSource, target }) => ({
+      score, source: exampleSource, target,
+    }))
+  }
+
+  buildHunyuanContext({ source, key, filePath }) {
+    const base = this.buildContext({ source, key, filePath })
+    const normalizedSource = normalizeSourceForComparison(source)
+    return {
+      ...base,
+      translationMemory: base.translationMemory.filter(row =>
+        normalizeSourceForComparison(row.source) !== normalizedSource),
+      examples: this.similarExamples({ source, filePath }),
     }
   }
 }

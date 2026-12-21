@@ -65,7 +65,16 @@ export function parseProofreadResponse(raw) {
   }
 }
 
-function systemPrompt(norms) {
+function draftLabel(provider) {
+  if (provider === 'hunyuan') return '本机混元（MT3）初稿'
+  if (provider === 'app') return '有道翻译软件初稿'
+  return '有道智云初稿'
+}
+
+function systemPrompt(norms, draftProvider = 'api') {
+  const hunyuanNote = draftProvider === 'hunyuan'
+    ? ['本任务的机器初稿来自本机混元（MT3）。它是未校对的待精校稿，专名、固定译名、数字和指代关系尤其容易出错；不能因为初稿通顺就直接接受，必须逐句对照原文、术语和参考资料校正。']
+    : []
   return [
     '你是 ParaTranz自动装弹机 2.0 的本地化校对器。你的唯一任务是校对一段《群星》游戏英文原文的简体中文机器初稿，返回可直接放入 ParaTranz 译文框的最终候选。',
     '',
@@ -75,6 +84,7 @@ function systemPrompt(norms) {
     '1. 以下翻译规范是权威规则，必须遵守；若初稿与其冲突，以规范为准。',
     '2. 参考顺序遵守规范：已有汉化优先，名词优先术语本，最后参考原版汉化；已确认的具体项目术语与翻译记忆只在匹配的项目和语境下使用。参考包没有提供的资料不要编造。',
     '3. 校正误译、漏译、专名、术语、语义和语气。保持原文信息，不擅自增删设定。',
+    ...hunyuanNote,
     '4. 保护片段必须与原文一致：§颜色码、$...$、£...£、[...]、反斜线转义和换行。允许为通顺调整它们在译文中的位置，但不得丢失、重复或改写。旧式单个 £XXX 按规范改成 £XXX£。',
     '5. 只有术语、指代或语境确实无法确定时才设 uncertain=true，并在 warnings 中写明需要人工确认什么。warnings 只写真正需要人工注意的简短中文提示；没有则为空数组。',
     '6. 只返回一个 JSON 对象，不要 Markdown 代码块，不要附加文字。结构必须是：{"translation":"中文候选","warnings":[],"uncertain":false}。',
@@ -84,20 +94,22 @@ function systemPrompt(norms) {
   ].join('\n')
 }
 
-export function buildProofreadInput({ source, draft, draftWarnings = [], metadata = {}, context }) {
+export function buildProofreadInput({ source, draft, draftWarnings = [], metadata = {}, context, draftProvider = 'api' }) {
   const { norms, ...references } = context
   return {
-    system: systemPrompt(norms),
+    system: systemPrompt(norms, draftProvider),
     user: JSON.stringify({
       task: '校对下面的游戏本地化词条，按约定返回 JSON。',
+      draft_provider: draftProvider,
+      draft_label: draftLabel(draftProvider),
       metadata: {
         key: metadata.key || '',
         filePath: metadata.filePath || '',
         project: metadata.project || '',
       },
       source_text: source,
-      youdao_draft: draft,
-      youdao_warnings: draftWarnings,
+      machine_draft: draft,
+      draft_warnings: draftWarnings,
       reference_pack: references,
     }),
   }
@@ -114,13 +126,13 @@ function abortError() {
  */
 export function createDshProofreader({ llm, target = DSH_PROOFREAD_TARGET }) {
   const defaultTarget = normalizeProofreadTarget(target)
-  return async function proofread({ source, draft, draftWarnings, metadata, context, signal, target: requestedTarget }) {
+  return async function proofread({ source, draft, draftWarnings, metadata, context, signal, target: requestedTarget, draftProvider = 'api' }) {
     if (!llm || typeof llm.stream !== 'function') {
       throw new GatewayError('proofread_unavailable', 'DSH 当前没有可用的模型服务，校对未执行', 503)
     }
     if (signal?.aborted) throw abortError()
     const selected = normalizeProofreadTarget(requestedTarget || defaultTarget)
-    const prompts = buildProofreadInput({ source, draft, draftWarnings, metadata, context })
+    const prompts = buildProofreadInput({ source, draft, draftWarnings, metadata, context, draftProvider })
     let output = ''
     let finish = null
     try {

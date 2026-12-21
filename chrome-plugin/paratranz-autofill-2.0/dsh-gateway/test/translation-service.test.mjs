@@ -274,3 +274,157 @@ test('proofreading targets are part of the deduplication fingerprint', async () 
   assert.notEqual(a.id, b.id)
   await Promise.all([service.waitForJob(a.id), service.waitForJob(b.id)])
 })
+
+function makeHunyuanService(overrides = {}) {
+  const calls = { draft: [], proof: [], reference: [], server: [] }
+  let running = false
+  const draftContext = {
+    norms: '规则', confirmedTerms: [{ term: 'capital', matched: 'capital', translation: '首都' }],
+    baselineTerms: [], examples: [], translationMemory: [], references: {},
+  }
+  const hunyuanServer = {
+    async status() { return { available: true, running, starting: false, owned: running } },
+    async ensureStarted() { calls.server.push('start'); running = true; return { available: true, running: true, starting: false, owned: true } },
+    async stop() { calls.server.push('stop'); running = false; return { available: true, running: false, starting: false, owned: false, stopped: true } },
+  }
+  const service = new TranslationService({
+    credentials: fakeCredentials(undefined),
+    proofreadModel: DSH_PROOFREAD_TARGET,
+    referenceLibrary: {
+      buildHunyuanContext(args) { calls.reference.push(['draft', args]); return { ...draftContext, ...args } },
+      buildContext(args) { calls.reference.push(['proof', args]); return { ...draftContext, ...args } },
+    },
+    hunyuanTranslator: async args => {
+      calls.draft.push(args)
+      return { translation: draft, warnings: [], attempts: 1, draftModel: 'Hy-MT3-Q5' }
+    },
+    hunyuanServer,
+    proofreader: async args => {
+      calls.proof.push(args)
+      return { translation: proof, warnings: [], uncertain: false, model: { provider: 'p', model: 'm' } }
+    },
+    idFactory: (() => { let n = 0; return () => 'hy-job-' + (++n) })(),
+    now: (() => { let n = 0; return () => 1000 + (++n) })(),
+    ...overrides,
+  })
+  return { service, calls }
+}
+
+test('Hunyuan jobs prepare their own reference pack, draft without Youdao credentials, then use the same DSH proofreader', async () => {
+  const { service, calls } = makeHunyuanService()
+  const before = await service.status()
+  assert.equal(before.credentialsConfigured, false)
+  assert.equal(before.hunyuanModeAvailable, true)
+  assert.equal(before.hunyuan.running, false)
+
+  const created = service.createJob({
+    source, key: 'k:0', filePath: '集中汉化/Ad Astra Origins/adastra_l_english.yml', project: 'Ad Astra – Origins', provider: 'hunyuan',
+  })
+  assert.equal(created.provider, 'hunyuan')
+  const job = await service.waitForJob(created.id)
+  assert.equal(job.status, 'completed', JSON.stringify(job.error))
+  assert.equal(job.result.translation, proof)
+  assert.equal(job.result.proofread, true)
+  assert.equal(job.result.draftProvider, 'hunyuan')
+  assert.equal(job.result.unverified, false)
+  assert.equal('youdaoWarnings' in job.result, false)
+  assert.deepEqual(job.result.draftWarnings, [])
+  assert.equal(calls.proof.length, 1)
+  assert.equal(calls.proof[0].draft, draft)
+  assert.equal(calls.proof[0].draftProvider, 'hunyuan')
+  assert.equal(calls.proof[0].metadata.project, 'Ad Astra – Origins')
+  assert.equal(calls.draft.length, 1)
+  assert.equal(calls.draft[0].source, source)
+  assert.equal(calls.draft[0].context.key, 'k:0')
+  assert.equal(calls.reference.filter(row => row[0] === 'draft').length, 1)
+  assert.equal(calls.reference.filter(row => row[0] === 'proof').length, 1)
+  const started = await service.startHunyuan()
+  assert.equal(started.running, true)
+  assert.equal((await service.status()).hunyuan.running, true)
+  const stopped = await service.stopHunyuan()
+  assert.equal(stopped.stopped, true)
+  assert.deepEqual(calls.server, ['start', 'stop'])
+})
+
+test('small-model mode refuses skipProofread and unavailable configurations before creating a job', () => {
+  const { service } = makeHunyuanService()
+  assert.throws(
+    () => service.createJob({ source, key: 'k:0', provider: 'hunyuan', skipProofread: true }),
+    error => error.code === 'invalid_request' && /必须经过 DSH 校对/.test(error.message),
+  )
+  const plain = makeService().service
+  assert.throws(
+    () => plain.createJob({ source, key: 'k:0', provider: 'hunyuan' }),
+    error => error.code === 'hunyuan_unavailable' && error.status === 503,
+  )
+})
+
+test('Hunyuan draft failure and DSH proofreading failure expose no raw draft and never fall back', async () => {
+  let proofCalls = 0
+  const badDraft = makeHunyuanService({
+    hunyuanTranslator: async () => { throw new GatewayError('hunyuan_bad_result', '混元初稿保护校验失败', 502) },
+    proofreader: async () => { proofCalls += 1; return { translation: proof, warnings: [] } },
+  })
+  const first = await badDraft.service.waitForJob(badDraft.service.createJob({ source, key: 'k:0', provider: 'hunyuan' }).id)
+  assert.equal(first.status, 'failed')
+  assert.equal(first.error.code, 'hunyuan_bad_result')
+  assert.equal(first.result, undefined)
+  assert.equal(proofCalls, 0)
+  assert.doesNotMatch(JSON.stringify(first), /在首都颁布/)
+
+  const badProof = makeHunyuanService({
+    proofreader: async () => { throw new GatewayError('proofread_failed', 'DSH 校对不可用', 502) },
+  })
+  const second = await badProof.service.waitForJob(badProof.service.createJob({ source, key: 'k:1', provider: 'hunyuan' }).id)
+  assert.equal(second.status, 'failed')
+  assert.equal(second.error.code, 'proofread_failed')
+  assert.equal(second.result, undefined)
+  assert.doesNotMatch(JSON.stringify(second), /在首都颁布/)
+})
+
+test('Hunyuan reference-preparation errors stop before any model call', async () => {
+  let draftCalls = 0
+  let proofCalls = 0
+  const { service } = makeHunyuanService({
+    referenceLibrary: {
+      buildHunyuanContext() { throw new Error('规范文件不可读') },
+      buildContext() { return {} },
+    },
+    hunyuanTranslator: async () => { draftCalls += 1; return { translation: draft, warnings: [] } },
+    proofreader: async () => { proofCalls += 1; return { translation: proof, warnings: [] } },
+  })
+  const job = await service.waitForJob(service.createJob({ source, key: 'k:0', provider: 'hunyuan' }).id)
+  assert.equal(job.status, 'failed')
+  assert.equal(job.error.code, 'hunyuan_prepare_failed')
+  assert.match(job.error.message, /规范文件不可读/)
+  assert.equal(draftCalls, 0)
+  assert.equal(proofCalls, 0)
+})
+
+test('completed Hunyuan jobs are not replayed from a previous run', async () => {
+  const { service, calls } = makeHunyuanService()
+  const first = await service.waitForJob(service.createJob({ source, key: 'k:0', provider: 'hunyuan' }).id)
+  const secondCreated = service.createJob({ source, key: 'k:0', provider: 'hunyuan' })
+  assert.notEqual(secondCreated.id, first.id)
+  assert.equal(secondCreated.reused, undefined)
+  const second = await service.waitForJob(secondCreated.id)
+  assert.equal(second.status, 'completed')
+  assert.equal(calls.draft.length, 2)
+  assert.equal(calls.proof.length, 2)
+})
+
+test('jobs canonicalize CRLF and surrounding whitespace before drafting and final validation', async () => {
+  let proofSource = null
+  const { service, calls } = makeService({
+    proofreader: async args => {
+      proofSource = args.source
+      return { translation: '第一行。\n第二行。', warnings: [], uncertain: false, model: { provider: 'p', model: 'm' } }
+    },
+  })
+  const created = service.createJob({ source: '  First line.\r\nSecond line.  ', key: 'k:crlf' })
+  const job = await service.waitForJob(created.id)
+  assert.equal(job.status, 'completed', JSON.stringify(job.error))
+  assert.equal(calls.draft[0].text, 'First line.\nSecond line.')
+  assert.equal(proofSource, 'First line.\nSecond line.')
+  assert.equal(job.result.translation, '第一行。\n第二行。')
+})

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ParaTranz-autofill-2.0 gateway",
-    "description": "Loopback translation gateway for ParaTranz-autofill-2.0: Youdao drafts, DSH proofreading and a dedicated credential settings page."
+    "description": "Loopback translation gateway for ParaTranz-autofill-2.0: Youdao or local Hunyuan (MT3) drafts, DSH proofreading, Hunyuan model lifecycle and a dedicated credential settings page."
   }
 }

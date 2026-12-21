@@ -17,7 +17,7 @@ async function settle() {
 function makeWorld(options = {}) {
   const textarea = { value: options.value || '', disabled: false, readOnly: false, isConnected: true };
   const entry = { root: { ownerDocument: {} }, textarea, key: 'k:0', source: SOURCE, filePath: '集中汉化/Ad Astra Origins/adastra_l_english.yml', projectId: '967' };
-  const calls = { transport: [], statuses: [], warnings: [], sessions: [], saveCalls: 0, applied: [], openedSettings: [] };
+  const calls = { transport: [], statuses: [], warnings: [], sessions: [], saveCalls: 0, applied: [], openedSettings: [], confirmations: [] };
   let clock = 10000;
   let currentEntry = entry;
   let saveOutcome = options.saveOutcome || { outcome: 'confirmed', detail: '页面显示保存成功' };
@@ -51,7 +51,12 @@ function makeWorld(options = {}) {
     setSession(next) { this.session = { ...next }; calls.sessions.push({ ...next }); },
     setStatus(state, text, tooltip = text) { this.status = { state, text, tooltip }; calls.statuses.push({ state, text, tooltip }); },
     setWarning(next) { this.warning = next; calls.warnings.push(next); },
-    openDirectoryBrowser() { this.browserOpened += 1; calls.browserOpened += 1; }
+    openDirectoryBrowser() { this.browserOpened += 1; calls.browserOpened += 1; },
+    async confirmAction(next) {
+      calls.confirmations.push(next);
+      if (options.confirmAction) return options.confirmAction(next, calls);
+      return options.confirmDefault !== false;
+    }
   };
   const local = { enabled: true, autoSave: false, ...(options.local || {}) };
   const session = { mode: options.mode === undefined ? 'document' : options.mode, skipProofread: false, ...(options.session || {}) };
@@ -101,17 +106,22 @@ function completedJob(result = {}) {
   };
 }
 
-test('first browser-session start waits for an explicit mode and never starts small model mode', async () => {
-  const world = makeWorld({ mode: null });
+test('first browser-session start waits for an explicit mode; cancelling the Hunyuan confirmation starts nothing', async () => {
+  const world = makeWorld({ mode: null, confirmDefault: false });
   await world.controller.init();
   await settle();
   assert.equal(world.ui.session.mode, null);
   assert.equal(world.ui.status.text, '请选择翻译模式');
   assert.equal(world.calls.transport.length, 0);
-  world.controller.chooseMode('small');
+  const chosen = await world.controller.chooseMode('small');
   await settle();
+  assert.equal(chosen, false);
   assert.equal(world.session.mode, null);
   assert.equal(world.calls.transport.length, 0);
+  assert.equal(world.calls.confirmations.length, 1);
+  assert.equal(world.calls.confirmations[0].kind, 'start-hunyuan');
+  assert.match(world.calls.confirmations[0].title, /开始运行混元（MT3）/);
+  assert.equal(world.ui.session.mode, null);
 });
 
 test('document mode maps the webpage path through VS Code and fills the empty box', async () => {
@@ -603,4 +613,309 @@ test('a saved custom proofreading target survives reload and an unavailable cata
   await settle();
   assert.equal(world.controller.getState().proofreadCatalogStatus, 'error');
   assert.deepEqual(world.controller.getState().proofreadTarget, saved);
+});
+
+function hunyuanHealth(extra = {}) {
+  return health({
+    credentialsConfigured: false,
+    hunyuanModeAvailable: true,
+    hunyuan: { available: true, running: false, starting: false, owned: false, model: 'Hy-MT3-Q5' },
+    ...extra
+  });
+}
+
+function hunyuanCompleted(extra = {}) {
+  const response = completedJob({ draftProvider: 'hunyuan', ...extra });
+  response.job.provider = 'hunyuan';
+  return response;
+}
+
+test('confirmed small mode explicitly starts Hunyuan, shows draft stages, fills only DSH proof and forbids skipping proofreading', async () => {
+  let polls = 0;
+  let starts = 0;
+  const jobBodies = [];
+  const transport = async (target, method, path, body) => {
+    assert.equal(target, 'dsh');
+    if (method === 'GET' && path === '/health') return hunyuanHealth();
+    if (method === 'POST' && path === '/v1/hunyuan/start') {
+      starts += 1;
+      assert.deepEqual(body, {});
+      return { ok: true, hunyuan: { available: true, running: true, starting: false, owned: true } };
+    }
+    if (method === 'POST' && path === '/v1/jobs') {
+      jobBodies.push(body);
+      return { ok: true, job: { id: 'job-hy-1', status: 'queued', stage: 'queued', provider: 'hunyuan' } };
+    }
+    if (method === 'GET' && path === '/v1/jobs/job-hy-1') {
+      polls += 1;
+      if (polls === 1) return { ok: true, job: { id: 'job-hy-1', status: 'drafting', stage: 'hunyuan_draft', provider: 'hunyuan' } };
+      return hunyuanCompleted();
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({ mode: null, transport, session: { skipProofread: true } });
+  await world.controller.init();
+  await settle();
+  assert.equal(world.calls.transport.length, 0);
+
+  assert.equal(await world.controller.chooseMode('small'), true);
+  await settle();
+  assert.equal(world.calls.confirmations.length, 1);
+  assert.equal(world.calls.confirmations[0].kind, 'start-hunyuan');
+  assert.match(world.calls.confirmations[0].title, /开始运行混元（MT3）/);
+  assert.equal(world.ui.session.mode, 'small');
+  assert.equal(world.session.mode, 'small');
+  assert.equal(starts, 1);
+  assert.equal(jobBodies.length, 1);
+  assert.equal(jobBodies[0].provider, 'hunyuan');
+  assert.equal(jobBodies[0].skipProofread, false);
+  assert.equal(jobBodies[0].source, SOURCE);
+  assert.equal(world.ui.status.text, '混元（MT3）任务排队中…');
+  assert.equal(world.textarea.value, '');
+  const paths = world.calls.transport.map(call => `${call[1]} ${call[2]}`);
+  assert.equal(paths.indexOf('POST /v1/hunyuan/start') < paths.indexOf('POST /v1/jobs'), true);
+
+  await world.controller.tick();
+  await settle();
+  assert.equal(polls, 1);
+  assert.equal(world.ui.status.text, '混元（MT3）初译中…');
+  assert.equal(world.textarea.value, '');
+  await world.controller.tick();
+  await settle();
+  assert.equal(polls, 2);
+  assert.equal(world.textarea.value, PROOF);
+  assert.equal(world.ui.status.state, 'success');
+  assert.match(world.ui.status.text, /已填入混元初稿经 DSH 校稿/);
+  assert.match(world.ui.status.text, /DeepSeek-V4\.1-Flash · 思考 low/);
+  assert.match(world.ui.status.tooltip, /混元（MT3）初译、经 DSH 校对并通过保护片段校验/);
+  assert.equal(world.calls.statuses.some(item => /未校对|有道初稿/.test(item.text)), false);
+
+  world.controller.setSkipProofread(true);
+  await settle();
+  assert.equal(world.controller.getState().skipProofread, false);
+  assert.equal(world.session.skipProofread, false);
+});
+
+test('small-mode processing of later entries is automatic after the single confirmation', async () => {
+  let jobs = 0;
+  const jobBodies = [];
+  const transport = async (target, method, path, body) => {
+    if (method === 'GET' && path === '/health') return hunyuanHealth();
+    if (method === 'POST' && path === '/v1/hunyuan/start') {
+      assert.deepEqual(body, {});
+      return { ok: true, hunyuan: { running: true } };
+    }
+    if (method === 'POST' && path === '/v1/jobs') {
+      jobBodies.push(body);
+      jobs += 1;
+      return { ok: true, job: { id: `job-${jobs}`, status: 'queued', stage: 'queued', provider: 'hunyuan' } };
+    }
+    if (method === 'POST' && path.endsWith('/cancel')) return { ok: true, job: { status: 'cancelled' } };
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({ mode: null, transport });
+  await world.controller.init();
+  await settle();
+  await world.controller.chooseMode('small');
+  await settle();
+  assert.equal(jobBodies.length, 1);
+  const secondTextarea = { value: '', disabled: false, readOnly: false, isConnected: true };
+  world.setCurrent({ ...world.entry, key: 'k:1', textarea: secondTextarea });
+  await world.controller.tick();
+  await settle();
+  assert.equal(jobBodies.length, 2);
+  assert.equal(jobBodies[1].key, 'k:1');
+  assert.equal(jobBodies[1].provider, 'hunyuan');
+  assert.equal(world.calls.confirmations.length, 1);
+  assert.equal(world.calls.transport.filter(call => call[2] === '/v1/hunyuan/start').length, 2);
+  assert.equal(secondTextarea.value, '');
+  assert.equal(world.calls.transport.some(call => call[2] === '/v1/jobs/job-1/cancel'), true);
+});
+
+test('a persisted small-mode session is never resumed after reload and its leftover model is stopped', async () => {
+  const requests = [];
+  const world = makeWorld({
+    mode: 'small',
+    transport: async (...args) => {
+      requests.push(args);
+      assert.equal(args[0], 'dsh');
+      assert.equal(args[1], 'POST');
+      assert.equal(args[2], '/v1/hunyuan/stop');
+      assert.deepEqual(args[3], {});
+      return { ok: true, hunyuan: { available: true, running: false, stopped: true } };
+    }
+  });
+  await world.controller.init();
+  await settle();
+  assert.equal(world.controller.getState().mode, null);
+  assert.equal(world.ui.session.mode, null);
+  assert.equal(world.session.mode, null);
+  assert.equal(world.calls.confirmations.length, 0);
+  assert.equal(world.calls.transport.length, 1);
+  assert.equal(requests.length, 1);
+  assert.equal(world.calls.transport.some(call => call[2] !== '/v1/hunyuan/stop'), false);
+  assert.match(world.ui.status.text, /已停止上次的混元并释放显存/);
+});
+
+test('leaving small mode asks once, honours cancel, then cancels the job and stops Hunyuan on confirmation', async () => {
+  let answer = false;
+  let jobs = 1;
+  let stopCalls = 0;
+  const transport = async (target, method, path, body) => {
+    if (method === 'GET' && path === '/health') return health({ credentialsConfigured: true, hunyuanModeAvailable: true });
+    if (method === 'POST' && path === '/v1/hunyuan/start') return { ok: true, hunyuan: { running: true } };
+    if (method === 'POST' && path === '/v1/jobs') {
+      jobs += 1;
+      return { ok: true, job: { id: `job-${jobs}`, status: 'queued', stage: 'queued', provider: body.provider } };
+    }
+    if (method === 'POST' && path === '/v1/jobs/job-2/cancel') return { ok: true, job: { status: 'cancelled' } };
+    if (method === 'POST' && path === '/v1/hunyuan/stop') {
+      stopCalls += 1;
+      assert.deepEqual(body, {});
+      return { ok: true, hunyuan: { available: true, running: false, starting: false, owned: false, stopped: true } };
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({
+    mode: null, transport,
+    confirmAction: options => options.kind === 'start-hunyuan' ? true : answer
+  });
+  await world.controller.init();
+  await settle();
+  await world.controller.chooseMode('small');
+  await settle();
+  assert.equal(world.ui.status.text, '混元（MT3）任务排队中…');
+  assert.ok(world.controller.getState().active);
+
+  const cancelledSwitch = await world.controller.switchMode();
+  await settle();
+  assert.equal(cancelledSwitch, false);
+  assert.equal(world.calls.confirmations.at(-1).kind, 'stop-hunyuan');
+  assert.match(world.calls.confirmations.at(-1).title, /切换模式并停止混元（MT3）/);
+  assert.equal(world.controller.getState().mode, 'small');
+  assert.equal(stopCalls, 0);
+  assert.ok(world.controller.getState().active);
+  assert.equal(world.calls.transport.some(call => call[2] === '/v1/hunyuan/stop'), false);
+
+  answer = true;
+  const switched = await world.controller.switchMode();
+  await settle();
+  assert.equal(switched, true);
+  assert.equal(stopCalls, 1);
+  assert.equal(world.calls.transport.some(call => call[2] === '/v1/jobs/job-2/cancel'), true);
+  assert.equal(world.controller.getState().mode, null);
+  assert.equal(world.controller.getState().active, null);
+  assert.equal(world.ui.session.mode, null);
+  assert.equal(world.session.mode, null);
+  assert.match(world.ui.status.text, /已停止混元并释放显存/);
+
+  world.controller.chooseMode('api');
+  await settle();
+  assert.equal(world.controller.getState().mode, 'api');
+  assert.equal(world.calls.confirmations.length, 3);
+  assert.deepEqual(world.calls.confirmations.map(item => item.kind), ['start-hunyuan', 'stop-hunyuan', 'stop-hunyuan']);
+  assert.equal(world.calls.transport.filter(call => call[2] === '/v1/hunyuan/stop').length, 1);
+});
+
+test('a failed stop still leaves small mode but explicitly warns that VRAM may not be released', async () => {
+  let stopFails = true;
+  const transport = async (target, method, path) => {
+    if (method === 'GET' && path === '/health') return hunyuanHealth({ credentialsConfigured: true });
+    if (method === 'POST' && path === '/v1/hunyuan/start') return { ok: true, hunyuan: { running: true } };
+    if (method === 'POST' && path === '/v1/jobs') return hunyuanCompleted({ translation: PROOF });
+    if (method === 'POST' && path === '/v1/hunyuan/stop') {
+      if (stopFails) return { ok: false, error: 'hunyuan_stop_failed', message: '仍检测到本机服务' };
+      return { ok: true, hunyuan: { running: false, stopped: true } };
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({ mode: null, transport, confirmAction: () => true });
+  await world.controller.init();
+  await settle();
+  await world.controller.chooseMode('small');
+  await settle();
+  assert.equal(world.textarea.value, PROOF);
+  await world.controller.switchMode();
+  await settle();
+  assert.equal(world.controller.getState().mode, null);
+  assert.equal(world.ui.status.state, 'warning');
+  assert.match(world.ui.status.text, /混元可能仍在运行/);
+  assert.match(world.ui.warning.text, /显存可能尚未释放/);
+  assert.match(world.ui.warning.text, /仍检测到本机服务/);
+  assert.match(world.ui.warning.text, /stop_server\.cmd/);
+  assert.deepEqual(world.ui.warning.actions.map(item => item.kind), ['retry-stop-hunyuan']);
+
+  world.controller.chooseMode('api');
+  await settle();
+  assert.equal(world.controller.getState().mode, 'api');
+  assert.match(world.ui.warning.text, /显存可能尚未释放/, 'selecting another mode must not hide an unconfirmed stop');
+  assert.notEqual(world.controller.getState().stopWarning, null);
+
+  stopFails = false;
+  world.controller.handleAction('retry-stop-hunyuan');
+  await settle();
+  assert.equal(world.controller.getState().stopWarning, null);
+  assert.equal(world.ui.warning, null);
+  assert.equal(world.calls.transport.filter(call => call[2] === '/v1/hunyuan/stop').length, 2);
+});
+
+test('Hunyuan start failure fills nothing, offers only retry and never submits a translation job', async () => {
+  const transport = async (target, method, path) => {
+    if (method === 'GET' && path === '/health') return hunyuanHealth();
+    if (method === 'POST' && path === '/v1/hunyuan/start') {
+      return { ok: false, error: 'hunyuan_start_failed', message: '显存不足，模型没有加载完成' };
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const world = makeWorld({ mode: null, transport, local: { autoSave: true } });
+  await world.controller.init();
+  await settle();
+  await world.controller.chooseMode('small');
+  await settle();
+  assert.equal(world.controller.getState().mode, 'small');
+  assert.equal(world.calls.transport.some(call => call[2] === '/v1/jobs'), false);
+  assert.equal(world.textarea.value, '');
+  assert.equal(world.ui.status.state, 'error');
+  assert.match(world.ui.status.text, /混元（MT3）启动失败/);
+  assert.match(world.ui.warning.text, /显存不足/);
+  assert.deepEqual(world.ui.warning.actions.map(item => item.kind), ['retry']);
+  assert.equal(world.calls.saveCalls, 0);
+});
+
+test('small mode with DSH unreachable or proofreading failure never bypasses DSH or falls back to the Hunyuan draft', async () => {
+  const unreachable = makeWorld({ mode: null, transport: async () => ({ ok: false, error: 'unreachable' }) });
+  await unreachable.controller.init();
+  await settle();
+  await unreachable.controller.chooseMode('small');
+  await settle();
+  assert.equal(unreachable.ui.status.state, 'warning');
+  assert.match(unreachable.ui.warning.text, /小模型模式必须经过 DSH 网关与校对/);
+  assert.deepEqual(unreachable.ui.warning.actions.map(item => item.kind), ['retry']);
+
+  let polls = 0;
+  const transport = async (target, method, path) => {
+    if (method === 'GET' && path === '/health') return hunyuanHealth();
+    if (method === 'POST' && path === '/v1/hunyuan/start') return { ok: true, hunyuan: { running: true } };
+    if (method === 'POST' && path === '/v1/jobs') return { ok: true, job: { id: 'job-hy-fail', status: 'queued', stage: 'queued', provider: 'hunyuan' } };
+    if (method === 'GET' && path === '/v1/jobs/job-hy-fail') {
+      polls += 1;
+      if (polls === 1) return { ok: true, job: { id: 'job-hy-fail', status: 'proofreading', stage: 'dsh_proofreading', provider: 'hunyuan' } };
+      return { ok: true, job: { id: 'job-hy-fail', status: 'failed', stage: 'failed', provider: 'hunyuan', error: { code: 'proofread_failed', message: 'DSH 校对模型失败' } } };
+    }
+    throw new Error(`unexpected ${method} ${path}`);
+  };
+  const failed = makeWorld({ mode: null, transport });
+  await failed.controller.init();
+  await settle();
+  await failed.controller.chooseMode('small');
+  await settle();
+  await failed.controller.tick();
+  await settle();
+  await failed.controller.tick();
+  await settle();
+  assert.equal(failed.textarea.value, '');
+  assert.equal(failed.ui.status.state, 'error');
+  assert.match(failed.ui.status.text, /DSH 校对失败/);
+  assert.deepEqual(failed.ui.warning.actions.map(item => item.kind), ['retry']);
+  assert.equal(failed.calls.applied.length, 0);
 });

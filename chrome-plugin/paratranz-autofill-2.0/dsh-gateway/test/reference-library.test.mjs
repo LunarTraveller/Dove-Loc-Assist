@@ -7,7 +7,7 @@ import { ReferenceLibrary, findWorkspaceRoot } from '../reference-library.js'
 
 test('locates the real workspace and builds a bounded, project-scoped reference pack', () => {
   const root = findWorkspaceRoot()
-  assert.equal(path.basename(root), '群星汉化')
+  assert.equal(path.basename(root), 'Dove-Loc-Assist')
   const library = new ReferenceLibrary({ workspaceRoot: root })
   const context = library.buildContext({
     source: 'Research the Hyperspace Drive and complete the Ascent.',
@@ -20,6 +20,37 @@ test('locates the real workspace and builds a bounded, project-scoped reference 
   assert.ok(context.confirmedTerms.every(row => row.project === 'Ad Astra – Origins'))
   assert.ok(context.baselineTerms.length <= 28)
   assert.ok(context.confirmedTerms.length <= 24)
+})
+
+test('Hunyuan packs include a few same-project plain examples but never the current source answer', () => {
+  const library = new ReferenceLibrary({ workspaceRoot: findWorkspaceRoot() })
+  const forDraft = library.buildHunyuanContext({
+    source: 'Research the Hyperspace Drive and complete the Ascent.',
+    key: 'adastra_focus_130.hint:0',
+    filePath: '集中汉化/Ad Astra Origins/adastra_l_english.yml',
+  })
+  assert.ok(forDraft.examples.length >= 1 && forDraft.examples.length <= 2)
+  for (const row of forDraft.examples) {
+    assert.notEqual(row.source.trim().toLowerCase(), 'research the hyperspace drive and complete the ascent.')
+    assert.doesNotMatch(row.source, /[§$£\[\]\\]/)
+    assert.doesNotMatch(row.target, /[§$£\[\]\\]/)
+  }
+
+  const exact = '研究全部二十五项早期太空时代科技，为首次发射做好科学准备。'
+  const memory = library.loadBase().translationMemory
+  const hit = memory.find(row => typeof row.project === 'string' && row.project.includes('Ad Astra') && typeof row.source === 'string' &&
+    row.source.length > 20 && !/[§$£\[\]\\]/.test(row.source) && row.target !== exact)
+  assert.ok(hit)
+  const repeated = library.buildHunyuanContext({
+    source: hit.source, key: 'same-current-item', filePath: '集中汉化/Ad Astra Origins/adastra_l_english.yml',
+  })
+  assert.equal(repeated.examples.some(row => row.source.trim().toLowerCase() === hit.source.trim().toLowerCase()), false)
+  const whitespaceVariant = hit.source.replace(/ /g, '  ').replace(/\n/g, '\r\n') + '  '
+  const repeatedVariant = library.buildHunyuanContext({
+    source: whitespaceVariant, key: 'same-current-item-variant', filePath: '集中汉化/Ad Astra Origins/adastra_l_english.yml',
+  })
+  assert.equal(repeatedVariant.examples.some(row => row.source.trim().replace(/\s+/g, ' ').toLowerCase() === hit.source.trim().replace(/\s+/g, ' ').toLowerCase()), false)
+  assert.equal(repeatedVariant.translationMemory.some(row => String(row.source).trim().replace(/\s+/g, ' ').toLowerCase() === hit.source.trim().replace(/\s+/g, ' ').toLowerCase()), false)
 })
 
 test('does not apply project-specific confirmed terms when the project folder does not match', () => {

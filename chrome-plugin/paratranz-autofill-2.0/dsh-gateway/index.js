@@ -6,6 +6,8 @@ import { createGatewayServer } from './gateway-server.js'
 import { createProofreadOptionsLoader } from './proofread-options.js'
 import { createDshProofreader, DSH_PROOFREAD_TARGET } from './proofreader.js'
 import { findWorkspaceRoot, ReferenceLibrary } from './reference-library.js'
+import { defaultHunyuanDir, HunyuanServer } from './hunyuan-server.js'
+import { createHunyuanTranslator } from './hunyuan-translator.js'
 import { TranslationService } from './translation-service.js'
 import { YoudaoAppTranslator } from './youdao-app.js'
 
@@ -48,11 +50,21 @@ export function apply(ctx, pluginConfig = {}) {
     ...(pluginConfig.youdaoAppCdpUrl ? { endpoint: pluginConfig.youdaoAppCdpUrl } : {}),
   })
   const getProofreadOptions = createProofreadOptionsLoader({ llm: ctx.llm })
+  const hunyuanDir = pluginConfig.hunyuanDir || defaultHunyuanDir(workspaceRoot)
+  const hunyuanServer = new HunyuanServer({
+    hunyuanDir,
+    ...(pluginConfig.hunyuanHost ? { host: pluginConfig.hunyuanHost } : {}),
+    ...(pluginConfig.hunyuanPort ? { port: pluginConfig.hunyuanPort } : {}),
+    ...(pluginConfig.hunyuanLogFile ? { logFile: pluginConfig.hunyuanLogFile } : {}),
+  })
+  const hunyuanTranslator = createHunyuanTranslator({ baseUrl: hunyuanServer.baseUrl })
   const service = new TranslationService({
     credentials: ctx.credentials,
     proofreader,
     referenceLibrary,
     appTranslator,
+    hunyuanTranslator,
+    hunyuanServer,
     proofreadModel: DSH_PROOFREAD_TARGET,
     getProofreadOptions,
   })
@@ -79,6 +91,7 @@ export function apply(ctx, pluginConfig = {}) {
     return async () => {
       stopped = true
       await gateway.stop()
+      await hunyuanServer.dispose()
     }
   })
 }

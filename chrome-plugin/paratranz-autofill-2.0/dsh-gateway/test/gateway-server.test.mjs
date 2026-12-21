@@ -38,11 +38,13 @@ function fakeService() {
   let saved = false
   return {
     calls,
-    async status() { return { credentialsConfigured: saved, model: { provider: 'p', model: 'm' }, skipProofreadDefault: false } },
+    async status() { return { credentialsConfigured: saved, model: { provider: 'p', model: 'm' }, skipProofreadDefault: false, hunyuanModeAvailable: true, hunyuan: { available: true, running: false } } },
     async proofreadOptions() { return { default: { provider: 'deepseek-account', model: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', reasoningEffort: 'low' }, models: [{ provider: 'deepseek-account', model: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', efforts: [{ id: 'low', name: 'Low' }], defaultEffort: 'high' }] } },
     async createJob(input) { calls.push(['create', input]); return { id: 'job-1', status: 'queued', stage: 'queued', createdAt: 1, updatedAt: 1 } },
     async getJob(id) { if (id !== 'job-1') { const { GatewayError } = await import('../errors.js'); throw new GatewayError('job_not_found', '翻译任务不存在或已过期', 404) } return { id, status: 'completed', stage: 'completed', result: { translation: '结果', proofread: true, autoSaveSafe: true, warnings: [] } } },
     async cancelJob(id) { calls.push(['cancel', id]); return { id, status: 'cancelled', stage: 'cancelled' } },
+    async startHunyuan() { calls.push(['hunyuan-start']); return { available: true, running: true, starting: false, owned: true } },
+    async stopHunyuan() { calls.push(['hunyuan-stop']); return { available: true, running: false, starting: false, owned: false, stopped: true } },
     async credentialsStatus() { return { configured: saved } },
     async saveCredentials(body) { calls.push(['save', body]); saved = true; return { configured: true } },
   }
@@ -69,6 +71,8 @@ test('gateway authenticates API calls and serves the settings page with a strict
   assert.equal(response.body.ok, true)
   assert.equal(response.body.service, 'paratranz-autofill-dsh-gateway')
   assert.equal(response.body.credentialsConfigured, false)
+  assert.equal(response.body.hunyuanModeAvailable, true)
+  assert.equal(response.body.hunyuan.running, false)
   assert.equal(response.body.settingsUrl, `http://127.0.0.1:${port}/settings#token=${shared.dshGateway.token}`)
 
   response = await request(port, { path: '/settings', token: false })
@@ -99,6 +103,16 @@ test('gateway authenticates API calls and serves the settings page with a strict
 
   response = await request(port, { method: 'POST', path: '/v1/jobs/job-1/cancel', json: {} })
   assert.equal(response.status, 200)
+
+  response = await request(port, { method: 'POST', path: '/v1/hunyuan/start', json: {} })
+  assert.equal(response.status, 200)
+  assert.equal(response.body.ok, true)
+  assert.equal(response.body.hunyuan.running, true)
+  response = await request(port, { method: 'POST', path: '/v1/hunyuan/stop', json: {} })
+  assert.equal(response.status, 200)
+  assert.equal(response.body.hunyuan.running, false)
+  assert.equal(response.body.hunyuan.stopped, true)
+  assert.deepEqual(service.calls.filter(call => call[0].startsWith('hunyuan-')), [['hunyuan-start'], ['hunyuan-stop']])
 
   response = await request(port, { method: 'POST', path: '/v1/jobs/job-1/clear-app', json: {} })
   assert.equal(response.status, 404)
@@ -131,6 +145,10 @@ test('gateway rejects other origins and wrong methods', async t => {
   response = await request(port, { path: '/health', method: 'OPTIONS', token: false, origin: shared.chromeExtension.origin })
   assert.equal(response.status, 204)
   response = await request(port, { path: '/health', method: 'POST', json: {} })
+  assert.equal(response.status, 405)
+  response = await request(port, { path: '/v1/hunyuan/start', method: 'GET' })
+  assert.equal(response.status, 405)
+  response = await request(port, { path: '/v1/hunyuan/stop', method: 'GET' })
   assert.equal(response.status, 405)
   response = await request(port, { path: '/nope' })
   assert.equal(response.status, 404)

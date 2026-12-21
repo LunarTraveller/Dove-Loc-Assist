@@ -146,6 +146,20 @@ export function createGatewayServer(options) {
         return
       }
 
+      if (request.method === 'POST' && pathname === '/v1/hunyuan/start') {
+        await readJsonBody(request)
+        const hunyuan = await service.startHunyuan()
+        sendJson(response, 200, { ok: true, hunyuan }, origin)
+        return
+      }
+
+      if (request.method === 'POST' && pathname === '/v1/hunyuan/stop') {
+        await readJsonBody(request)
+        const hunyuan = await service.stopHunyuan()
+        sendJson(response, 200, { ok: true, hunyuan }, origin)
+        return
+      }
+
       if (request.method === 'POST' && pathname === '/v1/jobs') {
         const input = await readJsonBody(request)
         const job = await service.createJob(input)
@@ -183,6 +197,7 @@ export function createGatewayServer(options) {
 
       const knownPaths = pathname === '/health' || pathname === '/v1/status' || pathname === '/v1/jobs' ||
         pathname === '/v1/proofread-options' || jobMatch || cancelMatch ||
+        pathname === '/v1/hunyuan/start' || pathname === '/v1/hunyuan/stop' ||
         pathname === '/api/credentials/status' || pathname === '/api/credentials'
       if (knownPaths) {
         sendJson(response, 405, { ok: false, error: 'method_not_allowed', message: '请求方法不允许' }, origin)

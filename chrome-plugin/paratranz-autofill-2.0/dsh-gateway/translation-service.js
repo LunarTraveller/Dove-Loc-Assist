@@ -56,6 +56,8 @@ export class TranslationService {
     this.proofreadModel = options.proofreadModel || null
     this.getProofreadOptions = options.getProofreadOptions || null
     this.appTranslator = options.appTranslator || null
+    this.hunyuanTranslator = options.hunyuanTranslator || null
+    this.hunyuanServer = options.hunyuanServer || null
     this.idFactory = options.idFactory || randomUUID
     this.now = options.now || Date.now
     this.maxJobs = options.maxJobs || 100
@@ -70,12 +72,31 @@ export class TranslationService {
 
   async status() {
     const { configured } = await credentialsStatus(this.credentials)
+    const hunyuan = this.hunyuanServer
+      ? await this.hunyuanServer.status()
+      : { available: false, running: false, starting: false, owned: false }
     return {
       credentialsConfigured: configured,
       appModeAvailable: Boolean(this.appTranslator),
+      hunyuanModeAvailable: Boolean(this.hunyuanTranslator && this.hunyuanServer),
+      hunyuan,
       model: this.modelView(),
       skipProofreadDefault: false,
     }
+  }
+
+  async startHunyuan() {
+    if (!this.hunyuanServer || !this.hunyuanTranslator) {
+      throw new GatewayError('hunyuan_unavailable', '当前 DSH 网关未配置本机混元（MT3）。', 503)
+    }
+    return this.hunyuanServer.ensureStarted()
+  }
+
+  async stopHunyuan() {
+    if (!this.hunyuanServer) {
+      throw new GatewayError('hunyuan_unavailable', '当前 DSH 网关未配置本机混元（MT3）。', 503)
+    }
+    return this.hunyuanServer.stop()
   }
 
   async credentialsStatus() {
@@ -116,6 +137,8 @@ export class TranslationService {
 
   createJob(input) {
     const source = requireString(input?.source, 'source', { required: true, max: 5000 })
+      .replace(/\r\n?/g, '\n')
+      .trim()
     const key = requireString(input?.key, 'key', { max: 512 })
     const filePath = requireString(input?.filePath, 'filePath', { max: 2048 })
     const project = requireString(input?.project, 'project', { max: 256 })
@@ -124,11 +147,19 @@ export class TranslationService {
     }
     const skipProofread = input?.skipProofread === true
     const provider = input?.provider === undefined ? 'api' : input.provider
-    if (provider !== 'api' && provider !== 'app') {
-      throw new GatewayError('invalid_request', 'provider 只能是 api 或 app', 400)
+    if (provider !== 'api' && provider !== 'app' && provider !== 'hunyuan') {
+      throw new GatewayError('invalid_request', 'provider 只能是 api、app 或 hunyuan', 400)
     }
     if (provider === 'app' && !this.appTranslator) {
       throw new GatewayError('youdao_app_unavailable', '当前 DSH 网关未启用 APP 模式。', 503)
+    }
+    if (provider === 'hunyuan') {
+      if (skipProofread) {
+        throw new GatewayError('invalid_request', '小模型模式必须经过 DSH 校对，不能跳过校对。', 400)
+      }
+      if (!this.hunyuanTranslator || !this.hunyuanServer) {
+        throw new GatewayError('hunyuan_unavailable', '当前 DSH 网关未配置本机混元（MT3）。', 503)
+      }
     }
     const proofreadTarget = readProofreadTarget(input?.proofreadTarget)
     const fingerprint = createHash('sha256')
@@ -208,9 +239,35 @@ export class TranslationService {
       job.updatedAt = this.now()
     }
     try {
-      setStage('drafting', 'youdao_draft')
+      const isHunyuan = job.provider === 'hunyuan'
+      setStage('drafting', isHunyuan ? 'hunyuan_draft' : 'youdao_draft')
       let draft
-      if (job.provider === 'app') {
+      if (isHunyuan) {
+        if (!this.hunyuanTranslator) {
+          throw new GatewayError('hunyuan_unavailable', '当前 DSH 网关未配置本机混元（MT3）。', 503)
+        }
+        let draftContext
+        try {
+          draftContext = this.referenceLibrary.buildHunyuanContext({
+            source: job.source,
+            key: job.key,
+            filePath: job.filePath,
+            project: job.project,
+          })
+        } catch (error) {
+          throw new GatewayError('hunyuan_prepare_failed', 'DSH 未能准备本机混元的规范、术语和参考，未调用混元。' +
+            (error?.message ? `（${error.message}）` : ''), 503)
+        }
+        draft = await this.hunyuanTranslator({
+          source: job.source,
+          key: job.key,
+          filePath: job.filePath,
+          project: job.project,
+          context: draftContext,
+          signal,
+        })
+        assertActive()
+      } else if (job.provider === 'app') {
         if (!this.appTranslator) {
           throw new GatewayError('youdao_app_unavailable', '当前 DSH 网关未启用 APP 模式。', 503)
         }
@@ -228,8 +285,8 @@ export class TranslationService {
       assertActive()
       if (!draft || typeof draft.translation !== 'string') {
         throw new GatewayError(
-          job.provider === 'app' ? 'youdao_app_bad_result' : 'youdao_bad_result',
-          job.provider === 'app' ? '有道翻译软件没有返回可用初稿' : '有道没有返回可用初稿',
+          job.provider === 'app' ? 'youdao_app_bad_result' : (isHunyuan ? 'hunyuan_bad_result' : 'youdao_bad_result'),
+          job.provider === 'app' ? '有道翻译软件没有返回可用初稿' : (isHunyuan ? '混元（MT3）没有返回可用初稿' : '有道没有返回可用初稿'),
           502
         )
       }
@@ -288,6 +345,7 @@ export class TranslationService {
           source: job.source,
           draft: draft.translation,
           draftWarnings,
+          draftProvider: job.provider,
           metadata,
           context,
           signal,
@@ -309,7 +367,9 @@ export class TranslationService {
           uncertain: Boolean(proof.uncertain),
           autoSaveSafe,
           warnings,
-          youdaoWarnings: draftWarnings,
+          draftProvider: job.provider,
+          draftWarnings,
+          ...(job.provider === 'hunyuan' ? {} : { youdaoWarnings: draftWarnings }),
           model: proof.model || null,
           protectedCount: validation.protectedCount,
         }
