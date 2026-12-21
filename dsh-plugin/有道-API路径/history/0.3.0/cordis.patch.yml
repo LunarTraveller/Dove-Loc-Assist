@@ -1,0 +1,4 @@
+- insert:
+    - id: youdao-draft
+      name: '@local/dsh-youdao-draft'
+      config: {}

@@ -22,12 +22,12 @@
 
 ## 有道初译工具
 
-当前 profile 已安装 `youdao_draft` 工具（[使用说明](插件/有道-API路径/README.md)）。它只把待译文本发到有道文本翻译 API，返回未校对的初稿；应用凭据保存在 DSH 本地凭据记录，不在工作区。初稿不得直接交付，也不得写入已确认记忆。
+当前 profile 已安装 `youdao_draft` 工具（[使用说明](dsh-plugin/有道-API路径/README.md)）。它只把待译文本发到有道文本翻译 API，返回未校对的初稿；应用凭据保存在 DSH 本地凭据记录，不在工作区。初稿不得直接交付，也不得写入已确认记忆。
 
 ### 插件改动前的版本备份
 
-- 修改 `插件/有道-API路径/` 内任何非 `history/` 文件前，先在 `E:\群星汉化` 下运行 `node .\插件\有道-API路径\history\backup.mjs`，确认提示已有相同快照或已生成新快照后再改。
-- 快照保存在 `插件/有道-API路径/history/`，只增不删、不改写；需要回退时从对应版本目录恢复。具体规则见 `插件/有道-API路径/history/README.md`（其中示例命令保留整理前的旧路径，以本约定为准）。
+- 修改 `dsh-plugin/有道-API路径/` 内任何非 `history/` 文件前，先在仓库根目录（包含本文件的目录）运行 `node .\dsh-plugin\有道-API路径\history\backup.mjs`，确认提示已有相同快照或已生成新快照后再改。若 `node` 不在 PATH 中，可使用 DSH 自带的 Node：`(Join-Path $env:USERPROFILE '.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe')`。
+- 快照保存在 `dsh-plugin/有道-API路径/history/`，只增不删、不改写；需要回退时从对应版本目录恢复。具体规则见 `dsh-plugin/有道-API路径/history/README.md`。
 
 ## 维护约定
 

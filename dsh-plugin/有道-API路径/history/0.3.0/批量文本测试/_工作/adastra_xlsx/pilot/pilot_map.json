@@ -1,0 +1,549 @@
+{
+  "rows": [
+    {
+      "id": 1,
+      "name": "plain",
+      "key": "plain",
+      "style": null,
+      "source": "Orbital Fleet Program",
+      "masked": "Orbital Fleet Program",
+      "tokens": []
+    },
+    {
+      "id": 2,
+      "name": "braces",
+      "key": "decision_adastra_navy_tooltip",
+      "style": "braces",
+      "source": "Launches the Military Fleet Programme.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\\n£ship_size_science£ lets us defend ourselves before we even have a starbase\\n\\n§ROptional and repeatable. Disappears at Hyperdrive.§!",
+      "masked": "Launches the Military Fleet Programme.{{PH0001}}{{PH0002}}{{PH0003}}What this programme brings:{{PH0004}}{{PH0005}}{{PH0006}} delivers {{PH0007}}corvettes{{PH0008}} without an orbital shipyard{{PH0009}}{{PH0010}} lets us defend ourselves before we even have a starbase{{PH0011}}{{PH0012}}{{PH0013}}Optional and repeatable. Disappears at Hyperdrive.{{PH0014}}",
+      "tokens": [
+        {
+          "token": "{{PH0001}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0002}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0003}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0004}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0005}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0006}}",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": "{{PH0007}}",
+          "literal": "§Y"
+        },
+        {
+          "token": "{{PH0008}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0009}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0010}}",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": "{{PH0011}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0012}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0013}}",
+          "literal": "§R"
+        },
+        {
+          "token": "{{PH0014}}",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "letters",
+      "key": "decision_adastra_navy_tooltip",
+      "style": "letters",
+      "source": "Launches the Military Fleet Programme.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\\n£ship_size_science£ lets us defend ourselves before we even have a starbase\\n\\n§ROptional and repeatable. Disappears at Hyperdrive.§!",
+      "masked": "Launches the Military Fleet Programme.ZXPH0015XZZXPH0016XZZXPH0017XZWhat this programme brings:ZXPH0018XZZXPH0019XZZXPH0020XZ delivers ZXPH0021XZcorvettesZXPH0022XZ without an orbital shipyardZXPH0023XZZXPH0024XZ lets us defend ourselves before we even have a starbaseZXPH0025XZZXPH0026XZZXPH0027XZOptional and repeatable. Disappears at Hyperdrive.ZXPH0028XZ",
+      "tokens": [
+        {
+          "token": "ZXPH0015XZ",
+          "literal": "\\n"
+        },
+        {
+          "token": "ZXPH0016XZ",
+          "literal": "\\n"
+        },
+        {
+          "token": "ZXPH0017XZ",
+          "literal": "§H"
+        },
+        {
+          "token": "ZXPH0018XZ",
+          "literal": "§!"
+        },
+        {
+          "token": "ZXPH0019XZ",
+          "literal": "\\n"
+        },
+        {
+          "token": "ZXPH0020XZ",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": "ZXPH0021XZ",
+          "literal": "§Y"
+        },
+        {
+          "token": "ZXPH0022XZ",
+          "literal": "§!"
+        },
+        {
+          "token": "ZXPH0023XZ",
+          "literal": "\\n"
+        },
+        {
+          "token": "ZXPH0024XZ",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": "ZXPH0025XZ",
+          "literal": "\\n"
+        },
+        {
+          "token": "ZXPH0026XZ",
+          "literal": "\\n"
+        },
+        {
+          "token": "ZXPH0027XZ",
+          "literal": "§R"
+        },
+        {
+          "token": "ZXPH0028XZ",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "underscores",
+      "key": "decision_adastra_navy_tooltip",
+      "style": "underscores",
+      "source": "Launches the Military Fleet Programme.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\\n£ship_size_science£ lets us defend ourselves before we even have a starbase\\n\\n§ROptional and repeatable. Disappears at Hyperdrive.§!",
+      "masked": "Launches the Military Fleet Programme.__PH0029____PH0030____PH0031__What this programme brings:__PH0032____PH0033____PH0034__ delivers __PH0035__corvettes__PH0036__ without an orbital shipyard__PH0037____PH0038__ lets us defend ourselves before we even have a starbase__PH0039____PH0040____PH0041__Optional and repeatable. Disappears at Hyperdrive.__PH0042__",
+      "tokens": [
+        {
+          "token": "__PH0029__",
+          "literal": "\\n"
+        },
+        {
+          "token": "__PH0030__",
+          "literal": "\\n"
+        },
+        {
+          "token": "__PH0031__",
+          "literal": "§H"
+        },
+        {
+          "token": "__PH0032__",
+          "literal": "§!"
+        },
+        {
+          "token": "__PH0033__",
+          "literal": "\\n"
+        },
+        {
+          "token": "__PH0034__",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": "__PH0035__",
+          "literal": "§Y"
+        },
+        {
+          "token": "__PH0036__",
+          "literal": "§!"
+        },
+        {
+          "token": "__PH0037__",
+          "literal": "\\n"
+        },
+        {
+          "token": "__PH0038__",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": "__PH0039__",
+          "literal": "\\n"
+        },
+        {
+          "token": "__PH0040__",
+          "literal": "\\n"
+        },
+        {
+          "token": "__PH0041__",
+          "literal": "§R"
+        },
+        {
+          "token": "__PH0042__",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "angle",
+      "key": "decision_adastra_navy_tooltip",
+      "style": "angle",
+      "source": "Launches the Military Fleet Programme.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\\n£ship_size_science£ lets us defend ourselves before we even have a starbase\\n\\n§ROptional and repeatable. Disappears at Hyperdrive.§!",
+      "masked": "Launches the Military Fleet Programme.⟦PH0043⟧⟦PH0044⟧⟦PH0045⟧What this programme brings:⟦PH0046⟧⟦PH0047⟧⟦PH0048⟧ delivers ⟦PH0049⟧corvettes⟦PH0050⟧ without an orbital shipyard⟦PH0051⟧⟦PH0052⟧ lets us defend ourselves before we even have a starbase⟦PH0053⟧⟦PH0054⟧⟦PH0055⟧Optional and repeatable. Disappears at Hyperdrive.⟦PH0056⟧",
+      "tokens": [
+        {
+          "token": "⟦PH0043⟧",
+          "literal": "\\n"
+        },
+        {
+          "token": "⟦PH0044⟧",
+          "literal": "\\n"
+        },
+        {
+          "token": "⟦PH0045⟧",
+          "literal": "§H"
+        },
+        {
+          "token": "⟦PH0046⟧",
+          "literal": "§!"
+        },
+        {
+          "token": "⟦PH0047⟧",
+          "literal": "\\n"
+        },
+        {
+          "token": "⟦PH0048⟧",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": "⟦PH0049⟧",
+          "literal": "§Y"
+        },
+        {
+          "token": "⟦PH0050⟧",
+          "literal": "§!"
+        },
+        {
+          "token": "⟦PH0051⟧",
+          "literal": "\\n"
+        },
+        {
+          "token": "⟦PH0052⟧",
+          "literal": "£ship_size_science£"
+        },
+        {
+          "token": "⟦PH0053⟧",
+          "literal": "\\n"
+        },
+        {
+          "token": "⟦PH0054⟧",
+          "literal": "\\n"
+        },
+        {
+          "token": "⟦PH0055⟧",
+          "literal": "§R"
+        },
+        {
+          "token": "⟦PH0056⟧",
+          "literal": "§!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "unmasked",
+      "key": "decision_adastra_navy_tooltip",
+      "style": null,
+      "source": "Launches the Military Fleet Programme.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\\n£ship_size_science£ lets us defend ourselves before we even have a starbase\\n\\n§ROptional and repeatable. Disappears at Hyperdrive.§!",
+      "masked": "Launches the Military Fleet Programme.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ delivers §Ycorvettes§! without an orbital shipyard\\n£ship_size_science£ lets us defend ourselves before we even have a starbase\\n\\n§ROptional and repeatable. Disappears at Hyperdrive.§!",
+      "tokens": []
+    },
+    {
+      "id": 7,
+      "name": "escaped-quote",
+      "key": "NAME_Adastra_Colonizer",
+      "style": null,
+      "source": "Colony Ship \"Ark\"",
+      "masked": "Colony Ship \"Ark\"",
+      "tokens": []
+    },
+    {
+      "id": 8,
+      "name": "long-braces",
+      "key": "origin_adastra_effects",
+      "style": "braces",
+      "source": "- Starts the game §Rwith no ships and no starbase§! : your civilization is confined to its homeworld.\\n- Pick your §Hstarting age§! on day one, from the §H$stone_age$§! to the §H$early_space_age$§!; earlier starts are harsher. At emergence, choose one specialized §HLegacy of the Ascent§!.\\n- §H250 period technologies§!, twenty-five per age, from the mastery of fire to the microprocessor. Research follows historical prerequisites: every completed period technology advances the §HBeyond the Stars§! situation.\\n- §RYou do not leave an age while something is left to invent in it.§!\\n- §HA resource does not exist before the invention that produces it§!: no energy before electricity, no alloys before bronze. And what you do not produce, you do not pay for.\\n- At the §H$early_space_age$§!, base-game technologies become §Hfounding technologies to research§!: corvettes, starbases, thrusters. Four §Hspace programs§! paid in £influence£ influence and £minerals£ minerals lead to the £physics£ §HHyperdrive§! itself.\\n- §HBase-game technologies wait for emergence.§! Only those a normal empire owns §Hfrom the first second§! can be researched during confinement — plus twelve exceptions that unlock a resource or a building an age needs. The rest of the tree opens at the breakthrough.\\n- Regular §Hethics, civics and species traits§! remain available. Infrastructure that would be anachronistic is deferred until its age; at emergence, you receive one §Hfree government reform§! to redefine your civic project.\\n- Live through observation from the observed side: UFOs, disappearances, signals out of the void...\\n\\n§RPenalties:§!\\n- £research£ Research, £pops£ job output and £unity£ unity reduced according to the current age.\\n- Reduced starting population depending on the chosen age.\\n- §HTraditions locked§! until emergence.\\n- If an empire settles in your home system before your breakthrough, your emergence will be negotiated with them...",
+      "masked": "- Starts the game {{PH0057}}with no ships and no starbase{{PH0058}} : your civilization is confined to its homeworld.{{PH0059}}- Pick your {{PH0060}}starting age{{PH0061}} on day one, from the {{PH0062}}{{PH0063}}{{PH0064}} to the {{PH0065}}{{PH0066}}{{PH0067}}; earlier starts are harsher. At emergence, choose one specialized {{PH0068}}Legacy of the Ascent{{PH0069}}.{{PH0070}}- {{PH0071}}250 period technologies{{PH0072}}, twenty-five per age, from the mastery of fire to the microprocessor. Research follows historical prerequisites: every completed period technology advances the {{PH0073}}Beyond the Stars{{PH0074}} situation.{{PH0075}}- {{PH0076}}You do not leave an age while something is left to invent in it.{{PH0077}}{{PH0078}}- {{PH0079}}A resource does not exist before the invention that produces it{{PH0080}}: no energy before electricity, no alloys before bronze. And what you do not produce, you do not pay for.{{PH0081}}- At the {{PH0082}}{{PH0083}}{{PH0084}}, base-game technologies become {{PH0085}}founding technologies to research{{PH0086}}: corvettes, starbases, thrusters. Four {{PH0087}}space programs{{PH0088}} paid in {{PH0089}} influence and {{PH0090}} minerals lead to the {{PH0091}} {{PH0092}}Hyperdrive{{PH0093}} itself.{{PH0094}}- {{PH0095}}Base-game technologies wait for emergence.{{PH0096}} Only those a normal empire owns {{PH0097}}from the first second{{PH0098}} can be researched during confinement — plus twelve exceptions that unlock a resource or a building an age needs. The rest of the tree opens at the breakthrough.{{PH0099}}- Regular {{PH0100}}ethics, civics and species traits{{PH0101}} remain available. Infrastructure that would be anachronistic is deferred until its age; at emergence, you receive one {{PH0102}}free government reform{{PH0103}} to redefine your civic project.{{PH0104}}- Live through observation from the observed side: UFOs, disappearances, signals out of the void...{{PH0105}}{{PH0106}}{{PH0107}}Penalties:{{PH0108}}{{PH0109}}- {{PH0110}} Research, {{PH0111}} job output and {{PH0112}} unity reduced according to the current age.{{PH0113}}- Reduced starting population depending on the chosen age.{{PH0114}}- {{PH0115}}Traditions locked{{PH0116}} until emergence.{{PH0117}}- If an empire settles in your home system before your breakthrough, your emergence will be negotiated with them...",
+      "tokens": [
+        {
+          "token": "{{PH0057}}",
+          "literal": "§R"
+        },
+        {
+          "token": "{{PH0058}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0059}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0060}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0061}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0062}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0063}}",
+          "literal": "$stone_age$"
+        },
+        {
+          "token": "{{PH0064}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0065}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0066}}",
+          "literal": "$early_space_age$"
+        },
+        {
+          "token": "{{PH0067}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0068}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0069}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0070}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0071}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0072}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0073}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0074}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0075}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0076}}",
+          "literal": "§R"
+        },
+        {
+          "token": "{{PH0077}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0078}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0079}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0080}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0081}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0082}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0083}}",
+          "literal": "$early_space_age$"
+        },
+        {
+          "token": "{{PH0084}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0085}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0086}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0087}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0088}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0089}}",
+          "literal": "£influence£"
+        },
+        {
+          "token": "{{PH0090}}",
+          "literal": "£minerals£"
+        },
+        {
+          "token": "{{PH0091}}",
+          "literal": "£physics£"
+        },
+        {
+          "token": "{{PH0092}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0093}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0094}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0095}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0096}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0097}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0098}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0099}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0100}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0101}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0102}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0103}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0104}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0105}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0106}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0107}}",
+          "literal": "§R"
+        },
+        {
+          "token": "{{PH0108}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0109}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0110}}",
+          "literal": "£research£"
+        },
+        {
+          "token": "{{PH0111}}",
+          "literal": "£pops£"
+        },
+        {
+          "token": "{{PH0112}}",
+          "literal": "£unity£"
+        },
+        {
+          "token": "{{PH0113}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0114}}",
+          "literal": "\\n"
+        },
+        {
+          "token": "{{PH0115}}",
+          "literal": "§H"
+        },
+        {
+          "token": "{{PH0116}}",
+          "literal": "§!"
+        },
+        {
+          "token": "{{PH0117}}",
+          "literal": "\\n"
+        }
+      ]
+    }
+  ]
+}

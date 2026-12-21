@@ -1,0 +1,503 @@
+@@ ID 570 | adastra.101.a
+[原文]
+We will try again.
+[现译]
+我们再试一次。
+
+@@ ID 571 | adastra.102.name
+[原文]
+An Artificial Star
+[现译]
+人造星星
+
+@@ ID 572 | adastra.102.desc
+[原文]
+Our satellite returns with every pass. It carries voices, measurements, and proof that the sky can become infrastructure.
+[现译]
+我们的卫星每次经过都会返回。它承载着声音、测量，并证明天空可以成为基础设施。
+
+@@ ID 573 | adastra.102.a
+[原文]
+The sky answers us.
+[现译]
+天空在回答我们。
+
+@@ ID 574 | adastra.103.name
+[原文]
+Above the Atmosphere
+[现译]
+在大气层之上
+
+@@ ID 575 | adastra.103.desc
+[原文]
+The rocket came back. We now know how to reach the sky and bring knowledge home from it.
+[现译]
+火箭回来了。我们现在知道如何到达天空并将知识带回家。
+
+@@ ID 576 | adastra.103.a
+[原文]
+This is only the beginning.
+[现译]
+这仅仅是个开始。
+
+@@ ID 577 | adastra.104.name
+[原文]
+Someone Is Up There
+[现译]
+有人在上面
+
+@@ ID 578 | adastra.104.desc
+[原文]
+A living being saw our world from the dark, then returned to tell what our instruments could not.
+[现译]
+一个生物从黑暗中看到了我们的世界，然后返回来告诉我们工具所不能告诉我们的事情。
+
+@@ ID 579 | adastra.104.a
+[原文]
+The world is smaller from above.
+[现译]
+从上面看，世界变小了。
+
+@@ ID 580 | adastra.107.name
+[原文]
+Orbit Without Landing
+[现译]
+未着陆轨道
+
+@@ ID 581 | adastra.107.desc
+[原文]
+Our system offers no other ground. We still learned to remain in the sky, and this first station will become our foothold.
+[现译]
+我们的制度不提供其他依据。我们仍然学会了停留在天空中，这第一个空间站将成为我们的落脚点。
+
+@@ ID 582 | adastra.107.a
+[原文]
+We will make a place of orbit.
+[现译]
+我们将建立一个轨道。
+
+@@ ID 583 | adastra.108.name
+[原文]
+A First Other World
+[现译]
+第一个异世界
+
+@@ ID 584 | adastra.108.desc
+[原文]
+Our craft landed on [event_target:core_cible.GetName], the first moon our civilisation has touched. That tiny mark changes the horizon of an entire civilisation.
+[现译]
+我们的飞船降落在了[event_target:core_cible.GetName]，这是人类文明到达的第一颗卫星。这个小小的标记改变了整个文明的视野。
+
+@@ ID 585 | adastra.108.a
+[原文]
+The sky has a shore.
+[现译]
+天空有海岸。
+
+@@ ID 586 | adastra.111.name
+[原文]
+A World in the Dark
+[现译]
+黑暗中的世界
+
+@@ ID 587 | adastra.111.desc
+[原文]
+After years of silence, our probe reached [event_target:core_sonde_cible.GetName]. The instruments held: we now know its surface, its mass, and §Ywhat it holds§!.\n\nThe home system has one less body in the dark.
+[现译]
+经过多年的沉寂，我们的探测器到达了[event_target:core_sonde_cible.GetName]。所携带的仪器：我们现在知道它的表面，它的质量，和§Y它所携带的§!。\n\n家庭系统在黑暗中少了一个主体。
+
+@@ ID 588 | adastra.111.a
+[原文]
+The home system is no longer entirely dark.
+[现译]
+家庭系统不再完全黑暗。
+
+@@ ID 589 | adastra.112.name
+[原文]
+No Uncharted Body
+[现译]
+没有未知的身体
+
+@@ ID 590 | adastra.112.desc
+[原文]
+Every reachable body in our home system was already known. The mission still proves that we can send instruments farther than ourselves.
+[现译]
+我们的家庭系统中每个可到达的身体都是已知的。这个任务仍然证明，我们可以把仪器送到比我们更远的地方。
+
+@@ ID 591 | adastra.112.a
+[原文]
+The next probe will go farther.
+[现译]
+下一个探测器会飞得更远。
+
+@@ ID 592 | NAME_Adastra_Corvette
+[原文]
+'Sentinel' Corvette
+[现译]
+“哨兵”巡洋舰
+
+@@ ID 593 | NAME_Adastra_Corvette_FTL
+[原文]
+Corvette
+[现译]
+巡洋舰
+
+@@ ID 594 | NAME_Adastra_Colonizer
+[原文]
+Colony Ship "Ark"
+[现译]
+殖民船“方舟”号
+
+@@ ID 595 | NAME_Adastra_Colonizer_FTL
+[原文]
+Colony Ship
+[现译]
+殖民地的船
+
+@@ ID 596 | adastra_fleet_colony
+[原文]
+Ark Expedition
+[现译]
+方舟探险
+
+@@ ID 597 | adastra_tech_marque_fondatrice
+[原文]
+§HFounding technology§!
+[现译]
+§H铸造工艺§!
+
+@@ ID 598 | adastra_tech_marque_fondatrice_desc
+[原文]
+The space program depends on it. The Hyperdrive waits for all sixteen.
+[现译]
+太空计划就靠它了。超空间引擎等着所有16个人。
+
+@@ ID 599 | adastra_zone_city_01_prereq
+[原文]
+Requires: §HFirst City§!
+[现译]
+需要：§H第一城池§!
+
+@@ ID 600 | adastra_zone_city_02_prereq
+[原文]
+Requires: §HCode of Laws§!
+[现译]
+需要：§H法典§!
+
+@@ ID 601 | decision_core_suborbital
+[原文]
+First Suborbital Launch
+[现译]
+首次亚轨道发射
+
+@@ ID 602 | decision_core_suborbital_desc
+[原文]
+A sounding rocket climbs, grazes the void, and falls back. A few minutes above the atmosphere — enough to measure, photograph, and want to stay.
+[现译]
+一枚探空火箭爬升，掠过虚空，然后回落。在大气层上方几分钟——足以测量、拍照，并想停留。
+
+@@ ID 603 | decision_core_satellite
+[原文]
+First Satellite
+[现译]
+第一颗人造卫星
+
+@@ ID 604 | decision_core_satellite_desc
+[原文]
+A point of light crosses the evening sky, and it is ours. What goes up can now remain.
+[现译]
+一个光点划过夜空，那是我们的。上涨的东西现在可以保留下来。
+
+@@ ID 605 | decision_core_vol_habite
+[原文]
+First Crewed Flight
+[现译]
+首次载人飞行
+
+@@ ID 606 | decision_core_vol_habite_desc
+[原文]
+Someone is up there. The whole planet holds its breath with them.
+[现译]
+上面有人。整个星球都屏住了呼吸。
+
+@@ ID 607 | decision_core_premier_corps
+[原文]
+First Lunar Landing
+[现译]
+首次登月
+
+@@ ID 608 | decision_core_premier_corps_desc
+[原文]
+To land on a moon, walk elsewhere, and come home. The first step on another world belongs to everyone.
+[现译]
+登陆月球，在其他地方行走，然后回家。踏上另一个世界的第一步，属于每个人。
+
+@@ ID 609 | decision_core_sonde_profonde
+[原文]
+Deep Probe
+[现译]
+深度调查
+
+@@ ID 610 | decision_core_sonde_profonde_desc
+[原文]
+It will not come back. It carries our questions toward one uncharted body in our home system - and perhaps, one day, an answer will make the return trip.
+[现译]
+它不会再回来了。它将我们的问题带到我们的家庭系统中一个未知的身体上——也许，有一天，答案会在回程中出现。
+
+@@ ID 611 | adastra_home_system_protected
+[原文]
+§RThis system is the cradle of a civilisation that has not yet left its world. One does not settle here.§!
+[现译]
+§R这个星系是一个还没有离开世界的文明的摇篮。谁也不能在这里安顿下来。§!
+
+@@ ID 612 | adastra.162.name
+[原文]
+The Commission
+[现译]
+欧盟委员会
+
+@@ ID 613 | adastra.162.desc
+[原文]
+Three hundred accounts in ten years, and no way left to blame them all on weather balloons. A deputy read the list of unexplained cases aloud in session. The silence that followed was an admission.\n\nSomething must be done with this file.
+[现译]
+十年三百个账户，没有办法把它们都归咎于气象气球。一名代表在会议上大声宣读了未解释的案件清单。随后的沉默是一种承认。\n\n这个文件需要处理一下。
+
+@@ ID 614 | adastra.162.a
+[原文]
+Open a commission of inquiry. Truth first.
+[现译]
+成立调查委员会。真理。
+
+@@ ID 615 | adastra.162.b
+[原文]
+Bury the file. The public is not ready.
+[现译]
+掩埋文件。公众还没有准备好。
+
+@@ ID 616 | adastra.163.name
+[原文]
+The Schism of the Sky
+[现译]
+天之分裂
+
+@@ ID 617 | adastra.163.desc
+[原文]
+Doubt has become a matter of society. Some see a presence beyond us and kneel; others demand instruments, figures, protocols.\n\nBoth camps are right about one thing: something is watching us.
+[现译]
+怀疑已成为一个社会问题。有些人看到我们身后的存在，就跪了下来；其他人则需要仪器、数据、协议。\n\n两个阵营都有一点是正确的：有东西在注视着我们。
+
+@@ ID 618 | adastra.163.a
+[原文]
+The sky is a sign. Let fervour carry us.
+[现译]
+天空是一个标志。让热情带着我们。
+
+@@ ID 619 | adastra.163.b
+[原文]
+The sky is a phenomenon. Let us measure it.
+[现译]
+天空是一种现象。让我们来衡量一下。
+
+@@ ID 620 | adastra.164.name
+[原文]
+Should We Answer?
+[现译]
+我们应该回答吗？
+
+@@ ID 621 | adastra.164.desc
+[原文]
+Our antennae can now broadcast farther than we shall ever travel. The question is no longer technical.\n\nA civilisation that shouts into the dark learns quickly whether anyone is listening - and what that someone is worth.
+[现译]
+我们的天线现在可以广播的距离比我们旅行的距离还要远。这个问题不再是技术性的。\n\n一个向黑暗中呼喊的文明，很快就能知道是否有人在听——以及这个人的价值。
+
+@@ ID 622 | adastra.164.a
+[原文]
+Broadcast. Let them know we are here.
+[现译]
+广播。让他们知道我们在这里。
+
+@@ ID 623 | adastra.164.b
+[原文]
+Stay silent and listen. One does not call what one does not know.
+[现译]
+安静地听着。一个人不能把他不知道的东西叫做。
+
+@@ ID 624 | adastra.165.name
+[原文]
+We Know
+[现译]
+我们知道
+
+@@ ID 625 | adastra.165.desc
+[原文]
+There is no debate left, no commission, no credible sceptic. Our species knows, very nearly as one, that it shares the universe.\n\nWhat changes is not the sky: it is us. Every fragment studied, every trajectory recomputed teaches us something we would not have invented alone.
+[现译]
+没有辩论，没有委员会，没有可信的怀疑论者。我们人类知道，几乎是一致的，我们共享宇宙。\n\n改变的不是天空，而是我们自己。每一个研究的碎片，每一个重新计算的轨迹，都教会了我们一些东西，这些东西不是我们自己发明的。
+
+@@ ID 626 | adastra.165.a
+[原文]
+Then let us learn from them.
+[现译]
+那就让我们向他们学习吧。
+
+@@ ID 627 | adastra.101.recap
+[原文]
+£ship_size_science£ §R-3 stability§! and §R-5% unity§! for ten years: the country mourns the launch.\n£ship_size_science£ The next attempt will be §Ysafer§!: experience counts.
+[现译]
+£ship_size_science£§R-3稳定性§!和§R-5%统一§!十年：国家哀悼发射。\n£ship_size_science£下一个尝试是§Y更安全的§!：经验值。
+
+@@ ID 628 | adastra.102.recap
+[原文]
+£ship_size_science£ §G+4% unity§!, §G+3% research speed§! and §G+1 sensor range§! for ten years.\n£ship_size_science£ Opens the §YFirst Crewed Flight§! milestone.
+[现译]
+£ship_size_science£§G+4%统一度§!，§G+3%研究速度§!，§G+1个传感器范围§!，持续十年。\n£ship_size_science£开启§Y首次载人飞行§!里程碑。
+
+@@ ID 629 | adastra.103.recap
+[原文]
+£ship_size_science£ §G+3% research speed§! and §G+3% ship speed§! for ten years.\n£ship_size_science£ Opens the §YFirst Satellite§! milestone.
+[现译]
+£ship_size_science£§G+3%的研究速度§!和§G+3%的船舶速度§!，为期十年。\n£ship_size_science£开启§Y第一颗卫星§!里程碑。
+
+@@ ID 630 | adastra.104.recap
+[原文]
+£ship_size_science£ §G+6% unity§! and §G+2 stability§! for ten years.\n£ship_size_science£ Opens the §YFirst Lunar Landing§! (or the §YDeep Probe§! with no moon).
+[现译]
+£ship_size_science£§G+6%的稳定性§!和§G+2的稳定性§!为十年。\n£ship_size_science£可打开§Y首次登月§!（或不带月球的§Y深探§!）。
+
+@@ ID 631 | adastra.106.recap
+[原文]
+£ship_size_science£ The moon we reached becomes §Yknown§!.\n£ship_size_science£ §G+8% unity§!, §G+3 stability§!, §G+3% research speed§! for ten years.\n£ship_size_science£ Opens the §YDeep Probe§! milestone.
+[现译]
+£ship_size_science£我们到达的月亮变成了§Y已知的§!。\n£ship_size_science£§G统一度+8%§!，§G稳定性+3§!，§G研究速度+3%§!，持续十年。\n£ship_size_science£开启§Y深探§!里程碑。
+
+@@ ID 632 | adastra.111.recap
+[原文]
+£ship_size_science£ [event_target:core_sonde_cible.GetName] becomes §Yknown§!, deposits included.\n£ship_size_science£ The probe can be launched again while a body remains unknown, §Reach launch costlier than the last§!.
+[现译]
+£ship_size_science£[event_target:core_sonde_cible.GetName]变为§Y已知§!，包括存款。\n£ship_size_science£可以在不明目标的情况下再次发射探测器，§R每次发射的成本都比上一次§!高。
+
+@@ ID 633 | adastra.112.recap
+[原文]
+£ship_size_science£ No unknown body remained in reach: the mission confirms our charts.\n£ship_size_science£ What the space programme retains is that §Ywe know how to send far§!.
+[现译]
+£ship_size_science£范围内没有未知的尸体：任务确认了我们的图表。\n£ship_size_science£太空计划保留的是§Y我们知道如何发送§!。
+
+@@ ID 634 | adastra_ciel_lointain
+[原文]
+A Distant Sky
+[现译]
+遥远的天空
+
+@@ ID 635 | desc_adastra_ciel_lointain
+[原文]
+A world with no fleet and no beacons remains a mystery to everyone's telescopes: until we take flight, first contact chains advance at a quarter speed - and the ones we conduct conclude without communications: what we perceive up there remains nameless.
+[现译]
+对于每个人的望远镜来说，一个没有舰队和信标的世界仍然是一个谜：在我们飞行之前，首次接触链以四分之一的速度推进——我们进行的接触链在没有通信的情况下结束：我们在那里感知到的东西仍然是未知的。
+
+@@ ID 636 | adastra.166.name
+[原文]
+The Age of Astronomy
+[现译]
+天文学时代
+
+@@ ID 637 | adastra.166.desc
+[原文]
+Our science has entered the space age, and from now on it will scale with our instruments.\n\n§HThe rhythm of this age:§!\n§Ythe first discoveries§! are within reach of our current laboratories;\n§Ya radio telescope§! will open the next wave;\n§Ythe space telescope§! will open the last.\n\nTo see farther is to understand more. Our observatories are no longer an ornament: they are the engine.
+[现译]
+我们的科学已经进入了太空时代，从现在开始，它将随着我们的仪器而扩大。\n\n§H这个时代的节奏：§!\n§Y第一个发现§!在我们现有的实验室范围内；\n§Y一台射电望远镜§!将开启下一波；\n§Y太空望远镜§!将打开最后一个。\n\n越看越明白。我们的天文台不再是一个装饰品，它们是机器。
+
+@@ ID 638 | adastra.166.a
+[原文]
+The sky is our laboratory.
+[现译]
+天空就是我们的实验室。
+
+@@ ID 639 | adastra.167.name
+[原文]
+Science Hits a Ceiling
+[现译]
+科学突破瓶颈
+
+@@ ID 640 | adastra.167.desc
+[原文]
+Our researchers are going in circles: the open questions demand data our ground instruments cannot capture.\n\nWe need a §Yradio telescope§!. Until it exists, part of this age's science will stay out of reach.
+[现译]
+我们的研究人员正在兜圈子：开放式问题需要我们的地面仪器无法捕获的数据。\n\n我们需要一台§Y射电望远镜§!。在它存在之前，这个时代的部分科学将永远遥不可及。
+
+@@ ID 641 | adastra.167.a
+[原文]
+Build it.
+[现译]
+构建它。
+
+@@ ID 642 | adastra.168.name
+[原文]
+Beyond the Atmosphere
+[现译]
+超越大气层
+
+@@ ID 643 | adastra.168.desc
+[原文]
+The radio telescope kept its promises, and it is showing its limits: the atmosphere blurs what we now seek.\n\n§YRemote Sensing§! is ours: upgrading our radio telescope into a §Yspace telescope§! will open this age's final discoveries.
+[现译]
+射电望远镜实现了它的承诺，但它也显示出了它的局限性：大气模糊了我们现在寻找的东西。\n\n§Y遥感§!是我们的：将我们的射电望远镜升级为§Y太空望远镜§!将开启这个时代的最后发现。
+
+@@ ID 644 | adastra.168.a
+[原文]
+Send it up there.
+[现译]
+把它送上去。
+
+@@ ID 645 | adastra.169.name
+[原文]
+One Does Not Spy on Oneself
+[现译]
+一个人不会监视自己
+
+@@ ID 646 | adastra.169.desc
+[原文]
+The orbital yard did produce... an observation post aimed at our own world. The engineers, somewhat embarrassed, dismantled it and recycled the materials.\n\nAn observation post exists to study a civilisation unaware of being watched. We know.
+[现译]
+轨道场确实产出了……一个针对我们自己世界的观察站。工程师们有些尴尬，把它拆了，回收了材料。\n\n观察站的存在是为了研究不被监视的文明。我们知道。
+
+@@ ID 647 | adastra.169.a
+[原文]
+Return the alloys to the yard.
+[现译]
+把合金放回院子。
+
+@@ ID 648 | adastra.170.name
+[原文]
+Something Crosses the Sky
+[现译]
+有东西划过天空
+
+@@ ID 649 | adastra.170.desc.ancien
+[原文]
+An immense shape slid between the stars, too slow for a falling star, too steady for a cloud. The elders remember the tales: when the sky moves, the gods are walking.\n\nFires burned all night in the villages.
+[现译]
+一个巨大的形状在星星之间滑动，对坠落的星星来说太慢了，对一朵云来说太稳定了。长老们还记得这样的传说：天在动，神在走。\n\n村里的大火烧了一整夜。
+
+@@ ID 650 | adastra.170.desc.medieval
+[原文]
+Trustworthy witnesses - monks, barge pilots, an abbess - describe the same thing: a living shape, immense, between the clouds and the stars. The Church calls it a sign. The schools call it a phenomenon.\n\nThe whole realm is debating it.
+[现译]
+值得信赖的目击者——僧侣、驳船领航员、一位女修道院院长——都描述了同样的事情：在云和星星之间，有一个巨大的、有生命的形状。教会称之为征兆。学校称之为一种现象。\n\n整个王国都在讨论这个问题。
+
+@@ ID 651 | adastra.170.desc.victorien
+[原文]
+The observatories recorded the transit: colossal estimated mass, irregular trajectory, no stellar parallax. The papers fight over the engravings. The academies fight over the data.\n\nWhatever it is, it LIVES up there.
+[现译]
+天文台记录了凌日现象：巨大的估计质量，不规则的轨道，没有恒星视差。纸张们争夺着这些刻印。各学院争夺数据。\n\n不管它是什么，它都在上面。
+
+@@ ID 652 | adastra.170.desc.machine
+[原文]
+Radar tracked it for four hours: an organic mass the size of a fleet, in high orbit, then nothing. The general staff demands answers science does not have.\n\nThe defense budget just passed without debate.
+[现译]
+雷达追踪了它四个小时：一个舰队大小的有机物体，在高轨道上，然后什么都没有。总参谋部要求得到科学没有的答案。\n\n国防预算刚刚未经辩论通过。
+
+@@ ID 653 | adastra.170.a
+[原文]
+The gods are walking. Let us honour them.
+[现译]
+众神在行走。让我们向他们致敬。

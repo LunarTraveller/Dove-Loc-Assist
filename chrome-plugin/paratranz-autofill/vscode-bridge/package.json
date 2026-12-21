@@ -1,0 +1,30 @@
+{
+  "name": "paratranz-autofill-bridge",
+  "displayName": "ParaTranz 自动填入桥接",
+  "description": "只读本地桥接：让 ParaTranz 页面从 VS Code 当前编辑的文件中读取对应键的引号内文本。",
+  "version": "0.1.0",
+  "publisher": "local-tools",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "paratranz-autofill.showLog",
+        "title": "ParaTranz 自动填入：显示桥接日志"
+      }
+    ]
+  }
+}

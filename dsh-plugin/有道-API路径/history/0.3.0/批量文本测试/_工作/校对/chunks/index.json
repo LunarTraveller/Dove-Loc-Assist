@@ -1,0 +1,74 @@
+[
+  {
+    "chunk": 1,
+    "firstId": 1,
+    "lastId": 92,
+    "count": 92,
+    "englishChars": 7273,
+    "sourceFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk01.txt",
+    "resultFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk01_result.jsonl"
+  },
+  {
+    "chunk": 2,
+    "firstId": 93,
+    "lastId": 209,
+    "count": 117,
+    "englishChars": 7336,
+    "sourceFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk02.txt",
+    "resultFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk02_result.jsonl"
+  },
+  {
+    "chunk": 3,
+    "firstId": 210,
+    "lastId": 341,
+    "count": 132,
+    "englishChars": 7283,
+    "sourceFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk03.txt",
+    "resultFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk03_result.jsonl"
+  },
+  {
+    "chunk": 4,
+    "firstId": 342,
+    "lastId": 417,
+    "count": 76,
+    "englishChars": 7298,
+    "sourceFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk04.txt",
+    "resultFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk04_result.jsonl"
+  },
+  {
+    "chunk": 5,
+    "firstId": 418,
+    "lastId": 500,
+    "count": 83,
+    "englishChars": 7137,
+    "sourceFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk05.txt",
+    "resultFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk05_result.jsonl"
+  },
+  {
+    "chunk": 6,
+    "firstId": 501,
+    "lastId": 569,
+    "count": 69,
+    "englishChars": 7302,
+    "sourceFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk06.txt",
+    "resultFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk06_result.jsonl"
+  },
+  {
+    "chunk": 7,
+    "firstId": 570,
+    "lastId": 653,
+    "count": 84,
+    "englishChars": 7229,
+    "sourceFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk07.txt",
+    "resultFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk07_result.jsonl"
+  },
+  {
+    "chunk": 8,
+    "firstId": 654,
+    "lastId": 720,
+    "count": 67,
+    "englishChars": 7249,
+    "sourceFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk08.txt",
+    "resultFile": "E:\\群星汉化\\批量\\_工作\\校对\\chunks\\chunk08_result.jsonl"
+  }
+]

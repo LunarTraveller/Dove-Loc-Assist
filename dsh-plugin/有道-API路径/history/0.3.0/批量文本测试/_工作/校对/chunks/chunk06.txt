@@ -1,0 +1,413 @@
+@@ ID 501 | adastra.57.desc
+[原文]
+Electricity lights up the nights and the first calculating engines hum in ministry basements. Science becomes an institution - and a promise.
+[现译]
+电力照亮了夜晚，第一批计算引擎在部里的地下室里嗡嗡作响。科学成为一种制度——一种承诺。
+
+@@ ID 502 | adastra.58.desc
+[原文]
+A flash brighter than the sun tore the dawn above a testing desert. We have released the fire at the heart of matter - and discovered we could destroy everything. Meanwhile, our radio telescopes have begun listening to the sky.
+[现译]
+一道比太阳还亮的闪光，撕裂了考验沙漠上空的黎明。我们释放了物质中心的火焰，发现我们可以摧毁一切。与此同时，我们的射电望远镜已经开始监听天空。
+
+@@ ID 503 | adastra.59.desc
+[原文]
+Our scientists have given us the tools to reach the edge of space. The countdown has not yet begun: the first rocket still waits on its launch pad.\n\nSelect [Root.Capital.GetName] and complete §YFirst Suborbital Launch§!, §YFirst Satellite§!, §YCrewed Flight§!, §YFirst Lunar Landing§!, then §YDeep Probe§!. The last milestone opens the §YSpace Exploration Program§!.
+[现译]
+我们的科学家给了我们到达太空边缘的工具。倒计时还没有开始：第一枚火箭仍在发射台等待。\n\n选择[Root.Capital.GetName]，完成§Y首次亚轨道发射§!、§Y第一颗卫星§!、§Y载人飞行§!、§Y首次登月§!、§Y深探§!。最后一个里程碑开启了§Y太空探索计划§!。
+
+@@ ID 504 | adastra.60.name
+[原文]
+Lights in the Night
+[现译]
+夜之灯火
+
+@@ ID 505 | adastra.60.desc
+[原文]
+The reports pile up on the general staff's desks: lights turning at right angles above populated areas, radar echoes with no transponder, a pilot swearing he saw 'a metallic structure the size of a city' between the clouds.\n\nSomething is watching us. The question is no longer whether it is true - but what we tell the population.
+[现译]
+报告堆积在总参谋部的办公桌上：灯光在人口密集地区上空以正确的角度转动，雷达回波没有应答器，一名飞行员发誓他在云层之间看到了“一个城市大小的金属结构”。\n\n有什么东西在看着我们。问题不再是它是否真实，而是我们告诉人们什么。
+
+@@ ID 506 | adastra.60.a
+[原文]
+Classify. Deny. Monitor.
+[现译]
+分类。否认。班长。
+
+@@ ID 507 | adastra.60.a.tooltip
+[原文]
+The affair is buried. The power of the state grows (£influence£ +25 influence).
+[现译]
+这件事被埋葬了。国家力量增长（£influence£+25影响力）
+
+@@ ID 508 | adastra.60.b
+[原文]
+The truth: we are not alone.
+[现译]
+事实是：我们并不孤单。
+
+@@ ID 509 | adastra.60.b.tooltip
+[原文]
+The people will know. Fervor (£unity£ §Yunity +10%§! for 5 years) but also panic (§Rhappiness -10%§! for 3 years).
+[现译]
+人民会知道的。狂热（£unity£§Y团结+10%§!，持续5年）也有恐慌（§R快乐-10%§!，持续3年）
+
+@@ ID 510 | adastra.61.name
+[原文]
+Unexplained Disappearances
+[现译]
+原因不明的失踪
+
+@@ ID 511 | adastra.61.desc
+[原文]
+Isolated shepherds, an entire night shift, a ship found empty under full sail. Those who return speak of white light, of figures too tall, of memories crumbling away.\n\nIn the highest circles, one word keeps coming back: 'sampling'.
+[现译]
+孤立的牧羊人，一整班的夜班，一艘满帆的空船。那些回来的人谈到了白光，过高的身影，以及破碎的记忆。\n\n在最高的圆圈中，一个词不断出现：“采样”。
+
+@@ ID 512 | adastra.61.a
+[原文]
+Open a commission of inquiry.
+[现译]
+成立调查委员会。
+
+@@ ID 513 | adastra.61.b
+[原文]
+Nothing happened. Nothing at all.
+[现译]
+什么也没有发生。什么都没有。
+
+@@ ID 514 | adastra.61.b.tooltip
+[原文]
+Official denial feeds the fear (§Rhappiness -10%§! for 3 years) but strengthens the state apparatus (£influence£ +40 influence).
+[现译]
+官方的否认助长了恐惧（§R幸福感-10%§!持续3年），但加强了国家机器（£influence£影响力+40）。
+
+@@ ID 515 | adastra.62.name
+[原文]
+A Signal from the Void
+[现译]
+来自虚空的信号
+
+@@ ID 516 | adastra.62.desc
+[原文]
+Amid the radio hiss of the stars, our instruments have isolated a structure: ordered, repeated, mathematical pulses. This is no natural phenomenon. Someone, somewhere above our heads, is speaking.\n\nWe do not yet understand what they are saying. But we now know one thing: the sky is inhabited.
+[现译]
+在恒星发出的无线电嘶嘶声中，我们的仪器分离出了一种结构：有序、重复的数学脉冲。这不是自然现象。在我们头顶的某个地方，有人在说话。\n\n我们还不明白他们在说什么。但我们现在知道一件事：天空是有人居住的。
+
+@@ ID 517 | adastra.62.a
+[原文]
+Every antenna on that signal.
+[现译]
+所有天线的信号。
+
+@@ ID 518 | adastra.62.b
+[原文]
+Cut the recordings. Silence is safer.
+[现译]
+剪掉录音。沉默更安全。
+
+@@ ID 519 | adastra.63.name
+[原文]
+Debris Fallen from the Sky
+[现译]
+从天而降的碎片
+
+@@ ID 520 | adastra.63.desc
+[原文]
+The object crossed the atmosphere in a spray of plasma before crashing in a remote region. What the recovery teams found in the crater resembles nothing known: alloys that weld themselves back together, materials our scholars cannot even name.\n\nThose who watch us are not infallible. And their crumbs are worth decades of research.
+[现译]
+该物体在等离子体喷雾中穿过大气层，然后在一个偏远地区坠毁。回收小组在陨石坑中发现的东西与我们所知的一无所知：可以自行焊接的合金，我们的学者甚至无法命名的材料。\n\n观察我们的人也不是绝对正确的。它们的碎屑值得数十年的研究。
+
+@@ ID 521 | adastra.63.a
+[原文]
+Reverse-engineer it. Unlimited means, absolute secrecy.
+[现译]
+逆向工程。无限意味着绝对保密。
+
+@@ ID 522 | adastra.63.a.tooltip
+[原文]
+£research£ §YResearch +10%§! for 5 years.
+[现译]
+£research£§Y科研+10%§!，持续5年
+
+@@ ID 523 | adastra.63.b
+[原文]
+Destroy these unholy things.
+[现译]
+摧毁这些邪恶的东西。
+
+@@ ID 524 | adastra_heritage_1_bold
+[原文]
+Legacy of the Ascent — the Trial
+[现译]
+攀登的遗产-试炼
+
+@@ ID 525 | adastra_heritage_1_bold_desc
+[原文]
+Our civilization climbed the last steps to the stars alone, never asking the galaxy to wait. That memory is worth twice as much.
+[现译]
+我们的文明独自爬上通往星星的最后台阶，从未要求星系等待。那个记忆值两倍的钱。
+
+@@ ID 526 | mod_adastra_heritage_1_bold
+[原文]
+Legacy of the Ascent — the Trial
+[现译]
+攀登的遗产-试炼
+
+@@ ID 527 | mod_adastra_heritage_1_bold_desc
+[原文]
+Our civilization climbed the last steps to the stars alone, never asking the galaxy to wait. That memory is worth twice as much.
+[现译]
+我们的文明独自爬上通往星星的最后台阶，从未要求星系等待。那个记忆值两倍的钱。
+
+@@ ID 528 | adastra_heritage_2_bold
+[原文]
+Legacy of the Ascent — the Trial
+[现译]
+攀登的遗产-试炼
+
+@@ ID 529 | adastra_heritage_2_bold_desc
+[原文]
+From the smoke of industry to the fires of orbit, watched by empires already armed. Nobody gave us time: we took it.
+[现译]
+从工业的烟雾到轨道的火焰，在已经武装起来的帝国的注视下。没有人给我们时间，我们自己去争取。
+
+@@ ID 530 | mod_adastra_heritage_2_bold
+[原文]
+Legacy of the Ascent — the Trial
+[现译]
+攀登的遗产-试炼
+
+@@ ID 531 | mod_adastra_heritage_2_bold_desc
+[原文]
+From the smoke of industry to the fires of orbit, watched by empires already armed. Nobody gave us time: we took it.
+[现译]
+从工业的烟雾到轨道的火焰，在已经武装起来的帝国的注视下。没有人给我们时间，我们自己去争取。
+
+@@ ID 532 | adastra_heritage_3_bold
+[原文]
+Legacy of the Ascent — the Trial
+[现译]
+攀登的遗产-试炼
+
+@@ ID 533 | adastra_heritage_3_bold_desc
+[原文]
+From parchments to rockets, in a galaxy that never slept. Every century we gained was gained against someone.
+[现译]
+从羊皮纸到火箭，在一个永不沉睡的星系。我们赢得的每一个世纪，都是在对抗某个人的时候获得的。
+
+@@ ID 534 | mod_adastra_heritage_3_bold
+[原文]
+Legacy of the Ascent — the Trial
+[现译]
+攀登的遗产-试炼
+
+@@ ID 535 | mod_adastra_heritage_3_bold_desc
+[原文]
+From parchments to rockets, in a galaxy that never slept. Every century we gained was gained against someone.
+[现译]
+从羊皮纸到火箭，在一个永不沉睡的星系。我们赢得的每一个世纪，都是在对抗某个人的时候获得的。
+
+@@ ID 536 | adastra_heritage_4_bold
+[原文]
+Legacy of the Ascent — the Trial
+[现译]
+攀登的遗产-试炼
+
+@@ ID 537 | adastra_heritage_4_bold_desc
+[原文]
+From flint to hyperspace, while others were already settling the stars. We should have been wiped off the map a hundred times. We are here.
+[现译]
+从燧石到超空间，而其他人已经在安置恒星了。我们早该从地图上消失一百次了。我们到了。
+
+@@ ID 538 | mod_adastra_heritage_4_bold
+[原文]
+Legacy of the Ascent — the Trial
+[现译]
+攀登的遗产-试炼
+
+@@ ID 539 | mod_adastra_heritage_4_bold_desc
+[原文]
+From flint to hyperspace, while others were already settling the stars. We should have been wiped off the map a hundred times. We are here.
+[现译]
+从燧石到超空间，而其他人已经在安置恒星了。我们早该从地图上消失一百次了。我们到了。
+
+@@ ID 540 | personality_adastra_grounded_open
+[原文]
+Sky-Facing Civilization
+[现译]
+Sky-Facing文明
+
+@@ ID 541 | personality_adastra_grounded_open_desc
+[原文]
+This civilization has not yet left its world, but it knows it is not alone. It reaches out to whatever passes overhead, and negotiates for what it cannot yet take.
+[现译]
+这个文明还没有离开它的世界，但它知道它并不孤单。它会伸手去接触任何从头顶经过的东西，并为它还不能得到的东西进行谈判。
+
+@@ ID 542 | personality_adastra_grounded_closed
+[原文]
+Inward-Turned Civilization
+[现译]
+Inward-Turned文明
+
+@@ ID 543 | personality_adastra_grounded_closed_desc
+[原文]
+Confined to its homeworld and aware of its own weakness, this civilization chose walls over treaties. It arms what it can and waits for its moment.
+[现译]
+这个文明被限制在自己的祖国，意识到自己的弱点，选择了城墙而不是条约。它尽可能地武装自己，等待时机。
+
+@@ ID 544 | personality_adastra_grounded_default
+[原文]
+Confined Civilization
+[现译]
+在文明
+
+@@ ID 545 | personality_adastra_grounded_default_desc
+[原文]
+A civilization still bound to its world of origin, busy surviving itself before it can think of the stars.
+[现译]
+一个仍然被束缚在其起源世界的文明，在能够想到星星之前，忙于生存。
+
+@@ ID 546 | personality_adastra_dormant_sleeper
+[原文]
+Dormant Empire
+[现译]
+休眠的帝国
+
+@@ ID 547 | personality_adastra_dormant_sleeper_desc
+[原文]
+This empire exists, but it does not move. The galaxy waits for someone else to write the first page.
+[现译]
+这个帝国是存在的，但它不会移动。银河系等待着别人来书写它的第一页。
+
+@@ ID 548 | adastra_pre_electric
+[原文]
+A World Without Current
+[现译]
+没有电流的世界
+
+@@ ID 549 | adastra_pre_electric_desc
+[原文]
+Our mills turn on the wind, our forges burn charcoal, and the night watchman lights an oil lamp. None of it is paid for in electricity: we do not yet know what that is. Our works are maintained with material and labour.
+[现译]
+我们的磨坊吹风，我们的熔炉烧木炭，守夜人点油灯。这些都不是用电来支付的：我们还不知道那是什么。我们的工作是靠材料和劳力维持的。
+
+@@ ID 550 | mod_adastra_pre_electric
+[原文]
+A World Without Current
+[现译]
+没有电流的世界
+
+@@ ID 551 | adastra_pre_manufacture
+[原文]
+Everyone Makes Their Own
+[现译]
+每个人都做自己的
+
+@@ ID 552 | adastra_pre_manufacture_desc
+[原文]
+Nobody buys their tools, their clothes or their crockery: they make them, or a neighbour does. No workshop can yet produce them for everyone, so nobody asks for any.
+[现译]
+没有人买他们的工具、衣服或陶器：他们自己做，或者邻居做。目前还没有一个工坊可以为每个人生产，所以没有人要求。
+
+@@ ID 553 | mod_adastra_pre_manufacture
+[原文]
+Everyone Makes Their Own
+[现译]
+每个人都做自己的
+
+@@ ID 554 | adastra_council_of_elders
+[原文]
+The Council of Elders
+[现译]
+长老议会
+
+@@ ID 555 | adastra_council_of_elders_desc
+[原文]
+Our leaders are not kept: they live among us, work their own share, and settle disputes around the fire. Governing costs nothing here but the time it takes.
+[现译]
+我们的领袖不被保留：他们与我们生活在一起，做自己的一份工作，围坐在火炉旁解决争端。在这里，治理不需要任何成本，只需要花费时间。
+
+@@ ID 556 | mod_adastra_council_of_elders
+[原文]
+The Council of Elders
+[现译]
+长老议会
+
+@@ ID 557 | adastra_court_and_retinue
+[原文]
+The Court and Its Retinue
+[现译]
+宫廷及其随从
+
+@@ ID 558 | adastra_court_and_retinue_desc
+[原文]
+Power has given itself a roof, and the roof has filled up. Officers, scribes, household staff: they must be housed and fed now. Governing begins to cost.
+[现译]
+权力给了自己一个屋顶，这个屋顶已经被填满了。官员、抄写员、家庭工作人员：他们现在必须有住房和食物。治理开始有成本。
+
+@@ ID 559 | mod_adastra_court_and_retinue
+[原文]
+The Court and Its Retinue
+[现译]
+宫廷及其随从
+
+@@ ID 560 | adastra_young_administration
+[原文]
+A Young Administration
+[现译]
+年轻的政府
+
+@@ ID 561 | adastra_young_administration_desc
+[原文]
+Offices, registers, salaries paid on a fixed date. The state finally knows what it contains — and that knowledge has a price, settled every month.
+[现译]
+办公室，登记处，固定日期支付的工资。国家终于知道它包含了什么——而这些知识是有价格的，每个月结算。
+
+@@ ID 562 | mod_adastra_young_administration
+[原文]
+A Young Administration
+[现译]
+年轻的政府
+
+@@ ID 563 | decision_core_suborbital_tooltip
+[原文]
+Launches a sounding rocket beyond the atmosphere. §RThe attempt can fail.§!\n\n§HWhat this milestone brings:§!\n£ship_size_science£ opens the §YFirst Satellite§! milestone\n£ship_size_science£ every attempt, successful or not, improves the next\n\nRisk falls with the §YAblative Shield§!, §YInformation Theory§! and §YElectronics§!.
+[现译]
+向大气层外发射探空火箭。§R尝试可能失败。§!\n\n§H里程碑：§!\n£ship_size_science£开启§Y第一颗卫星§!里程碑\n£ship_size_science£的每一次尝试，无论成功与否，都会提升下一个\n\n风险伴随着§Y烧蚀防护罩§!，§Y信息学§!和§Y电子§!。
+
+@@ ID 564 | decision_core_satellite_tooltip
+[原文]
+Places our civilisation's first satellite in orbit.\n\n§HWhat this milestone brings:§!\n£ship_size_science£ opens the §YFirst Crewed Flight§! milestone\n£ship_size_science£ our civilisation stops being wholly blind to its own sky\n\nSomething of ours stays up there, for the first time.
+[现译]
+将人类文明的第一颗卫星送入轨道。\n\n§H这个里程碑带来了什么：§!\n£ship_size_science£开启了§Y首次载人飞行§!里程碑\n£ship_size_science£我们的文明不再对自己的天空完全视而不见\n\n我们的一些东西第一次停留在那里。
+
+@@ ID 565 | decision_core_vol_habite_tooltip
+[原文]
+Sends a crew beyond the atmosphere, and brings it home.\n\n§HWhat this milestone brings:§!\n£ship_size_science£ opens the §YFirst Lunar Landing§! milestone\n£ship_size_science£ with no moon in our system, opens the §YDeep Probe§! directly\n\nNo machine replaces a witness.
+[现译]
+将宇航员送出大气层，并带回地球。\n\n§H这个里程碑带来的意义：§!\n£ship_size_science£开启了§Y首次登月§!里程碑\n£ship_size_science£在我们的系统中没有月球的情况下，直接开启了§Y深探§!\n\n没有机器替代证人。
+
+@@ ID 566 | decision_core_premier_corps_tooltip
+[原文]
+Attempts the first landing on a moon of our home system.\n\n§HWhat this milestone brings:§!\n£ship_size_science£ that moon becomes §Yknown§!, without its deposits being surveyed\n£ship_size_science£ opens the §YDeep Probe§! milestone\n\n§RUnavailable if our home system has no moon.§!
+[现译]
+尝试在地球系统的月球上首次着陆。\n\n§H这个里程碑带来的意义：§!\n£ship_size_science£该月球成为§Y已知§!，而没有对其矿藏进行调查\n£ship_size_science£开启§Y深探§!里程碑\n\n§R如果我们的家园系统没有月球，则不可用。§!
+
+@@ ID 567 | decision_core_sonde_tooltip
+[原文]
+Sends a probe to reconnoitre §Yone still-unknown body§! of our home system, drawn at random.\n\n§HWhat the mission brings back:§!\n£ship_size_science£ the body becomes §Yknown§! and its §Ydeposits are charted§!\n£ship_size_science£ it opens the §YSpace Exploration Programme§!\n\n§REvery probe already launched makes the next 35 % dearer.§! The decision stays available while a body remains to be reconnoitred.
+[现译]
+向我们的家园系统中随机抽取的§Y一具未知的尸体§!发送探测器进行侦察。\n\n§H任务带回：§!\n£ship_size_science£身体变成§Y已知§!，§Y矿藏被绘制出来§!\n£ship_size_science£开启§Y太空探索计划§!\n\n§R每发射一个探测器，下一个探测器的价值就会增加35%。§!在一具尸体有待侦察期间，该决定仍然有效。
+
+@@ ID 568 | adastra.101.name
+[原文]
+The Silence After Fire
+[现译]
+火灾后的寂静
+
+@@ ID 569 | adastra.101.desc
+[原文]
+The rocket left the ground, then its signal went dark. We lost machines, resources, and a measure of confidence — not the will to try again.
+[现译]
+火箭离开地面后，信号就消失了。我们失去了机器、资源和一定程度的信心——而不是再次尝试的意志。

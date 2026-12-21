@@ -1,0 +1,117 @@
+{"id": 93, "key": "core_mod_premier_corps_desc", "source": "A mission has reached another celestial body. Its lasting public momentum fades after ten years.", "current": "任务已到达其他天体它持续的公众势头在十年后就会消退。"}
+{"id": 94, "key": "core_mod_station_permanente", "source": "Permanent Orbital Presence", "current": "永久轨道存在"}
+{"id": 95, "key": "mod_core_mod_station_permanente", "source": "Permanent Orbital Presence", "current": "永久轨道存在"}
+{"id": 96, "key": "core_mod_station_permanente_desc", "source": "Humanity lives and works above its homeworld. Its first-decade momentum fades after ten years.", "current": "人类生活和工作在它的母星之上。第一个十年的势头在十年后就会消退。"}
+{"id": 97, "key": "decision_adastra_hyperdrive", "source": "Hyperspace Program", "current": "多维空间计划"}
+{"id": 98, "key": "decision_adastra_hyperdrive_desc", "source": "Mobilize all our scientific and industrial resources toward a single goal: unlocking the secret of faster-than-light travel.", "current": "动员我们所有的科学和工业资源来实现一个目标：解开超光速旅行的秘密。"}
+{"id": 99, "key": "decision_adastra_hyperdrive_tooltip", "source": "Launches the Hyperspace Programme. This is the last act of the ascent.\\n\\n§HWhat this programme brings:§!\\n£ship_size_science£ unlocks research of the §YHyperdrive§!\\n£ship_size_science£ its discovery ends the confinement and opens normal Stellaris\\n\\n§ROnce only. Requires every founding technology.§!", "current": "启动超空间计划。这是上升的最后一步。\\n\\n§H本程序带来的好处：§!\\n£ship_size_science£解锁§Y超空间机§!\\n£ship_size_science£发现超空间机后，结束禁闭，开启普通恒星\\n\\n§R仅限一次。需要所有的创建技术。§!"}
+{"id": 100, "key": "adastra.80.name", "source": "The Space Exploration Program", "current": "太空探索计划"}
+{"id": 101, "key": "adastra.80.desc", "source": "The ages of our world are behind us. Ahead: the void, and everything it hides.\\n\\nOur engineers stand ready to assemble our first true spaceship - no hyperdrive, a prisoner of the system, but free to unlock all of its secrets. The government awaits only the launch order.", "current": "我们世界的时代已经过去了。前方是虚空，以及它所隐藏的一切。\\n\\n我们的工程师已经准备好组装我们的第一艘真正的宇宙飞船——没有超空间推进器，是系统的囚徒，但可以自由地解开它的所有秘密。政府只等待发射命令。"}
+{"id": 102, "key": "adastra.80.a", "source": "Let the exploration begin.", "current": "开始探索吧。"}
+{"id": 103, "key": "adastra.80.a.tooltip", "source": "The §YSpace Exploration Program§! decision is available on your capital (£energy£ 500 energy, £minerals£ 300 minerals, £alloys£ 150 alloys - 6 months). Research §YSpace Construction§! and §YColonization§! to complete this stage. The delivered ship can survey the system independently.", "current": "§Y空间探索计划§!决定可在您的资金（£energy£500能源，£minerals£300矿物，£alloys£150合金- 6个月）。研究§Y空间建造§!和§Y殖民§!即可完成该阶段。交付船可独立测量该系统。"}
+{"id": 104, "key": "adastra.81.name", "source": "The Orbital Construction Program", "current": "轨道建设计划"}
+{"id": 105, "key": "adastra.81.desc", "source": "The exploration programme has done its work. We can now build the tool that will give our civilization a lasting foothold in the void.", "current": "勘探计划已经完成了它的工作。我们现在可以建造一种工具，让我们的文明在虚空中有一个持久的立足点。"}
+{"id": 106, "key": "adastra.81.a", "source": "Build the first Builder.", "current": "建造第一个建造者"}
+{"id": 107, "key": "adastra.81.a.tooltip", "source": "The §YOrbital Construction Program§! decision becomes available on the capital. It delivers a construction ship, not a starbase.", "current": "§Y轨道建设计划§!决定在首都生效。运送的是建造船，不是星基地。"}
+{"id": 108, "key": "adastra.82.name", "source": "The First Outpost", "current": "第一个前哨站"}
+{"id": 109, "key": "adastra.82.desc", "source": "Our Builder is ready. The outpost anchoring our presence must be built by us, around the home system's star.", "current": "我们的建造者准备好了。锚定我们存在的前哨站必须由我们建造，围绕家园系统的恒星。"}
+{"id": 110, "key": "adastra.82.a", "source": "Lay our first stone in the void.", "current": "在虚空中放置我们的第一块石头。"}
+{"id": 111, "key": "adastra.82.a.tooltip", "source": "Research §YStarbase§!, then select the Builder and construct the outpost from system view.", "current": "研究§Y星基地§!，在系统视图下选择建造者建造前哨站"}
+{"id": 112, "key": "adastra.83.name", "source": "Orbital Infrastructure", "current": "轨道基础设施"}
+{"id": 113, "key": "adastra.83.desc", "source": "Our outpost holds the orbit. It must now become useful: stations, modules and a support network.", "current": "我们的前哨站控制着轨道。它现在必须变得有用：工作站、模块和支持网络。"}
+{"id": 114, "key": "adastra.83.a", "source": "Put the system to work.", "current": "让系统工作。"}
+{"id": 115, "key": "adastra.83.a.tooltip", "source": "Research the starbase technologies, then build at least one mining or research station.", "current": "研究星基科技，然后建造至少一个采矿站或科研站。"}
+{"id": 116, "key": "adastra.84.name", "source": "The Hyperspace Program", "current": "超空间计划"}
+{"id": 117, "key": "adastra.84.desc", "source": "Our stations work around the cradle. Hyperspace is the final threshold.", "current": "我们的电台围绕着摇篮工作。超空间是最后的门槛。"}
+{"id": 118, "key": "adastra.84.a", "source": "To infinity.", "current": "到无穷。"}
+{"id": 119, "key": "adastra.84.a.tooltip", "source": "Enact the §YHyperspace Program§!, then research the §YHyperspace Drive§!.", "current": "制定§Y超空间程序§!，研究§Y超空间驱动器§!。"}
+{"id": 120, "key": "adastra_focus_130.name", "source": "First Flight", "current": "第一次飞行"}
+{"id": 121, "key": "adastra_focus_130.desc", "source": "Launch our first science ship.", "current": "发射我们的第一艘科学船。"}
+{"id": 122, "key": "adastra_focus_130.hint", "source": "Enact the §YSpace Exploration Program§! decision on your capital.", "current": "在首都颁布§Y太空探索计划§!决议。"}
+{"id": 123, "key": "adastra_focus_130.lore", "source": "It will never leave the system. It does not need to: it is a beginning.", "current": "它永远不会离开这个系统。不需要：这只是一个开始。"}
+{"id": 124, "key": "adastra_focus_130.fail", "source": "Launch the science ship", "current": "发射科学船"}
+{"id": 125, "key": "adastra_focus_130.success", "source": "Our first ship flies", "current": "我们的第一艘船飞了起来"}
+{"id": 126, "key": "adastra_focus_135.name", "source": "The Great Survey", "current": "大调查"}
+{"id": 127, "key": "adastra_focus_135.desc", "source": "Survey the entire home system.", "current": "调查整个家庭系统。"}
+{"id": 128, "key": "adastra_focus_135.hint", "source": "In system view, right-click each body → §YSurvey§! with your science ship (the star is already known).", "current": "在系统视图中，右键单击每个天体→§Y用科学船调查§!（恒星已经知道）。"}
+{"id": 129, "key": "adastra_focus_135.lore", "source": "Every rock in the sky now has a name.", "current": "现在天上的每一块石头都有名字了。"}
+{"id": 130, "key": "adastra_focus_135.fail", "source": "Survey the entire home system", "current": "调查整个家庭系统"}
+{"id": 131, "key": "adastra_focus_135.success", "source": "The home system is charted", "current": "家庭系统被绘制成图表"}
+{"id": 132, "key": "adastra_focus_140.name", "source": "The Industrious Orbit", "current": "勤勉的轨道"}
+{"id": 133, "key": "adastra_focus_140.desc", "source": "Build the starbase and exploit the system.", "current": "建造星基地，利用系统。"}
+{"id": 134, "key": "adastra_focus_140.hint", "source": "Enact the §YStarbase Program§! decision, then build at least 1 mining or research station.", "current": "颁布《§Y星基地计划§!》决策，并建造至少1个采矿站或科研站"}
+{"id": 135, "key": "adastra_focus_140.lore", "source": "The void is not empty: it is full of riches, waiting.", "current": "虚空并非空空如也，而是充满了财富，等待着。"}
+{"id": 136, "key": "adastra_focus_140.fail", "source": "Build the base and exploit the system", "current": "建立基础，利用制度"}
+{"id": 137, "key": "adastra_focus_140.success", "source": "Our system works for us", "current": "我们的系统为我们工作"}
+{"id": 138, "key": "adastra_focus_100.name", "source": "The Century of Steam", "current": "蒸汽世纪"}
+{"id": 139, "key": "adastra_focus_100.desc", "source": "Bring our civilization into the $steam_age$.", "current": "将我们的文明带入$steam_age$。"}
+{"id": 140, "key": "adastra_focus_100.hint", "source": "Progress through the §YBeyond the Stars§! situation up to the $steam_age$.", "current": "通关§Y“星之彼岸”§!关卡，直至$steam_age$"}
+{"id": 141, "key": "adastra_focus_100.lore", "source": "Nature will no longer set the pace: we will.", "current": "自然将不再决定步伐：我们将决定。"}
+{"id": 142, "key": "adastra_focus_100.fail", "source": "Reach the $steam_age$", "current": "到达$steam_age$"}
+{"id": 143, "key": "adastra_focus_100.success", "source": "The $steam_age$ has been reached", "current": "已到达$steam_age$"}
+{"id": 144, "key": "adastra_focus_105.name", "source": "Electricity and Steel", "current": "电与钢"}
+{"id": 145, "key": "adastra_focus_105.desc", "source": "Bring our civilization into the $machine_age$.", "current": "将我们的文明带入$machine_age$。"}
+{"id": 146, "key": "adastra_focus_105.hint", "source": "Progress through the §YBeyond the Stars§! situation up to the $machine_age$.", "current": "通关§Y星际之巅§!关卡，直至$machine_age$"}
+{"id": 147, "key": "adastra_focus_105.lore", "source": "In ministry basements, the first calculating engines are already humming.", "current": "在国防部的地下室里，第一台计算引擎已经在嗡嗡作响。"}
+{"id": 148, "key": "adastra_focus_105.fail", "source": "Reach the $machine_age$", "current": "到达$machine_age$"}
+{"id": 149, "key": "adastra_focus_105.success", "source": "The $machine_age$ has been reached", "current": "已到达$machine_age$"}
+{"id": 150, "key": "adastra_focus_110.name", "source": "The Fire at the Heart of Matter", "current": "物质核心的火焰"}
+{"id": 151, "key": "adastra_focus_110.desc", "source": "Bring our civilization into the $atomic_age$.", "current": "将我们的文明带入$atomic_age$。"}
+{"id": 152, "key": "adastra_focus_110.hint", "source": "Progress through the §YBeyond the Stars§! situation up to the $atomic_age$.", "current": "通关§Y星际之巅§!关卡，直至$atomic_age$"}
+{"id": 153, "key": "adastra_focus_110.lore", "source": "A flash brighter than the sun, and the world will never be the same.", "current": "比太阳还亮的闪光，世界就会焕然一新。"}
+{"id": 154, "key": "adastra_focus_110.fail", "source": "Reach the $atomic_age$", "current": "到达$atomic_age$"}
+{"id": 155, "key": "adastra_focus_110.success", "source": "The $atomic_age$ has been reached", "current": "已到达$atomic_age$"}
+{"id": 156, "key": "adastra_focus_115.name", "source": "Leaving the Cradle", "current": "离开摇篮"}
+{"id": 157, "key": "adastra_focus_115.desc", "source": "Bring our civilization into the $early_space_age$.", "current": "将我们的文明带入$early_space_age$。"}
+{"id": 158, "key": "adastra_focus_115.hint", "source": "Progress through the §YBeyond the Stars§! situation up to the $early_space_age$.", "current": "通关§Y星际之巅§!关卡，直至$early_space_age$"}
+{"id": 159, "key": "adastra_focus_115.lore", "source": "A tiny capsule, ninety minutes, and the whole world in a porthole.", "current": "一个小小的胶囊，90分钟，整个世界就在一个舷窗里。"}
+{"id": 160, "key": "adastra_focus_115.fail", "source": "Reach the $early_space_age$", "current": "到达$early_space_age$"}
+{"id": 161, "key": "adastra_focus_115.success", "source": "The $early_space_age$ has been reached", "current": "已到达$early_space_age$"}
+{"id": 162, "key": "adastra_focus_120.name", "source": "The Hyperspace Equations", "current": "超空间方程"}
+{"id": 163, "key": "adastra_focus_120.desc", "source": "Research the §YHyperspace Drive§! technology.", "current": "研究§Y超空间驱动器§!技术。"}
+{"id": 164, "key": "adastra_focus_120.hint", "source": "Complete the §YBeyond the Stars§! situation, then research the §YHyperspace Drive§! in physics.", "current": "完成§Y星际之外§!情境，在物理中研究§Y超空间驱动器§!。"}
+{"id": 165, "key": "adastra_focus_120.lore", "source": "On a chalk-covered blackboard, a handful of symbols tips history over.", "current": "在用粉笔覆盖的黑板上，几个符号将历史掀翻。"}
+{"id": 166, "key": "adastra_focus_120.fail", "source": "Research the §YHyperspace Drive§!", "current": "研究§Y超空间驱动器§!"}
+{"id": 167, "key": "adastra_focus_120.success", "source": "The §YHyperspace Drive§! is mastered", "current": "掌握§Y超空间驱动器§!"}
+{"id": 168, "key": "adastra_focus_125.name", "source": "Ad Astra", "current": "广告阿斯特拉"}
+{"id": 169, "key": "adastra_focus_125.desc", "source": "Launch the space program and emerge into the galaxy.", "current": "启动太空计划，出现在银河系中。"}
+{"id": 170, "key": "adastra_focus_125.hint", "source": "Enact the §YLaunch the Space Program§! decision on your capital.", "current": "在你的首都颁布§Y启动太空计划§!决定。"}
+{"id": 171, "key": "adastra_focus_125.lore", "source": "Per aspera ad astra. The long childhood of our species comes to an end.", "current": "Per aspera ad astra。人类漫长的童年即将结束。"}
+{"id": 172, "key": "adastra_focus_125.fail", "source": "Emerge into the galaxy", "current": "现身星河"}
+{"id": 173, "key": "adastra_focus_125.success", "source": "Our civilization has joined the stars", "current": "我们的文明已经加入了星空"}
+{"id": 174, "key": "adastra.16.name", "source": "The Equations Are Ours", "current": "方程式是我们的"}
+{"id": 175, "key": "adastra.16.desc", "source": "Years of calculation, fortunes spent, entire careers consumed - and this morning, on a chalk-covered blackboard, the last unknown fell.\\n\\nHyperspace is no longer a conjecture. Our laboratories can now turn theory into machine.", "current": "多年的计算，花费的财富，整个职业生涯——今天早上，在一块粉笔覆盖的黑板上，最后一个未知数落下了。\\n\\n超空间不再是猜测。我们的实验室现在可以把理论变成机器。"}
+{"id": 176, "key": "adastra.16.a", "source": "The last step.", "current": "最后一步。"}
+{"id": 177, "key": "adastra.16.a.tooltip", "source": "The £physics£ §YHyperspace Drive§! technology is available in physics research. Its discovery §Ycompletes the Ascent§!: you will become a classic spacefaring empire, with your ships, your starbase and your system.", "current": "£physics£§Y超空间驱动器§!技术可用于物理研究。它的发现§Y完成了上升§!：你将成为一个经典的太空帝国，拥有你的飞船，你的星基地和你的系统。"}
+{"id": 178, "key": "adastra_approach_tradition_extra", "source": "Taking our time: research slows, society breathes.\\n", "current": "不紧不慢：研究放缓，社会呼吸。\\n"}
+{"id": 179, "key": "adastra_approach_forced_march_extra", "source": "Forcing the pace: research speeds up, society pays.\\n", "current": "加快步伐：研究加快，社会买单。\\n"}
+{"id": 180, "key": "adastra_approach_skywatchers_extra", "source": "Eyes on the sky: research speeds up, unity frays.\\n", "current": "天空之眼：科研加速，团结磨损。\\n"}
+{"id": 181, "key": "adastra_progress_tradition", "source": "Careful Continuity", "current": "仔细的连续性"}
+{"id": 182, "key": "adastra_heritage_1", "source": "Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 183, "key": "adastra_heritage_1_desc", "source": "Our civilization climbed the last steps to the stars on its own. That memory will stay with it forever.", "current": "我们的文明靠自己爬上了通往星星的最后台阶。这段记忆将永远伴随着它。"}
+{"id": 184, "key": "mod_adastra_heritage_1", "source": "Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 185, "key": "mod_adastra_heritage_1_desc", "source": "Our civilization climbed the last steps to the stars on its own.", "current": "我们的文明靠自己爬上了通往星星的最后台阶。"}
+{"id": 186, "key": "adastra_heritage_2", "source": "Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 187, "key": "adastra_heritage_2_desc", "source": "From the smoke of industry to the fires of orbit: our people forged their own road. That memory makes them unshakeable.", "current": "从工业的烟雾到轨道的火焰：我们的人民开辟了自己的道路。这段记忆让他们无法动摇。"}
+{"id": 188, "key": "mod_adastra_heritage_2", "source": "Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 189, "key": "mod_adastra_heritage_2_desc", "source": "From the smoke of industry to the fires of orbit: our people forged their own road.", "current": "从工业的烟雾到轨道的火焰：我们的人民开辟了自己的道路。"}
+{"id": 190, "key": "adastra_heritage_3", "source": "Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 191, "key": "adastra_heritage_3_desc", "source": "From parchments to rockets, our people crossed half a millennium of trials. Their patience has become a strength.", "current": "从羊皮纸到火箭，我们的人民跨越了五千年的考验。他们的耐心变成了一种力量。"}
+{"id": 192, "key": "mod_adastra_heritage_3", "source": "Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 193, "key": "mod_adastra_heritage_3_desc", "source": "From parchments to rockets, our people crossed half a millennium of trials.", "current": "从羊皮纸到火箭，我们的人民跨越了五千年的考验。"}
+{"id": 194, "key": "adastra_heritage_4", "source": "Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 195, "key": "adastra_heritage_4_desc", "source": "From flint to hyperspace: no civilization in the galaxy has come so far by its own strength. Nothing can ever stop us again.", "current": "从燧石到超空间：银河系中没有一个文明是靠自己的力量走到今天的。再也没有什么能阻止我们了。"}
+{"id": 196, "key": "mod_adastra_heritage_4", "source": "Legacy of the Ascent", "current": "攀登的遗产"}
+{"id": 197, "key": "mod_adastra_heritage_4_desc", "source": "From flint to hyperspace: no civilization has come so far alone.", "current": "从燧石到超空间：没有一个文明能独自走到这一步。"}
+{"id": 198, "key": "adastra_dormant_galaxy", "source": "Slumbering Galaxy", "current": "沉睡的星系"}
+{"id": 199, "key": "adastra_dormant_galaxy_desc", "source": "Galactic time seems suspended: the great stellar powers barely advance, as if history were waiting for someone.", "current": "银河系的时间似乎暂停了：伟大的恒星力量几乎没有前进，好像历史在等待着什么人。"}
+{"id": 200, "key": "mod_adastra_dormant_galaxy", "source": "Slumbering Galaxy", "current": "沉睡的星系"}
+{"id": 201, "key": "mod_adastra_dormant_galaxy_desc", "source": "Galactic time seems suspended, as if history were waiting for someone.", "current": "银河时间似乎暂停了，好像历史在等待某人。"}
+{"id": 202, "key": "adastra.7.name", "source": "The Pace of the Galaxy", "current": "银河的步伐"}
+{"id": 203, "key": "adastra.7.desc", "source": "One last question remains before our chronicle begins: while our civilization climbs through its ages, what does the rest of the galaxy do?\\n\\nThe other stellar empires can live their history at their normal pace - exploring, expanding, warring - or the galaxy can hold its breath until our emergence, so the race starts on equal footing.", "current": "在我们的编年史开始之前，还有最后一个问题：当我们的文明经历了它的时代，银河系的其他地方在做什么？\\n\\n其他的恒星帝国可以按照他们正常的节奏——探索、扩张、交战——来度过他们的历史，或者星系可以屏住呼吸，直到我们出现，所以比赛在平等的基础上开始。"}
+{"id": 204, "key": "adastra.7.a", "source": "The galaxy lives its life. We will arrive late - so what?", "current": "星系有它的生命。我们要迟到了，那又如何？"}
+{"id": 205, "key": "adastra.7.a.tooltip", "source": "No change: AI empires play normally during your ascent. §RThey will have a considerable head start.§!", "current": "没有变化：AI帝国在你的上升过程中正常运行。§R他们会有相当大的领先优势。§!"}
+{"id": 206, "key": "adastra.7.b", "source": "Let the galaxy hold its breath until our emergence.", "current": "让星系屏住呼吸，直到我们出现。"}
+{"id": 207, "key": "adastra.7.b.tooltip", "source": "All AI empires are §Ydisabled§!: no more expansion, research, diplomacy or wars. They will awaken at your §YFTL breakthrough§!.", "current": "所有AI帝国都是§Y禁用的§!：不再扩张，研究，外交或战争。他们将在你的§Y超光速突破§!时觉醒。"}
+{"id": 208, "key": "adastra.5.name", "source": "The Pace of the Ascent", "current": "上升的速度"}
+{"id": 209, "key": "adastra.5.desc", "source": "Will the ages of our world follow one another like a torrent, or like a quiet river?\\n\\nThis choice sets how fast our civilization climbs through its ages. Nothing else changes: penalties, rewards and the space program remain identical.", "current": "我们这个世界的时代会像洪流一样，还是像平静的河流一样，彼此追随？\\n\\n这个选择决定了我们文明的发展速度。其他都没有改变：惩罚、奖励和太空计划保持不变。"}

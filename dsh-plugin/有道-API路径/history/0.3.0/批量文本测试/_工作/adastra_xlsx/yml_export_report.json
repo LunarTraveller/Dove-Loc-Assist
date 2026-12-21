@@ -1,0 +1,24 @@
+{
+  "output": "E:\\群星汉化\\批量\\结果\\adastra_l_simp_chinese.yml",
+  "bytes": 78213,
+  "entries": 720,
+  "root": "l_simp_chinese:",
+  "encoding": "UTF-8 with BOM",
+  "sourceLineEndings": "LF",
+  "proofreadColumnFilled": 0,
+  "machineColumnEditedRows": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "usedColumn": "校对译文（非空项）；其余使用机器译文列的当前值",
+  "markersEqualOriginal": true,
+  "commentsAndBlankLinesPreserved": true
+}

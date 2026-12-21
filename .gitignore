@@ -11,3 +11,7 @@ Desktop.ini
 .credentials*
 *.pem
 *.key
+
+# Python 运行时生成的缓存
+__pycache__/
+*.pyc

@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "有道翻译",
-    "description": "新增 youdao_draft 文本初译，以及 youdao_file_upload、youdao_file_status、youdao_file_download 文档批量翻译工具。文本初译保护 §颜色码、$变量$、£图标£、[引用] 和转义符；文档上传固定英文→简体中文、domain=4 游戏领域、不使用大模型翻译，并通过可恢复的任务记录批量查询和下载。应用ID与密钥从本机 DSH 凭据记录 youdao-draft/default 读取。所有结果都是未校对机器翻译，交付前必须按项目规范核对。"
-  }
-}

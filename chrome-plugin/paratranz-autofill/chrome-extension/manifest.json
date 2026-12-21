@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ParaTranz 本地译文自动填入",
+  "short_name": "ParaTranz 自动填入",
+  "version": "0.1.0",
+  "description": "在 ParaTranz 译文框为空时，从 VS Code 当前打开的文件中查找同键名的译文并填入。只填草稿，不自动保存。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2R/ge0gbqT++Oc8io03mgtZlLnQNL/sW3TJ2xaHJFbYuto1346xieBopMkH6ChUVtNLxHAvYDAmnsZ9HUkalcZ0N8hvrQe3FdoCCFwR3AmvdgpDE1Rer/QvGQ2ptPKh+OnDgs9aOm7pSC/rlthqhdNnYjOmV4vV6ocJdT+H40tP5pFCblUiMP5wUEQ0O5jVwB6twHEKNmaLlie3cCDjZ+j1ZwY4Pej8s1pNUSAHOCukdNhLtaeE0qEjra9EDj6ZZFLGP3oMXORQ5fjxbjvQpqQhiU3V/yQRi06OIX9kYSo5jHZVSFZ5Zizu7fFz5I0DVClC3wfzOLJH9qQiH6CkESQIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:17653/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://paratranz.cn/projects/*/strings*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
