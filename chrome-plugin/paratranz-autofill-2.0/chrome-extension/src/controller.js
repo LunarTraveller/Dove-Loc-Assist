@@ -1,0 +1,724 @@
+(function attachController(root) {
+  'use strict';
+
+  const MODES = ['api', 'document'];
+  const LABELS = { api: 'API 模式', document: '文档模式' };
+  const UNVERIFIED_WARNING = '有道机器初稿，尚未经过 DSH 校对，请自行校对。';
+
+  function createController(deps) {
+    const page = deps.page;
+    const ui = deps.ui;
+    const transport = deps.transport;
+    const storage = deps.storage;
+    const openSettings = deps.openSettings || (() => Promise.resolve({ ok: false }));
+    const now = deps.now || Date.now;
+    const retryDelay = deps.retryDelay || 1800;
+    const autoSaveTimeout = deps.autoSaveTimeout || 8000;
+
+    let initialized = false;
+    let enabled = true;
+    let mode = null;
+    let autoSave = false;
+    let skipProofread = false;
+    let lastSeen = null;
+    let handled = null;
+    let lastFailure = null;
+    let active = null;
+    let gatewayStatus = null;
+    let warningCache = '';
+    let lastDocumentInfo = null;
+
+    function persistSession() {
+      return storage.setSession({ mode, skipProofread: mode === 'api' ? skipProofread : false }).catch(() => {});
+    }
+
+    function syncUi() {
+      ui.setSession({ enabled, mode, autoSave, skipProofread: mode === 'api' ? skipProofread : false });
+    }
+
+    function showWarning(warning) {
+      if (!warning) {
+        if (warningCache !== '') {
+          warningCache = '';
+          ui.setWarning(null);
+        }
+        return;
+      }
+      const signature = JSON.stringify({ text: warning.text, actions: (warning.actions || []).map(action => action.kind) });
+      if (signature === warningCache) return;
+      warningCache = signature;
+      ui.setWarning(warning);
+    }
+
+    function failureActive(signature) {
+      return Boolean(lastFailure && lastFailure.signature === signature && now() < lastFailure.until);
+    }
+
+    function isTransportFailure(result) {
+      return !result || ['unreachable', 'timeout', 'channel_error', 'bridge_unreachable', 'bad_response'].includes(result.error);
+    }
+
+    function cancelActive() {
+      if (!active) return;
+      const old = active;
+      active = null;
+      if (old.jobId) {
+        Promise.resolve(transport('dsh', 'POST', `/v1/jobs/${encodeURIComponent(old.jobId)}/cancel`, {}, 3000)).catch(() => {});
+      }
+    }
+
+    function resetEntryState() {
+      lastSeen = null;
+      handled = null;
+      lastFailure = null;
+      lastDocumentInfo = null;
+      showWarning(null);
+    }
+
+    function setRetryFailure(signature, retryable) {
+      lastFailure = {
+        signature,
+        until: retryable ? now() + retryDelay : Number.POSITIVE_INFINITY
+      };
+    }
+
+    function statusForJob(job) {
+      switch (job.stage || job.status) {
+        case 'youdao_draft': return '有道初译中…';
+        case 'dsh_proofreading': return 'DSH 校对中…';
+        case 'validating': return '正在校验保护片段…';
+        case 'queued': return 'DSH 任务排队中…';
+        default: return '正在等待 DSH 任务结果…';
+      }
+    }
+
+    function mapDocumentFailure(req, result) {
+      const code = result && (typeof result.error === 'string' ? result.error : null) || result?.code || 'unknown_error';
+      const message = result && result.message || '';
+      const details = result && result.details || {};
+      const retry = { kind: 'retry', label: '重试' };
+      const choose = { kind: 'select-root', label: '选择译文目录' };
+      if (isTransportFailure(result) || code === 'unauthorized') {
+        setRetryFailure(req.signature, true);
+        ui.setStatus('error', '未连接 VS Code 桥接', '请确认 VS Code 正在运行并已启用 ParaTranz 自动填入 2.0 桥接扩展。');
+        showWarning({
+          text: code === 'unauthorized'
+            ? 'VS Code 桥接鉴权失败，请重新安装配套的 2.0 扩展。'
+            : '无法连接 VS Code。请打开 VS Code 并启用 ParaTranz 自动填入 2.0 桥接扩展；连接恢复后会自动重试。',
+          actions: code === 'unauthorized' ? [] : [retry]
+        });
+        return;
+      }
+      if (code === 'workspace_untrusted') {
+        setRetryFailure(req.signature, true);
+        ui.setStatus('warning', 'VS Code 工作区未受信任，等待授权…');
+        showWarning({
+          text: 'VS Code 当前工作区尚未受信任。请在 VS Code 中信任此工作区；授权后会自动继续。',
+          actions: [retry]
+        });
+        return;
+      }
+      if (code === 'root_not_configured') {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('warning', '尚未选择译文目录');
+        showWarning({ text: '尚未在 VS Code 中选择本地译文根目录。', actions: [choose] });
+        return;
+      }
+      if (['root_not_found', 'root_not_directory', 'root_not_readable', 'too_many_files'].includes(code)) {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('warning', '译文目录不可用');
+        showWarning({ text: message || '选择的译文根目录不可用。', actions: [choose] });
+        return;
+      }
+      if (['file_not_found', 'unsupported_filename', 'ambiguous_file', 'invalid_file_path', 'key_not_found',
+        'duplicate_key', 'empty_translation', 'cannot_open_file'].includes(code)) {
+        setRetryFailure(req.signature, false);
+        let text = message || '文档模式查找失败';
+        if (code === 'ambiguous_file' && Array.isArray(details.candidates)) {
+          text += '\n候选：' + details.candidates.map(item => item.relativePath || item).join('；');
+        }
+        if (code === 'duplicate_key' && Array.isArray(details.lines)) {
+          text += '\n重复行：' + details.lines.join('、');
+        }
+        ui.setStatus('warning', code === 'key_not_found' ? '目标文件未找到此键' : '文档模式未能填入');
+        showWarning({ text, details: text, actions: [retry, choose] });
+        return;
+      }
+      setRetryFailure(req.signature, false);
+      ui.setStatus('error', '文档模式失败');
+      showWarning({ text: message || `文档模式失败（${code}）`, actions: [retry] });
+    }
+
+    function skipAction() {
+      return { kind: 'skip-proofread', label: '跳过校对，仅用初稿' };
+    }
+
+    function mapGatewayFailure(req, result) {
+      const code = result && (typeof result.error === 'string' ? result.error : null) || result?.code || 'unknown_error';
+      const message = result && result.message || '';
+      const retry = { kind: 'retry', label: '重试' };
+      if (isTransportFailure(result)) {
+        setRetryFailure(req.signature, true);
+        ui.setStatus('warning', 'DSH 未启动或网关未连接');
+        showWarning({
+          text: skipProofread
+            ? 'DSH 未启动或网关未连接。即使已勾选跳过校对，有道初译仍由 DSH 网关执行；请启动 DSH，恢复后会自动重试。'
+            : 'DSH 未启动或校对网关未连接。请启动 DSH；恢复后会自动重试。也可以主动选择跳过校对，只填入有道初稿并自行校对。',
+          actions: skipProofread ? [retry] : [retry, skipAction()]
+        });
+        return;
+      }
+      if (code === 'credentials_missing') {
+        setRetryFailure(req.signature, true);
+        const settingsUrl = gatewayStatus && gatewayStatus.settingsUrl;
+        ui.setStatus('warning', '尚未配置有道凭据');
+        showWarning({
+          text: '尚未配置有道智云 appKey 和 appSecret。请打开 DSH 专用凭据设置页填写，保存后会自动重试。',
+          actions: settingsUrl ? [{ kind: 'credentials', label: '填写有道凭据' }, retry] : [retry]
+        });
+        return;
+      }
+      if (code === 'proofread_unavailable') {
+        setRetryFailure(req.signature, true);
+        ui.setStatus('warning', 'DSH 校对器不可用');
+        showWarning({
+          text: message || 'DSH 当前没有可用的默认校对模型。请检查 DSH 模型配置，或主动跳过校对。',
+          actions: skipProofread ? [retry] : [retry, skipAction()]
+        });
+        return;
+      }
+      if (code === 'proofread_failed') {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', 'DSH 校对失败，本次未填入');
+        showWarning({ text: message || 'DSH 校对失败，本次未填入。', actions: [retry, skipAction()] });
+        return;
+      }
+      if (code === 'validation_failed' || code === 'empty_candidate') {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', '保护片段校验未通过，未填入');
+        showWarning({ text: message || '结果未通过保护片段校验，未填入。', actions: [retry] });
+        return;
+      }
+      if (code === 'job_not_found') {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', 'DSH 任务已丢失');
+        showWarning({ text: '翻译任务已丢失（DSH 可能已重启），本次未填入。', actions: [retry] });
+        return;
+      }
+      if (code.startsWith('youdao_')) {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', '有道初译失败，未填入');
+        showWarning({ text: message || '有道初译失败，本次未填入。', actions: [retry, skipAction()] });
+        return;
+      }
+      if (code === 'credential_read_failed' || code === 'credential_write_failed') {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', 'DSH 凭据库访问失败');
+        showWarning({ text: message || 'DSH 凭据库访问失败。', actions: [retry] });
+        return;
+      }
+      setRetryFailure(req.signature, false);
+      ui.setStatus('error', 'API 模式失败，未填入');
+      showWarning({ text: message || result?.detail || `API 模式失败（${code}）`, actions: [retry, skipAction()] });
+    }
+
+    async function startDocument(req) {
+      if (!req.entry.filePath) {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('warning', '网页未显示可识别的文件路径');
+        showWarning({ text: '文档模式需要读取网页“文件”路径，但当前页面未找到。', actions: [] });
+        return;
+      }
+      ui.setStatus('checking', '正在查找并打开本地译文…');
+      const result = await transport('vscode', 'POST', '/v1/resolve-entry', {
+        webFilePath: req.entry.filePath,
+        key: req.entry.key
+      }, 20000);
+      if (active !== req) return;
+      if (!result || !result.ok) {
+        active = null;
+        mapDocumentFailure(req, result || {});
+        return;
+      }
+      await deliverCandidate(req, {
+        text: result.value,
+        source: 'document',
+        proofread: true,
+        unverified: false,
+        autoSaveSafe: true,
+        warnings: [],
+        document: result.document || {},
+        line: result.line
+      });
+    }
+
+    async function startApi(req) {
+      ui.setStatus('checking', '正在连接 DSH 网关…');
+      const health = await transport('dsh', 'GET', '/health', undefined, 5000);
+      if (active !== req) return;
+      if (!health || !health.ok) {
+        active = null;
+        mapGatewayFailure(req, health || {});
+        return;
+      }
+      gatewayStatus = health;
+      if (!health.credentialsConfigured) {
+        active = null;
+        mapGatewayFailure(req, { error: 'credentials_missing', message: '尚未配置有道凭据' });
+        return;
+      }
+      if (!skipProofread && !health.model) {
+        active = null;
+        mapGatewayFailure(req, { error: 'proofread_unavailable' });
+        return;
+      }
+      showWarning(null);
+      ui.setStatus('checking', '正在提交有道初译任务…');
+      const created = await transport('dsh', 'POST', '/v1/jobs', {
+        source: req.entry.source,
+        key: req.entry.key,
+        filePath: req.entry.filePath,
+        project: req.entry.projectId || '',
+        skipProofread
+      }, 15000);
+      if (active !== req) {
+        if (created && created.ok && created.job && created.job.id) {
+          Promise.resolve(transport('dsh', 'POST', `/v1/jobs/${encodeURIComponent(created.job.id)}/cancel`, {}, 3000)).catch(() => {});
+        }
+        return;
+      }
+      if (!created || !created.ok) {
+        active = null;
+        mapGatewayFailure(req, created || {});
+        return;
+      }
+      if (!created.job || typeof created.job.id !== 'string') {
+        active = null;
+        mapGatewayFailure(req, { error: 'bad_response', message: 'DSH 没有返回有效的任务编号' });
+        return;
+      }
+      req.jobId = created.job.id;
+      req.skipProofread = skipProofread;
+      await handleJob(req, created.job);
+    }
+
+    async function pollJob(req) {
+      let result;
+      try {
+        result = await transport('dsh', 'GET', `/v1/jobs/${encodeURIComponent(req.jobId)}`, undefined, 5000);
+      } catch (error) {
+        result = { ok: false, error: 'channel_error', detail: String(error && error.message || error) };
+      }
+      if (active !== req) return;
+      if (!result || !result.ok) {
+        if (result && result.error === 'job_not_found') {
+          active = null;
+          mapGatewayFailure(req, result);
+          return;
+        }
+        ui.setStatus('checking', '与 DSH 的连接暂时中断，正在重试任务…');
+        showWarning({
+          text: '与 DSH 的连接暂时中断，任务编号仍保留，正在自动重试；不会重复提交有道请求。',
+          actions: [{ kind: 'retry', label: '重试' }]
+        });
+        return;
+      }
+      if (warningCache) showWarning(null);
+      await handleJob(req, result.job);
+    }
+
+    async function handleJob(req, job) {
+      if (active !== req) return;
+      if (!job || typeof job.status !== 'string') {
+        active = null;
+        mapGatewayFailure(req, { error: 'bad_response', message: 'DSH 返回了无效的任务状态' });
+        return;
+      }
+      if (job.status === 'queued' || job.status === 'drafting' || job.status === 'proofreading' || job.status === 'validating') {
+        ui.setStatus('checking', statusForJob(job));
+        return;
+      }
+      if (job.status === 'cancelled') {
+        active = null;
+        ui.setStatus('checking', '任务已取消');
+        return;
+      }
+      if (job.status === 'failed') {
+        active = null;
+        mapGatewayFailure(req, job.error || { error: 'translation_failed' });
+        return;
+      }
+      if (job.status !== 'completed' || !job.result || typeof job.result.translation !== 'string' ||
+          job.result.translation.trim().length === 0) {
+        active = null;
+        mapGatewayFailure(req, { error: 'bad_response', message: 'DSH 返回的完成状态缺少译文' });
+        return;
+      }
+      const result = job.result;
+      const unverified = result.unverified === true || result.proofread !== true;
+      const candidate = {
+        text: result.translation,
+        source: !unverified ? 'dsh-proofread' : (req.skipProofread ? 'youdao-unverified' : 'dsh-proofread'),
+        proofread: !unverified,
+        unverified,
+        uncertain: result.uncertain === true,
+        warnings: Array.isArray(result.warnings) ? result.warnings.filter(item => typeof item === 'string') : [],
+        autoSaveSafe: result.autoSaveSafe === true && !unverified && result.uncertain !== true,
+        model: result.model || null
+      };
+      if (unverified && req.skipProofread && !candidate.warnings.some(item => item.includes('尚未经过 DSH 校对'))) {
+        candidate.warnings.push(UNVERIFIED_WARNING);
+      }
+      await deliverCandidate(req, candidate);
+    }
+
+    function describeFilled(candidate, entry) {
+      if (candidate.source === 'document') {
+        const doc = candidate.document || {};
+        const dirty = doc.isDirty ? '（未保存）' : '';
+        return {
+          state: 'success',
+          text: `已填入第 ${candidate.line} 行 · ${doc.fileName || '本地译文'}${dirty}`,
+          tooltip: `已从 VS Code 目标文档缓冲区填入 ${entry.key}，读取自 ${doc.fileName || '本地译文'} 第 ${candidate.line} 行${dirty ? '（包含尚未保存的修改）' : ''}。\n只填入了网页草稿，没有保存本地文件。请检查后手动保存。`
+        };
+      }
+      if (candidate.source === 'youdao-unverified') {
+        return {
+          state: 'warning',
+          text: '已填入有道初稿 · 未校对，请人工校对',
+          tooltip: '已填入有道机器初稿，尚未经过 DSH 校对。此路径禁止自动保存；请按现有翻译规范和参考资料人工校对后再保存。\n' + candidate.warnings.join('\n')
+        };
+      }
+      if (candidate.warnings.length > 0 || candidate.uncertain) {
+        return {
+          state: 'warning',
+          text: '已填入带提醒的 DSH 校稿，请人工确认',
+          tooltip: 'DSH 已校对，但存在需要人工确认的提示，因此不会自动保存。\n' + candidate.warnings.join('\n')
+        };
+      }
+      return {
+        state: 'success',
+        text: '已填入 DSH 校对译稿' + (candidate.model && candidate.model.model ? ` · ${candidate.model.model}` : ''),
+        tooltip: '已填入经 DSH 校对并通过保护片段校验的译稿。请检查后决定是否保存。' +
+          (candidate.warnings.length ? '\n' + candidate.warnings.join('\n') : '')
+      };
+    }
+
+    function currentStillMatches(req, candidate, textarea) {
+      if (!enabled || !mode) return false;
+      const fresh = page.readCurrentEntry();
+      if (!fresh || page.signatureOf(fresh) !== req.signature) return false;
+      if (fresh.textarea !== textarea || !textarea.isConnected || textarea.disabled || textarea.readOnly) return false;
+      return textarea.value === candidate.text;
+    }
+
+    async function deliverCandidate(req, candidate) {
+      if (active !== req) return;
+      const fresh = page.readCurrentEntry();
+      if (!fresh || page.signatureOf(fresh) !== req.signature) {
+        active = null;
+        return;
+      }
+      const textarea = fresh.textarea;
+      if (textarea.disabled || textarea.readOnly) {
+        active = null;
+        ui.setStatus('checking', '当前词条不可编辑，已跳过');
+        return;
+      }
+      if ((textarea.value || '').trim().length > 0) {
+        active = null;
+        handled = { signature: req.signature, textarea, value: textarea.value };
+        ui.setStatus('already', '译文框已有内容，未改动');
+        return;
+      }
+      const outcome = page.applyTranslation(textarea, candidate.text);
+      active = null;
+      if (outcome === 'filled') {
+        handled = { signature: req.signature, textarea, value: candidate.text, autoSaveAttempted: false };
+        lastFailure = null;
+        const presentation = describeFilled(candidate, req.entry);
+        ui.setStatus(presentation.state, presentation.text, presentation.tooltip);
+        showWarning(null);
+        if (autoSave && candidate.autoSaveSafe === true && candidate.unverified !== true && candidate.proofread === true) {
+          handled.autoSaveAttempted = true;
+          await autoSaveAfterFill(req, candidate, textarea);
+        }
+      } else if (outcome === 'changed') {
+        handled = { signature: req.signature, textarea, value: textarea.value };
+        ui.setStatus('already', '译文框已有内容，未改动');
+      } else if (outcome === 'unavailable') {
+        ui.setStatus('checking', '当前词条不可编辑，已跳过');
+      } else {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', '填入失败：译文框状态已变化');
+        showWarning({ text: '填入失败：译文框状态已变化，请重试或手动填入。', actions: [{ kind: 'retry', label: '重试' }] });
+      }
+    }
+
+    async function autoSaveAfterFill(req, candidate, textarea) {
+      if (!autoSave || !candidate.autoSaveSafe || candidate.unverified || candidate.proofread !== true) return;
+      if (!currentStillMatches(req, candidate, textarea)) {
+        ui.setStatus('warning', '自动保存前词条或译文已变化，已停止');
+        return;
+      }
+      const fresh = page.readCurrentEntry();
+      const button = page.findSaveButton(fresh.root, fresh.root.ownerDocument);
+      if (!button) {
+        ui.setStatus('warning', '已填入，但未找到当前词条的保存按钮');
+        showWarning({ text: '已填入译稿，但未找到当前词条的 ParaTranz“保存”按钮；自动保存已停止，请手动保存。', actions: [] });
+        return;
+      }
+      ui.setStatus('checking', '已填入，正在自动保存 ParaTranz 词条…');
+      let outcome;
+      try {
+        outcome = await page.clickAndAwaitSave(button, { timeoutMs: autoSaveTimeout });
+      } catch (error) {
+        outcome = { outcome: 'failed', detail: String(error && error.message || error) };
+      }
+      if (!currentStillMatches(req, candidate, textarea)) {
+        ui.setStatus('warning', '自动保存期间词条或译文发生变化，请检查网页保存结果');
+        showWarning({ text: '自动保存确认期间词条、译文或开关发生变化；已停止后续操作，请手动检查 ParaTranz 是否已保存。', actions: [] });
+        return;
+      }
+      if (outcome && outcome.outcome === 'confirmed') {
+        handled.saved = true;
+        ui.setStatus('success', '已填入并自动保存 ParaTranz 词条', '页面显示保存成功。自动保存只点击了一次；不会提交审核或修改已确认翻译记忆。');
+        return;
+      }
+      if (outcome && outcome.outcome === 'failed') {
+        ui.setStatus('error', '自动保存失败，请手动保存');
+        showWarning({ text: `自动保存失败：${outcome.detail || '页面报告失败'}。已停止自动保存，请检查网页后手动保存。`, actions: [] });
+        return;
+      }
+      ui.setStatus('warning', '已点击一次保存，但未能确认结果，请手动检查');
+      showWarning({ text: '已点击一次 ParaTranz 的保存按钮，但没有观察到明确的保存成功提示。已停止自动保存，不会重复点击；请手动确认网页是否已保存。', actions: [] });
+    }
+
+    async function tick() {
+      if (!initialized || !enabled || !mode) return;
+      const entry = page.readCurrentEntry();
+      if (!entry) {
+        if (lastSeen !== null || handled) {
+          lastSeen = null;
+          handled = null;
+          lastFailure = null;
+          showWarning(null);
+        }
+        if (active) cancelActive();
+        ui.setStatus('checking', '等待词条编辑器…');
+        return;
+      }
+      const signature = page.signatureOf(entry);
+      if (signature !== lastSeen) {
+        lastSeen = signature;
+        handled = null;
+        lastFailure = null;
+        lastDocumentInfo = null;
+        showWarning(null);
+        if (active && active.signature !== signature) cancelActive();
+      }
+      if (active) {
+        if (active.signature !== signature) {
+          cancelActive();
+        } else if (active.jobId) {
+          await pollJob(active);
+        }
+        return;
+      }
+      const textarea = entry.textarea;
+      if (handled && handled.signature === signature) {
+        const currentValue = textarea.value || '';
+        if (currentValue.trim().length === 0) {
+          ui.setStatus('checking', '已清空，不再自动回填；切换词条或重开开关可重试');
+        } else if (handled.value !== null && currentValue !== handled.value) {
+          ui.setStatus('already', '已手动修改，不再自动覆盖');
+        }
+        return;
+      }
+      if (textarea.disabled || textarea.readOnly) {
+        ui.setStatus('checking', '当前词条不可编辑，已跳过');
+        return;
+      }
+      if ((textarea.value || '').trim().length > 0) {
+        handled = { signature, textarea, value: textarea.value };
+        ui.setStatus('already', '译文框已有内容，未改动');
+        return;
+      }
+      if (!entry.key) {
+        if (!failureActive(signature)) setRetryFailure(signature, false);
+        ui.setStatus('warning', '网页未显示可识别的键名');
+        showWarning({ text: '无法从当前页面读取“键名”，本次未填入。', actions: [{ kind: 'retry', label: '重试' }] });
+        return;
+      }
+      if (mode === 'api' && !entry.source) {
+        setRetryFailure(signature, false);
+        ui.setStatus('warning', '网页未显示可识别的原文');
+        showWarning({ text: 'API 模式需要读取网页原文，但当前页面适配器没有读到；“小模型/API”不会猜测原文。请重试或切换文档模式。', actions: [{ kind: 'retry', label: '重试' }] });
+        return;
+      }
+      if (failureActive(signature)) return;
+
+      const req = { signature, entry, jobId: null, skipProofread: mode === 'api' ? skipProofread : false };
+      active = req;
+      if (mode === 'document') await startDocument(req);
+      else await startApi(req);
+    }
+
+    function chooseMode(next) {
+      if (!MODES.includes(next)) return;
+      mode = next;
+      skipProofread = false;
+      resetEntryState();
+      cancelActive();
+      syncUi();
+      persistSession();
+      if (!enabled) {
+        ui.setStatus('off', '已关闭');
+        return;
+      }
+      ui.setStatus('checking', '已选择模式，正在等待词条编辑器…');
+      tick();
+    }
+
+    function switchMode() {
+      mode = null;
+      skipProofread = false;
+      resetEntryState();
+      cancelActive();
+      syncUi();
+      persistSession();
+      ui.setStatus(enabled ? 'checking' : 'off', enabled ? '请选择翻译模式' : '已关闭');
+    }
+
+    function toggleEnabled(next) {
+      enabled = Boolean(next);
+      storage.setLocal({ enabled }).catch(() => {});
+      syncUi();
+      resetEntryState();
+      cancelActive();
+      if (!enabled) {
+        ui.setStatus('off', '已关闭');
+        return;
+      }
+      ui.setStatus(mode ? 'checking' : 'off', mode ? '已开启，正在查找…' : '请选择翻译模式');
+      if (mode) tick();
+    }
+
+    function setAutoSave(next) {
+      autoSave = Boolean(next);
+      storage.setLocal({ autoSave }).catch(() => {});
+      syncUi();
+    }
+
+    function setSkipProofread(next) {
+      if (mode !== 'api') return;
+      skipProofread = Boolean(next);
+      persistSession();
+      syncUi();
+      resetEntryState();
+      cancelActive();
+      if (enabled) {
+        ui.setStatus('checking', '已切换校对方式，正在准备…');
+        tick();
+      }
+    }
+
+    function manualRetry() {
+      lastFailure = null;
+      showWarning(null);
+      if (!enabled || !mode) return;
+      if (active) {
+        cancelActive();
+      }
+      tick();
+    }
+
+    async function selectRoot() {
+      if (!enabled || mode !== 'document') return;
+      ui.setStatus('checking', '请在 VS Code 窗口中选择译文根目录…');
+      showWarning(null);
+      const result = await transport('vscode', 'POST', '/v1/root/select', {}, 600000);
+      if (result && result.ok && result.cancelled) {
+        ui.setStatus('warning', '未选择译文目录');
+        showWarning({ text: '没有选择译文根目录，文档模式暂时无法读取本地译文。', actions: [{ kind: 'select-root', label: '选择目录' }] });
+        return;
+      }
+      if (!result || !result.ok) {
+        const fakeReq = { signature: lastSeen || '' };
+        mapDocumentFailure(fakeReq, result || {});
+        return;
+      }
+      lastFailure = null;
+      showWarning(null);
+      ui.setStatus('checking', '译文目录已选择，正在查找…');
+      tick();
+    }
+
+    async function openCredentials() {
+      let url = gatewayStatus && gatewayStatus.settingsUrl;
+      if (!url) {
+        const health = await transport('dsh', 'GET', '/health', undefined, 5000);
+        if (health && health.ok) {
+          gatewayStatus = health;
+          url = health.settingsUrl;
+        }
+      }
+      if (!url) {
+        showWarning({
+          text: '无法打开凭据设置页：DSH 网关未运行或没有返回设置链接。请先启动 DSH 后点击“重试”。',
+          actions: [{ kind: 'retry', label: '重试' }]
+        });
+        return;
+      }
+      const opened = await openSettings(url);
+      if (!opened || !opened.ok) {
+        showWarning({
+          text: '无法打开凭据设置页，请确认浏览器允许扩展打开本地设置链接，或重试启动 DSH。',
+          actions: [{ kind: 'credentials', label: '再次打开设置' }, { kind: 'retry', label: '重试' }]
+        });
+      }
+    }
+
+    function handleAction(kind) {
+      if (kind === 'retry') manualRetry();
+      else if (kind === 'select-root') selectRoot();
+      else if (kind === 'credentials') openCredentials();
+      else if (kind === 'skip-proofread') setSkipProofread(true);
+    }
+
+    async function init() {
+      let local = {};
+      let session = {};
+      try { local = await storage.getLocal({ enabled: true, autoSave: false }); } catch {}
+      try { session = await storage.getSession({ mode: null, skipProofread: false }); } catch {}
+      enabled = local.enabled !== false;
+      autoSave = local.autoSave === true;
+      mode = MODES.includes(session.mode) ? session.mode : null;
+      skipProofread = mode === 'api' && session.skipProofread === true;
+      initialized = true;
+      syncUi();
+      if (!mode) {
+        ui.setStatus('off', '请选择翻译模式');
+        return;
+      }
+      if (!enabled) {
+        ui.setStatus('off', '已关闭');
+        return;
+      }
+      ui.setStatus('checking', '已开启，正在查找…');
+      tick();
+    }
+
+    return {
+      init, tick, chooseMode, switchMode, toggleEnabled, setAutoSave, setSkipProofread,
+      manualRetry, selectRoot, openCredentials, handleAction,
+      getState() { return { initialized, enabled, mode, autoSave, skipProofread, active, handled, lastFailure, gatewayStatus }; }
+    };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { createController, MODES, LABELS };
+  if (root) {
+    root.PTA2 = root.PTA2 || {};
+    root.PTA2.controller = { createController };
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : self);

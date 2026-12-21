@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict'
+import http from 'node:http'
+import test from 'node:test'
+import { createGatewayServer } from '../gateway-server.js'
+import shared from '../../shared/config.json' with { type: 'json' }
+
+function request(port, options = {}) {
+  return new Promise((resolve, reject) => {
+    const headers = {}
+    if (options.token !== false) headers['X-PTA-Token'] = options.token || shared.dshGateway.token
+    if (options.origin) headers.Origin = options.origin
+    let payload
+    if (options.json !== undefined) {
+      payload = Buffer.from(JSON.stringify(options.json))
+      headers['Content-Type'] = 'application/json'
+      headers['Content-Length'] = payload.length
+    }
+    const req = http.request({
+      host: '127.0.0.1', port, path: options.path || '/health', method: options.method || 'GET', headers,
+    }, res => {
+      let raw = ''
+      res.setEncoding('utf8')
+      res.on('data', chunk => { raw += chunk })
+      res.on('end', () => {
+        let body = raw
+        try { body = raw ? JSON.parse(raw) : null } catch {}
+        resolve({ status: res.statusCode, headers: res.headers, body, raw })
+      })
+    })
+    req.on('error', reject)
+    if (payload) req.write(payload)
+    req.end()
+  })
+}
+
+function fakeService() {
+  const calls = []
+  let saved = false
+  return {
+    calls,
+    async status() { return { credentialsConfigured: saved, model: { provider: 'p', model: 'm' }, skipProofreadDefault: false } },
+    async createJob(input) { calls.push(['create', input]); return { id: 'job-1', status: 'queued', stage: 'queued', createdAt: 1, updatedAt: 1 } },
+    async getJob(id) { if (id !== 'job-1') { const { GatewayError } = await import('../errors.js'); throw new GatewayError('job_not_found', '翻译任务不存在或已过期', 404) } return { id, status: 'completed', stage: 'completed', result: { translation: '结果', proofread: true, autoSaveSafe: true, warnings: [] } } },
+    async cancelJob(id) { calls.push(['cancel', id]); return { id, status: 'cancelled', stage: 'cancelled' } },
+    async credentialsStatus() { return { configured: saved } },
+    async saveCredentials(body) { calls.push(['save', body]); saved = true; return { configured: true } },
+  }
+}
+
+test('gateway authenticates API calls and serves the settings page with a strict CSP', async t => {
+  const service = fakeService()
+  const gateway = createGatewayServer({
+    port: 0,
+    token: shared.dshGateway.token,
+    extensionOrigin: shared.chromeExtension.origin,
+    service,
+  })
+  await gateway.start()
+  t.after(() => gateway.stop())
+  const port = gateway.server.address().port
+
+  let response = await request(port, { token: false })
+  assert.equal(response.status, 403)
+  assert.equal(response.body.error, 'unauthorized')
+
+  response = await request(port)
+  assert.equal(response.status, 200)
+  assert.equal(response.body.ok, true)
+  assert.equal(response.body.service, 'paratranz-autofill-dsh-gateway')
+  assert.equal(response.body.credentialsConfigured, false)
+  assert.equal(response.body.settingsUrl, `http://127.0.0.1:${port}/settings#token=${shared.dshGateway.token}`)
+
+  response = await request(port, { path: '/settings', token: false })
+  assert.equal(response.status, 200)
+  assert.match(response.headers['content-type'], /text\/html/)
+  assert.match(response.headers['content-security-policy'], /default-src 'none'/)
+  assert.match(response.raw, /appKey/)
+  assert.doesNotMatch(response.raw, new RegExp(shared.dshGateway.token))
+
+  response = await request(port, {
+    method: 'POST', path: '/v1/jobs', json: { source: 'Hello.', key: 'k:0' }, origin: shared.chromeExtension.origin,
+  })
+  assert.equal(response.status, 202)
+  assert.equal(response.body.job.id, 'job-1')
+  assert.equal(response.headers['access-control-allow-origin'], shared.chromeExtension.origin)
+  assert.equal(response.headers['cache-control'], 'no-store')
+
+  response = await request(port, { path: '/v1/jobs/job-1' })
+  assert.equal(response.status, 200)
+  assert.equal(response.body.job.result.translation, '结果')
+
+  response = await request(port, { method: 'POST', path: '/v1/jobs/job-1/cancel', json: {} })
+  assert.equal(response.status, 200)
+
+  response = await request(port, { path: '/v1/jobs/missing' })
+  assert.equal(response.status, 404)
+  assert.equal(response.body.error, 'job_not_found')
+
+  response = await request(port, { path: '/api/credentials/status' })
+  assert.deepEqual(response.body, { ok: true, configured: false })
+  response = await request(port, { method: 'POST', path: '/api/credentials', json: { appKey: 'k', appSecret: 's' } })
+  assert.deepEqual(response.body, { ok: true, configured: true })
+  assert.equal(service.calls.filter(call => call[0] === 'save').length, 1)
+})
+
+test('gateway rejects other origins and wrong methods', async t => {
+  const gateway = createGatewayServer({
+    port: 0,
+    token: shared.dshGateway.token,
+    extensionOrigin: shared.chromeExtension.origin,
+    service: fakeService(),
+  })
+  await gateway.start()
+  t.after(() => gateway.stop())
+  const port = gateway.server.address().port
+  let response = await request(port, { origin: 'https://evil.example' })
+  assert.equal(response.status, 403)
+  assert.equal(response.body.error, 'origin_not_allowed')
+  response = await request(port, { path: '/health', method: 'OPTIONS', token: false, origin: shared.chromeExtension.origin })
+  assert.equal(response.status, 204)
+  response = await request(port, { path: '/health', method: 'POST', json: {} })
+  assert.equal(response.status, 405)
+  response = await request(port, { path: '/nope' })
+  assert.equal(response.status, 404)
+})

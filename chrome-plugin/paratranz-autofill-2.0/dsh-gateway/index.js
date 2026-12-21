@@ -1,0 +1,79 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { credentialsStatus, readYoudaoCredentials, saveYoudaoCredentials } from './credentials.js'
+import { createGatewayServer } from './gateway-server.js'
+import { createDshProofreader } from './proofreader.js'
+import { findWorkspaceRoot, ReferenceLibrary } from './reference-library.js'
+import { TranslationService } from './translation-service.js'
+
+export const name = 'paratranz-autofill-gateway'
+export const inject = ['credentials', 'llm', 'agentDefaultModel']
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+
+function readSharedConfig() {
+  try {
+    const value = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'shared', 'config.json'), 'utf8'))
+    return {
+      host: value.dshGateway?.host || '127.0.0.1',
+      port: value.dshGateway?.port || 17655,
+      token: value.dshGateway?.token,
+      extensionOrigin: value.chromeExtension?.origin,
+      version: value.version || '2.0.0',
+    }
+  } catch {
+    return {}
+  }
+}
+
+export function apply(ctx, pluginConfig = {}) {
+  const shared = readSharedConfig()
+  const host = pluginConfig.host || shared.host
+  const port = pluginConfig.port || shared.port
+  const token = shared.token
+  const extensionOrigin = shared.extensionOrigin
+  const version = shared.version
+  if (!token || !extensionOrigin) {
+    console.error('[ParaTranz-autofill-2.0] 缺少共享配置 shared/config.json，网关未启动')
+    return
+  }
+
+  const workspaceRoot = pluginConfig.workspaceRoot || findWorkspaceRoot()
+  const referenceLibrary = new ReferenceLibrary({ workspaceRoot })
+  const proofreader = createDshProofreader({ llm: ctx.llm, agentDefaultModel: ctx.agentDefaultModel })
+  const service = new TranslationService({
+    credentials: ctx.credentials,
+    proofreader,
+    referenceLibrary,
+    agentDefaultModel: ctx.agentDefaultModel,
+  })
+  service.saveCredentials = body => saveYoudaoCredentials(ctx.credentials, body)
+
+  const gateway = createGatewayServer({
+    host,
+    port,
+    token,
+    extensionOrigin,
+    version,
+    service,
+  })
+
+  ctx.effect(() => {
+    let stopped = false
+    gateway.start()
+      .then(() => {
+        if (!stopped) console.info(`[ParaTranz-autofill-2.0] DSH 校对网关已启动：http://${host}:${port}`)
+      })
+      .catch(error => {
+        console.error(`[ParaTranz-autofill-2.0] 网关启动失败：${error.code || error.message || error}`)
+      })
+    return async () => {
+      stopped = true
+      await gateway.stop()
+    }
+  })
+}
+
+// Exported for tests and for future model adapters that need the same storage.
+export { credentialsStatus, readYoudaoCredentials, saveYoudaoCredentials }

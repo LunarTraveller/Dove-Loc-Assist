@@ -1,0 +1,4 @@
+- insert:
+    - id: paratranz-autofill-gateway
+      name: '@local/paratranz-autofill-gateway'
+      config: {}

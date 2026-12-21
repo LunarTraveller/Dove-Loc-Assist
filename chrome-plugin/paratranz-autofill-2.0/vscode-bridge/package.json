@@ -1,0 +1,49 @@
+{
+  "name": "paratranz-autofill-bridge",
+  "displayName": "ParaTranz 自动填入 2.0 桥接",
+  "description": "ParaTranz-autofill-2.0 的 VS Code 本地桥接：按网页文件路径查找本地译文、打开并读取实时缓冲区。",
+  "version": "2.0.0",
+  "publisher": "local-tools",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "paratranzAutofill.showLog",
+        "title": "ParaTranz 自动填入 2.0：显示桥接日志"
+      },
+      {
+        "command": "paratranzAutofill.chooseRoot",
+        "title": "ParaTranz 自动填入 2.0：选择译文根目录"
+      },
+      {
+        "command": "paratranzAutofill.clearRoot",
+        "title": "ParaTranz 自动填入 2.0：清除译文根目录"
+      }
+    ],
+    "configuration": {
+      "title": "ParaTranz 自动填入 2.0",
+      "properties": {
+        "paratranzAutofill.translationRoot": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "包含本地译文文件的根目录。由“ParaTranz 自动填入 2.0：选择译文根目录”命令设置；只在该目录内递归查找。"
+        }
+      }
+    }
+  }
+}

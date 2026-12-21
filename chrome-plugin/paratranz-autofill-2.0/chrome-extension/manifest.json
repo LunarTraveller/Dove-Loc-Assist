@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "ParaTranz-autofill-2.0",
+  "short_name": "ParaTranz 2.0",
+  "version": "2.0.0",
+  "description": "保留现有右下角面板风格：选择 API、文档或小模型模式，读取网页契约，经 DSH 校对或本地译文填入 ParaTranz 草稿。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqJGxX/Ts2VQlCN/8kQ4F3+l9KidwcYTnenUuMQZ1IrsnMLx6xU0CMDGc7Bb4Toi5Lmcpec28fRcikt4IGlqunJGx2pVEaIU/B0wZDVZfGDHPRzZ88pTcXDUVznYGadPg8ku7SeaI1g1vYOKaHAMWhUWc6XKeJrBWvAPGaYsHORjubvBEHvrAiPz03PEDW+/q0/P+dj/uLjPxrhZo0wyQMEtj3ErXFvO1jCt1Dbz1jYLjFvoZYnFYyha/Ug/JR/FfKxSkTel1xLYDrM7II9JORUTVHfSsRtEMto6fRxhvti9nIfifFVLw8I6NVPDDnZI5daitMTdMrADO2Y+GQ4fkxQIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:17654/*",
+    "http://127.0.0.1:17655/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://paratranz.cn/projects/*/strings*"
+      ],
+      "js": [
+        "src/config.js",
+        "src/page-adapter.js",
+        "src/panel.js",
+        "src/controller.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

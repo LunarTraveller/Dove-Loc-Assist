@@ -1,0 +1,37 @@
+{
+  "name": "@local/paratranz-autofill-gateway",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ParaTranz-autofill-2.0 的 DSH 本地校对网关：有道初译、DSH 校对与凭据设置。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "gateway-server.js",
+    "translation-service.js",
+    "proofreader.js",
+    "reference-library.js",
+    "validation.js",
+    "credentials.js",
+    "errors.js",
+    "settings-page.js",
+    "youdao.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
