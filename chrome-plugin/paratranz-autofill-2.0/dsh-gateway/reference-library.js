@@ -1,8 +1,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { GatewayError } from './errors.js'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
+const DEFAULT_MIN_DATA_VERSION = '1.0.0'
+const DEFAULT_STALE_DATA_DAYS = 30
+const DAY_MS = 24 * 60 * 60 * 1000
 const MAX_BASELINE_TERMS = 28
 const MAX_CONFIRMED_TERMS = 24
 const MAX_MEMORY = 5
@@ -20,7 +24,7 @@ const SIMILARITY_STOPWORDS = new Set([
   'would', 'you', 'your', 'still', 'ever', 'every', 'much', 'many',
 ])
 
-export function findWorkspaceRoot(start = HERE) {
+export function tryFindWorkspaceRoot(start = HERE) {
   let current = path.resolve(start)
   for (let depth = 0; depth < 10; depth += 1) {
     if (fs.existsSync(path.join(current, '翻译规范.txt')) && fs.existsSync(path.join(current, '翻译记忆'))) {
@@ -30,7 +34,98 @@ export function findWorkspaceRoot(start = HERE) {
     if (parent === current) break
     current = parent
   }
-  throw new Error('无法定位包含翻译规范.txt 和翻译记忆的工作区根目录')
+  return null
+}
+
+export function findWorkspaceRoot(start = HERE) {
+  const root = tryFindWorkspaceRoot(start)
+  if (!root) throw new Error('无法定位包含翻译规范.txt 和翻译记忆的工作区根目录')
+  return root
+}
+
+function parseSemver(value) {
+  if (typeof value !== 'string') return null
+  const match = /^v?(\d+)\.(\d+)\.(\d+)(?:[-+][0-9A-Za-z.-]+)?$/.exec(value.trim())
+  if (!match) return null
+  return [Number(match[1]), Number(match[2]), Number(match[3])]
+}
+
+export function compareSemver(left, right) {
+  const a = parseSemver(left)
+  const b = parseSemver(right)
+  if (!a || !b) return null
+  for (let i = 0; i < 3; i += 1) {
+    if (a[i] < b[i]) return -1
+    if (a[i] > b[i]) return 1
+  }
+  return 0
+}
+
+function statSignature(filePath) {
+  try {
+    const stat = fs.statSync(filePath)
+    return `${stat.isDirectory() ? 'd' : 'f'}:${stat.mtimeMs}:${stat.size}`
+  } catch {
+    return 'missing'
+  }
+}
+
+function isFile(filePath) {
+  try { return fs.statSync(filePath).isFile() } catch { return false }
+}
+
+function isDirectory(dirPath) {
+  try { return fs.statSync(dirPath).isDirectory() } catch { return false }
+}
+
+function readGitCommit(root) {
+  if (!root) return null
+  try {
+    const dotGit = path.join(root, '.git')
+    let gitDir = dotGit
+    if (isFile(dotGit)) {
+      const text = fs.readFileSync(dotGit, 'utf8')
+      const match = /^gitdir:\s*(.+)$/m.exec(text)
+      if (!match) return null
+      gitDir = path.resolve(root, match[1].trim())
+    } else if (!isDirectory(dotGit)) {
+      return null
+    }
+    const headPath = path.join(gitDir, 'HEAD')
+    if (!isFile(headPath)) return null
+    const head = fs.readFileSync(headPath, 'utf8').trim()
+    if (/^[0-9a-f]{7,40}$/i.test(head)) return head.slice(0, 7)
+    const refMatch = /^ref:\s*(.+)$/.exec(head)
+    if (!refMatch) return null
+    const ref = refMatch[1].trim()
+    const refPath = path.join(gitDir, ref)
+    if (isFile(refPath)) {
+      const sha = fs.readFileSync(refPath, 'utf8').trim()
+      return /^[0-9a-f]{7,40}$/i.test(sha) ? sha.slice(0, 7) : null
+    }
+    const packedPath = path.join(gitDir, 'packed-refs')
+    if (isFile(packedPath)) {
+      for (const raw of fs.readFileSync(packedPath, 'utf8').split(/\r?\n/)) {
+        if (!raw || raw.startsWith('#') || raw.startsWith('^')) continue
+        const parts = raw.trim().split(/\s+/)
+        if (parts.length >= 2 && parts[1] === ref && /^[0-9a-f]{7,40}$/i.test(parts[0])) {
+          return parts[0].slice(0, 7)
+        }
+      }
+    }
+  } catch { /* commit info is best-effort diagnostics */ }
+  return null
+}
+
+function normalizeDataSync(value) {
+  if (!value || typeof value !== 'object') {
+    return { lastPullAt: null, lastPullStatus: 'unknown', lastPullError: '' }
+  }
+  return {
+    lastPullAt: typeof value.lastPullAt === 'string' ? value.lastPullAt : null,
+    lastPullStatus: typeof value.lastPullStatus === 'string' ? value.lastPullStatus : 'unknown',
+    lastPullError: typeof value.lastPullError === 'string' ? value.lastPullError : '',
+  }
 }
 
 function normalizeProject(value) {
@@ -108,19 +203,214 @@ function parseReferenceText(text) {
  */
 export class ReferenceLibrary {
   constructor(options = {}) {
-    this.workspaceRoot = options.workspaceRoot || findWorkspaceRoot()
+    if (options.workspaceRoot === undefined) {
+      this.workspaceRoot = tryFindWorkspaceRoot() || ''
+    } else {
+      this.workspaceRoot = typeof options.workspaceRoot === 'string' ? options.workspaceRoot.trim() : ''
+    }
+    this.minDataVersion = options.minDataVersion || DEFAULT_MIN_DATA_VERSION
+    this.staleDataDays = Number.isFinite(Number(options.staleDataDays)) && Number(options.staleDataDays) > 0
+      ? Number(options.staleDataDays)
+      : DEFAULT_STALE_DATA_DAYS
+    this.getDataSync = typeof options.getDataSync === 'function'
+      ? options.getDataSync
+      : () => options.dataSync || null
+    this.now = options.now || Date.now
     this.useReferenceTrees = options.useReferenceTrees !== false
     this.cache = null
+    this.cacheFingerprint = null
     this.referenceFileCache = new Map()
+    this.referenceDirFingerprints = new Map()
+  }
+
+  readManifest() {
+    if (!this.workspaceRoot) return null
+    const manifestPath = path.join(this.workspaceRoot, 'data-manifest.json')
+    if (!isFile(manifestPath)) return null
+    try {
+      const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
+      return parsed
+    } catch {
+      return null
+    }
+  }
+
+  inspectDataRepo() {
+    const dataSync = normalizeDataSync(this.getDataSync())
+    const emptyFiles = {
+      rules: false,
+      glossary: false,
+      confirmedMemory: false,
+      translationMemory: false,
+      existingLoc: false,
+      vanillaLoc: false,
+    }
+    const dataWarnings = []
+    if (dataSync.lastPullStatus === 'failed') dataWarnings.push('data_pull_failed')
+
+    if (!this.workspaceRoot) {
+      return {
+        dataStatus: 'missing_config',
+        dataVersion: null,
+        minDataVersion: this.minDataVersion,
+        dataUpdatedAt: null,
+        dataCommit: null,
+        dataRepoConfigured: false,
+        dataRepoName: null,
+        dataFiles: emptyFiles,
+        dataWarnings,
+        dataSync,
+        errorCode: 'data_not_configured',
+        errorMessage: '尚未配置资料仓库路径（workspaceRoot / dataRepoPath）。请运行 pta-cli setup --data-repo <路径> 或在 DSH 插件配置中填写资料目录。',
+      }
+    }
+
+    const root = path.resolve(this.workspaceRoot)
+    const dataRepoName = path.basename(root) || root
+    if (!isDirectory(root)) {
+      return {
+        dataStatus: 'invalid_path',
+        dataVersion: null,
+        minDataVersion: this.minDataVersion,
+        dataUpdatedAt: null,
+        dataCommit: null,
+        dataRepoConfigured: true,
+        dataRepoName,
+        dataFiles: emptyFiles,
+        dataWarnings,
+        dataSync,
+        errorCode: 'data_path_invalid',
+        errorMessage: `资料仓库目录不存在或不可访问：${root}。请检查路径或重新运行 pta-cli setup --data-repo <路径>。`,
+      }
+    }
+
+    const normsPath = path.join(root, '翻译规范.txt')
+    let hasRules = false
+    if (isFile(normsPath)) {
+      try { hasRules = fs.readFileSync(normsPath, 'utf8').trim().length > 0 } catch { hasRules = false }
+    }
+    const dataFiles = {
+      rules: hasRules,
+      glossary: isFile(path.join(root, '术语本.json')),
+      confirmedMemory: isFile(path.join(root, '翻译记忆', '已确认译法.jsonl')),
+      translationMemory: isFile(path.join(root, '翻译记忆', '翻译记忆.jsonl')),
+      existingLoc: isDirectory(path.join(root, '汉化参考', '已有汉化')),
+      vanillaLoc: isDirectory(path.join(root, '汉化参考', '原版汉化')),
+    }
+
+    const manifest = this.readManifest()
+    const dataVersion = typeof manifest?.dataVersion === 'string' && manifest.dataVersion.trim()
+      ? manifest.dataVersion.trim()
+      : null
+    const dataUpdatedAt = typeof manifest?.updatedAt === 'string' && manifest.updatedAt.trim()
+      ? manifest.updatedAt.trim()
+      : null
+    const dataCommit = readGitCommit(root)
+
+    if (!dataVersion) {
+      dataWarnings.push('data_manifest_missing')
+    }
+    if (dataUpdatedAt) {
+      const updatedMs = Date.parse(dataUpdatedAt)
+      if (Number.isFinite(updatedMs) && (this.now() - updatedMs) > this.staleDataDays * DAY_MS) {
+        dataWarnings.push('data_stale')
+      }
+    }
+    if (!dataFiles.glossary) {
+      dataWarnings.push('glossary_missing')
+    }
+
+    if (!dataFiles.rules) {
+      return {
+        dataStatus: 'missing_rules',
+        dataVersion,
+        minDataVersion: this.minDataVersion,
+        dataUpdatedAt,
+        dataCommit,
+        dataRepoConfigured: true,
+        dataRepoName,
+        dataFiles,
+        dataWarnings,
+        dataSync,
+        errorCode: 'data_rules_missing',
+        errorMessage: `资料目录缺少有效的 翻译规范.txt：${root}。请确认选择了正确的资料仓库根目录。`,
+      }
+    }
+
+    if (dataVersion) {
+      const cmp = compareSemver(dataVersion, this.minDataVersion)
+      if (cmp !== null && cmp < 0) {
+        return {
+          dataStatus: 'version_too_old',
+          dataVersion,
+          minDataVersion: this.minDataVersion,
+          dataUpdatedAt,
+          dataCommit,
+          dataRepoConfigured: true,
+          dataRepoName,
+          dataFiles,
+          dataWarnings,
+          dataSync,
+          errorCode: 'data_version_too_old',
+          errorMessage: `资料版本过旧（当前 ${dataVersion}，最低要求 ${this.minDataVersion}）。请先更新资料仓库后重试。`,
+        }
+      }
+    }
+
+    return {
+      dataStatus: 'ready',
+      dataVersion,
+      minDataVersion: this.minDataVersion,
+      dataUpdatedAt,
+      dataCommit,
+      dataRepoConfigured: true,
+      dataRepoName,
+      dataFiles,
+      dataWarnings,
+      dataSync,
+      errorCode: null,
+      errorMessage: null,
+    }
+  }
+
+  assertReady() {
+    const inspection = this.inspectDataRepo()
+    if (inspection.errorCode) {
+      throw new GatewayError(inspection.errorCode, inspection.errorMessage, 503, {
+        dataStatus: inspection.dataStatus,
+        dataVersion: inspection.dataVersion,
+        minDataVersion: inspection.minDataVersion,
+      })
+    }
+    return inspection
+  }
+
+  baseFingerprint() {
+    const root = path.resolve(this.workspaceRoot)
+    return [
+      root,
+      statSignature(path.join(root, '翻译规范.txt')),
+      statSignature(path.join(root, '术语本.json')),
+      statSignature(path.join(root, '翻译记忆', '已确认译法.jsonl')),
+      statSignature(path.join(root, '翻译记忆', '翻译记忆.jsonl')),
+      statSignature(path.join(root, 'data-manifest.json')),
+    ].join('|')
   }
 
   loadBase() {
-    if (this.cache) return this.cache
-    const normsPath = path.join(this.workspaceRoot, '翻译规范.txt')
-    const norms = fs.existsSync(normsPath) ? fs.readFileSync(normsPath, 'utf8') : ''
-    if (!norms.trim()) throw new Error('未找到翻译规范.txt，无法按现有工作流校对')
+    this.assertReady()
+    const fingerprint = this.baseFingerprint()
+    if (this.cache && this.cacheFingerprint === fingerprint) return this.cache
 
-    const termsPath = path.join(this.workspaceRoot, '术语本.json')
+    const root = path.resolve(this.workspaceRoot)
+    const normsPath = path.join(root, '翻译规范.txt')
+    const norms = fs.readFileSync(normsPath, 'utf8')
+    if (!norms.trim()) {
+      throw new GatewayError('data_rules_missing', '未找到翻译规范.txt，无法按现有工作流校对', 503)
+    }
+
+    const termsPath = path.join(root, '术语本.json')
     let baselineTerms = []
     if (fs.existsSync(termsPath)) {
       try {
@@ -128,13 +418,16 @@ export class ReferenceLibrary {
         if (Array.isArray(parsed)) baselineTerms = parsed
       } catch { /* termbook is optional reference data; norms remain authoritative */ }
     }
-    const memoryDir = path.join(this.workspaceRoot, '翻译记忆')
+    const memoryDir = path.join(root, '翻译记忆')
     this.cache = {
       norms,
       baselineTerms,
       confirmedTerms: readJsonl(path.join(memoryDir, '已确认译法.jsonl')),
       translationMemory: readJsonl(path.join(memoryDir, '翻译记忆.jsonl')),
     }
+    this.cacheFingerprint = fingerprint
+    this.referenceFileCache.clear()
+    this.referenceDirFingerprints.clear()
     return this.cache
   }
 
@@ -181,8 +474,12 @@ export class ReferenceLibrary {
   }
 
   listReferenceFiles(layerName) {
-    if (this.referenceFileCache.has(layerName)) return this.referenceFileCache.get(layerName)
+    if (!this.workspaceRoot) return []
     const layerRoot = path.join(this.workspaceRoot, '汉化参考', layerName)
+    const dirSig = statSignature(layerRoot)
+    if (this.referenceFileCache.has(layerName) && this.referenceDirFingerprints.get(layerName) === dirSig) {
+      return this.referenceFileCache.get(layerName)
+    }
     const files = []
     if (fs.existsSync(layerRoot)) {
       const walk = directory => {
@@ -204,6 +501,7 @@ export class ReferenceLibrary {
       walk(layerRoot)
     }
     this.referenceFileCache.set(layerName, files)
+    this.referenceDirFingerprints.set(layerName, dirSig)
     return files
   }
 

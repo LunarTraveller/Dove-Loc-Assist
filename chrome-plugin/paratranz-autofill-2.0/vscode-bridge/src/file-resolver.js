@@ -6,13 +6,15 @@ const path = require('path');
 const SKIP_DIRECTORIES = new Set(['.git', 'node_modules', '.pnpm-store', '.hg', '.svn']);
 const DEFAULT_MAX_DEPTH = 24;
 const DEFAULT_MAX_FILES = 50000;
+const CASE_INSENSITIVE_FS = process.platform === 'win32' || process.platform === 'darwin';
 
 class ResolverError extends Error {
-  constructor(code, message, details = {}) {
+  constructor(code, message, details = {}, status = 409) {
     super(message);
     this.name = 'ResolverError';
     this.code = code;
     this.details = details;
+    this.status = status;
   }
 }
 
@@ -30,18 +32,19 @@ function normalizedSegments(value) {
  */
 function mapWebFilePath(webFilePath) {
   if (typeof webFilePath !== 'string' || !webFilePath.trim()) {
-    throw new ResolverError('invalid_file_path', '网页文件路径为空');
+    throw new ResolverError('invalid_file_path', '网页文件路径为空', {}, 400);
   }
   const segments = normalizedSegments(webFilePath.trim());
   const webBase = segments[segments.length - 1];
-  if (!webBase) throw new ResolverError('invalid_file_path', '网页文件路径为空');
+  if (!webBase) throw new ResolverError('invalid_file_path', '网页文件路径为空', {}, 400);
 
   const match = /^(.*)_english\.yml$/i.exec(webBase);
   if (!match || !match[1]) {
     throw new ResolverError(
       'unsupported_filename',
       `文件名不符合 “前缀_english.yml” 规则：${webBase}`,
-      { webBase }
+      { webBase },
+      422
     );
   }
   const localBase = match[1] + '_simp_chinese.yml';
@@ -61,10 +64,10 @@ async function scanLocalisationFiles(root, options = {}) {
   try {
     rootStat = await fs.promises.stat(resolvedRoot);
   } catch {
-    throw new ResolverError('root_not_found', '选择的译文根目录不存在或不可读');
+    throw new ResolverError('root_not_found', '选择的译文根目录不存在或不可读', {}, 404);
   }
   if (!rootStat.isDirectory()) {
-    throw new ResolverError('root_not_directory', '选择的译文根目录不是文件夹');
+    throw new ResolverError('root_not_directory', '选择的译文根目录不是文件夹', {}, 422);
   }
 
   const files = [];
@@ -76,7 +79,8 @@ async function scanLocalisationFiles(root, options = {}) {
       entries = await fs.promises.readdir(directory, { withFileTypes: true });
     } catch (error) {
       if (depth === 0) {
-        throw new ResolverError('root_unreadable', '读取译文根目录失败：' + (error.code || error.message));
+        const status = error && (error.code === 'EACCES' || error.code === 'EPERM') ? 403 : 500;
+        throw new ResolverError('root_unreadable', '读取译文根目录失败：' + (error.code || error.message), {}, status);
       }
       return;
     }
@@ -91,7 +95,7 @@ async function scanLocalisationFiles(root, options = {}) {
         if (!/\.ya?ml$/i.test(entry.name)) continue;
         visitedFiles += 1;
         if (visitedFiles > maxFiles) {
-          throw new ResolverError('too_many_files', `译文目录超过 ${maxFiles} 个 YAML 文件的扫描上限`);
+          throw new ResolverError('too_many_files', `译文目录超过 ${maxFiles} 个 YAML 文件的扫描上限`, {}, 422);
         }
         files.push({
           absolutePath: absolute,
@@ -106,7 +110,7 @@ async function scanLocalisationFiles(root, options = {}) {
 }
 
 function sameName(left, right) {
-  if (process.platform === 'win32') return left.toLowerCase() === right.toLowerCase();
+  if (CASE_INSENSITIVE_FS) return left.toLowerCase() === right.toLowerCase();
   return left === right;
 }
 
@@ -116,10 +120,7 @@ function commonDirectorySuffix(webDirectorySegments, relativePath) {
   for (let offset = 1; offset <= Math.min(parts.length, webDirectorySegments.length); offset += 1) {
     const localSegment = parts[parts.length - offset];
     const webSegment = webDirectorySegments[webDirectorySegments.length - offset];
-    const equal = process.platform === 'win32'
-      ? localSegment.toLowerCase() === webSegment.toLowerCase()
-      : localSegment === webSegment;
-    if (!equal) break;
+    if (!sameName(localSegment, webSegment)) break;
     score += 1;
   }
   return score;
@@ -135,7 +136,8 @@ function chooseLocalFile(root, webFilePath, files) {
     throw new ResolverError(
       'file_not_found',
       `未在译文目录中找到 ${mapping.localBase}`,
-      { expectedFile: mapping.localBase, webFilePath }
+      { expectedFile: mapping.localBase, webFilePath },
+      404
     );
   }
 
@@ -165,7 +167,8 @@ function chooseLocalFile(root, webFilePath, files) {
       candidates: scored
         .sort((left, right) => right.directoryScore - left.directoryScore || left.relativePath.localeCompare(right.relativePath))
         .map(file => ({ relativePath: file.relativePath, directoryScore: file.directoryScore }))
-    }
+    },
+    409
   );
 }
 

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 import http from 'node:http'
 import { URL } from 'node:url'
 import { GatewayError, errorPayload } from './errors.js'
@@ -5,6 +6,36 @@ import { SETTINGS_HTML } from './settings-page.js'
 
 const MAX_BODY_BYTES = 128 * 1024
 const SETTINGS_CSP = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+
+function timingSafeTokenEqual(provided, expected) {
+  if (typeof provided !== 'string' || typeof expected !== 'string' || !expected) return false
+  const left = crypto.createHash('sha256').update(provided, 'utf8').digest()
+  const right = crypto.createHash('sha256').update(expected, 'utf8').digest()
+  return crypto.timingSafeEqual(left, right)
+}
+
+export async function probeExistingGateway({ host = '127.0.0.1', port, token, timeoutMs = 1500, fetchImpl = globalThis.fetch } = {}) {
+  if (!port || typeof fetchImpl !== 'function') return { kind: 'port_conflict', reason: 'probe_unavailable' }
+  const probeHost = host === '0.0.0.0' ? '127.0.0.1' : host
+  try {
+    const response = await fetchImpl(`http://${probeHost}:${port}/health`, {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+        ...(token ? { 'X-PTA-Token': token } : {}),
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+    })
+    if (!response.ok) return { kind: 'port_conflict', status: response.status }
+    const data = await response.json()
+    if (data && data.ok === true && data.service === 'paratranz-autofill-dsh-gateway') {
+      return { kind: 'sibling_gateway', version: data.version || null, protocolVersion: data.protocolVersion || null }
+    }
+    return { kind: 'port_conflict', reason: 'unexpected_service' }
+  } catch {
+    return { kind: 'port_conflict', reason: 'unreachable' }
+  }
+}
 
 function readJsonBody(request) {
   return new Promise((resolve, reject) => {
@@ -49,7 +80,12 @@ export function createGatewayServer(options) {
     port = 17655,
     token,
     extensionOrigin,
-    version = '2.0.0',
+    version = '2.1.0',
+    protocolVersion = 2,
+    minProtocolVersion = 2,
+    requiredDshEngine = '^0.3.0-rc.4',
+    installMode = 'linked',
+    installWarnings = [],
     service,
     settingsHtml = SETTINGS_HTML,
   } = options
@@ -61,6 +97,12 @@ export function createGatewayServer(options) {
   const isAllowedOrigin = origin => origin === undefined || origin === extensionOrigin ||
     origin === `http://${host}:${boundPort}` || origin === `http://localhost:${boundPort}`
 
+  function setProtocolHeaders(response) {
+    response.setHeader('X-PTA-Protocol', String(protocolVersion))
+    response.setHeader('X-PTA-Version', String(version))
+    response.setHeader('Access-Control-Expose-Headers', 'X-PTA-Protocol, X-PTA-Version')
+  }
+
   function sendJson(response, status, payload, origin) {
     const body = JSON.stringify(payload)
     response.statusCode = status
@@ -69,6 +111,7 @@ export function createGatewayServer(options) {
     response.setHeader('Cache-Control', 'no-store')
     response.setHeader('X-Content-Type-Options', 'nosniff')
     response.setHeader('Referrer-Policy', 'no-referrer')
+    setProtocolHeaders(response)
     if (origin && isAllowedOrigin(origin)) {
       response.setHeader('Access-Control-Allow-Origin', origin)
       response.setHeader('Vary', 'Origin')
@@ -85,6 +128,7 @@ export function createGatewayServer(options) {
     response.setHeader('X-Content-Type-Options', 'nosniff')
     response.setHeader('Referrer-Policy', 'no-referrer')
     response.setHeader('Content-Security-Policy', SETTINGS_CSP)
+    setProtocolHeaders(response)
     response.end(body)
   }
 
@@ -104,14 +148,20 @@ export function createGatewayServer(options) {
     }
 
     if (request.method === 'OPTIONS') {
-      response.writeHead(204, {
-        'Access-Control-Allow-Origin': origin,
+      const headers = {
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, X-PTA-Token',
+        'Access-Control-Allow-Headers': 'Content-Type, X-PTA-Token, X-PTA-Protocol, X-PTA-Client-Version',
+        'Access-Control-Expose-Headers': 'X-PTA-Protocol, X-PTA-Version',
         'Access-Control-Max-Age': '600',
-        Vary: 'Origin',
+        'X-PTA-Protocol': String(protocolVersion),
+        'X-PTA-Version': String(version),
         'Cache-Control': 'no-store',
-      })
+      }
+      if (origin) {
+        headers['Access-Control-Allow-Origin'] = origin
+        headers.Vary = 'Origin'
+      }
+      response.writeHead(204, headers)
       response.end()
       return
     }
@@ -121,7 +171,24 @@ export function createGatewayServer(options) {
       return
     }
 
-    if (request.headers['x-pta-token'] !== token) {
+    const rawProtocol = request.headers['x-pta-protocol']
+    if (rawProtocol !== undefined) {
+      const trimmedProtocol = String(rawProtocol).trim()
+      const parsedProtocol = /^\d+$/.test(trimmedProtocol) ? Number(trimmedProtocol) : NaN
+      if (!Number.isInteger(parsedProtocol) || parsedProtocol < minProtocolVersion || parsedProtocol > protocolVersion) {
+        sendJson(response, 426, {
+          ok: false,
+          error: 'protocol_mismatch',
+          message: `网关协议版本不匹配（收到 ${trimmedProtocol || '空'}，需要 ${minProtocolVersion}–${protocolVersion}），请更新三端并重载扩展与 DSH。`,
+          expectedProtocol: protocolVersion,
+          minProtocolVersion,
+          receivedProtocol: Number.isInteger(parsedProtocol) ? parsedProtocol : trimmedProtocol,
+        }, origin)
+        return
+      }
+    }
+
+    if (!timingSafeTokenEqual(request.headers['x-pta-token'], token)) {
       sendJson(response, 403, { ok: false, error: 'unauthorized', message: '网关鉴权失败' }, origin)
       return
     }
@@ -134,6 +201,12 @@ export function createGatewayServer(options) {
           ok: true,
           service: 'paratranz-autofill-dsh-gateway',
           version,
+          protocolVersion,
+          minProtocolVersion,
+          requiredDshEngine,
+          installMode,
+          installWarnings,
+          platform: process.platform,
           ...status,
           settingsUrl: `http://${host}:${boundPort}/settings#token=${encodeURIComponent(token)}`,
         }, origin)
@@ -213,7 +286,9 @@ export function createGatewayServer(options) {
   return {
     server,
     host,
-    port,
+    get port() {
+      return boundPort
+    },
     start() {
       return new Promise((resolve, reject) => {
         const onError = error => {
@@ -234,6 +309,7 @@ export function createGatewayServer(options) {
     stop() {
       return new Promise(resolve => {
         if (!server.listening) {
+          try { server.close() } catch {}
           resolve()
           return
         }

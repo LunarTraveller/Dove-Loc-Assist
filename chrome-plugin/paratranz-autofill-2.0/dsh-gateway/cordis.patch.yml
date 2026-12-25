@@ -1,4 +1,6 @@
 - insert:
     - id: paratranz-autofill-gateway
       name: '@local/paratranz-autofill-gateway'
+      # Optional machine-local overrides (do not commit absolute paths or tokens):
+      # workspaceRoot, hunyuanDir, host, port, token, extensionOrigin, youdaoAppCdpUrl, staleDataDays
       config: {}

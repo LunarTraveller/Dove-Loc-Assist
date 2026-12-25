@@ -19,6 +19,12 @@
     return send({ type: 'open-settings', url });
   }
 
+  const pairing = {
+    getLocalConfig: () => send({ type: 'get-local-config' }),
+    setLocalConfig: payload => send({ type: 'set-local-config', payload }),
+    clearLocalConfig: () => send({ type: 'clear-local-config' })
+  };
+
   const storage = {
     getLocal: defaults => chrome.storage.local.get(defaults),
     setLocal: values => chrome.storage.local.set(values),
@@ -38,6 +44,10 @@
     onLoadProofreadOptions: () => controller?.refreshProofreadOptions(),
     onProofreadModelChange: model => controller?.setProofreadModel(model),
     onProofreadEffortChange: effort => controller?.setProofreadEffort(effort),
+    onLoadPairing: () => controller?.refreshPairingInfo(),
+    onSavePairing: payload => controller?.savePairingConfig(payload),
+    onClearPairing: () => controller?.clearPairingConfig(),
+    onCheckVersions: () => controller?.checkConnections(),
     onAction: kind => controller?.handleAction(kind),
     onListDirectory: directoryPath => transport('vscode', 'POST', '/v1/fs/list', { path: directoryPath || '' }, 15000),
     onChooseDirectory: directoryPath => controller?.chooseDirectory(directoryPath)
@@ -49,7 +59,9 @@
     ui,
     transport,
     storage,
-    openSettings
+    pairing,
+    openSettings,
+    config: globalThis.PTA2.config
   });
 
   controller.init().catch(error => {

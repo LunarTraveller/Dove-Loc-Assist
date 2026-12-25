@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
-const { listDirectory, buildShortcuts } = require('../src/directory-browser');
+const { listDirectory, buildShortcuts, listDrives } = require('../src/directory-browser');
 
 async function fixture(t) {
   const root = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'pta2-browser-'));
@@ -21,7 +21,12 @@ test('root mode returns shortcuts and drives without exposing files', async () =
   assert.deepEqual(listing.entries, []);
   assert.deepEqual(listing.shortcuts, [shortcut]);
   assert.ok(Array.isArray(listing.drives));
-  if (process.platform === 'win32') assert.ok(listing.drives.some(drive => /^[A-Z]:\\$/.test(drive.path)));
+  if (process.platform === 'win32') {
+    assert.ok(listing.drives.some(drive => /^[A-Z]:\\$/.test(drive.path)));
+  } else {
+    assert.deepEqual(listing.drives, [{ name: '/', path: '/' }]);
+    assert.deepEqual(await listDrives(), [{ name: '/', path: '/' }]);
+  }
 });
 
 test('lists only child directories, sorted, with absolute paths and a parent link', async t => {
@@ -43,13 +48,22 @@ test('lists only child directories, sorted, with absolute paths and a parent lin
   assert.equal(listing.truncated, false);
 });
 
-test('reports missing paths and non-directories as browser errors', async t => {
+test('reports missing paths and non-directories as browser errors with HTTP status codes', async t => {
   const root = await fixture(t);
   const file = path.join(root, 'a.txt');
   await fs.promises.writeFile(file, 'x');
-  await assert.rejects(() => listDirectory(path.join(root, 'missing'), { shortcuts: [] }), error => error.code === 'directory_not_found');
-  await assert.rejects(() => listDirectory(file, { shortcuts: [] }), error => error.code === 'not_a_directory');
-  await assert.rejects(() => listDirectory('bad\u0000path', { shortcuts: [] }), error => error.code === 'invalid_directory');
+  await assert.rejects(
+    () => listDirectory(path.join(root, 'missing'), { shortcuts: [] }),
+    error => error.code === 'directory_not_found' && error.status === 404
+  );
+  await assert.rejects(
+    () => listDirectory(file, { shortcuts: [] }),
+    error => error.code === 'not_a_directory' && error.status === 422
+  );
+  await assert.rejects(
+    () => listDirectory('bad\u0000path', { shortcuts: [] }),
+    error => error.code === 'invalid_directory' && error.status === 400
+  );
 });
 
 test('shortcuts include only existing directories and deduplicate by path', async t => {

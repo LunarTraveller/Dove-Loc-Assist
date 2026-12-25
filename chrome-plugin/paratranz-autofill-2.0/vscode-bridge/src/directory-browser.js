@@ -10,7 +10,9 @@ const MAX_ENTRIES = 500;
 function samePath(left, right) {
   const a = path.resolve(left);
   const b = path.resolve(right);
-  return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+  return process.platform === 'win32' || process.platform === 'darwin'
+    ? a.toLowerCase() === b.toLowerCase()
+    : a === b;
 }
 
 function addShortcut(list, label, candidate) {
@@ -67,21 +69,22 @@ async function listDirectory(requestedPath, options = {}) {
     return { path: '', parent: null, entries: [], shortcuts, drives, truncated: false };
   }
   if (typeof requestedPath !== 'string' || requestedPath.length > 4096 || requestedPath.includes('\0')) {
-    throw new ResolverError('invalid_directory', '目录路径无效');
+    throw new ResolverError('invalid_directory', '目录路径无效', {}, 400);
   }
   const resolved = path.resolve(requestedPath);
   let stat;
   try {
     stat = await fs.promises.stat(resolved);
   } catch {
-    throw new ResolverError('directory_not_found', '目录不存在或不可访问');
+    throw new ResolverError('directory_not_found', '目录不存在或不可访问', {}, 404);
   }
-  if (!stat.isDirectory()) throw new ResolverError('not_a_directory', '该路径不是文件夹');
+  if (!stat.isDirectory()) throw new ResolverError('not_a_directory', '该路径不是文件夹', {}, 422);
   let rawEntries;
   try {
     rawEntries = await fs.promises.readdir(resolved, { withFileTypes: true });
   } catch (error) {
-    throw new ResolverError('directory_unreadable', '无法读取该目录：' + (error.code || error.message));
+    const status = error && (error.code === 'EACCES' || error.code === 'EPERM') ? 403 : 500;
+    throw new ResolverError('directory_unreadable', '无法读取该目录：' + (error.code || error.message), {}, status);
   }
   const directories = rawEntries
     .filter(entry => entry.isDirectory() && !entry.name.startsWith('$'))
