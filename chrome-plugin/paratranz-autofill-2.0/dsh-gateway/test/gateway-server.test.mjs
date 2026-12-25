@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict'
 import http from 'node:http'
 import test from 'node:test'
-import { createGatewayServer } from '../gateway-server.js'
+import { createGatewayServer, probeExistingGateway } from '../gateway-server.js'
 import shared from '../../shared/config.json' with { type: 'json' }
+
+const TEST_TOKEN = 'a'.repeat(48)
 
 function request(port, options = {}) {
   return new Promise((resolve, reject) => {
     const headers = {}
-    if (options.token !== false) headers['X-PTA-Token'] = options.token || shared.dshGateway.token
+    if (options.token !== false) headers['X-PTA-Token'] = options.token || TEST_TOKEN
     if (options.origin) headers.Origin = options.origin
+    if (options.protocol !== undefined) headers['X-PTA-Protocol'] = String(options.protocol)
+    if (options.headers) Object.assign(headers, options.headers)
     let payload
     if (options.json !== undefined) {
       payload = Buffer.from(JSON.stringify(options.json))
@@ -54,33 +58,48 @@ test('gateway authenticates API calls and serves the settings page with a strict
   const service = fakeService()
   const gateway = createGatewayServer({
     port: 0,
-    token: shared.dshGateway.token,
+    token: TEST_TOKEN,
     extensionOrigin: shared.chromeExtension.origin,
+    version: '2.1.0',
+    protocolVersion: 2,
+    minProtocolVersion: 2,
+    installMode: 'linked',
+    installWarnings: [],
     service,
   })
   await gateway.start()
   t.after(() => gateway.stop())
-  const port = gateway.server.address().port
+  const port = gateway.port
+  assert.ok(port > 0)
 
   let response = await request(port, { token: false })
   assert.equal(response.status, 403)
   assert.equal(response.body.error, 'unauthorized')
+  assert.equal(response.headers['x-pta-protocol'], '2')
+  assert.equal(response.headers['x-pta-version'], '2.1.0')
+  assert.match(response.headers['access-control-expose-headers'], /X-PTA-Protocol/)
 
-  response = await request(port)
+  response = await request(port, { protocol: 2 })
   assert.equal(response.status, 200)
   assert.equal(response.body.ok, true)
   assert.equal(response.body.service, 'paratranz-autofill-dsh-gateway')
+  assert.equal(response.body.version, '2.1.0')
+  assert.equal(response.body.protocolVersion, 2)
+  assert.equal(response.body.minProtocolVersion, 2)
+  assert.equal(response.body.installMode, 'linked')
+  assert.deepEqual(response.body.installWarnings, [])
+  assert.equal(response.body.platform, process.platform)
   assert.equal(response.body.credentialsConfigured, false)
   assert.equal(response.body.hunyuanModeAvailable, true)
   assert.equal(response.body.hunyuan.running, false)
-  assert.equal(response.body.settingsUrl, `http://127.0.0.1:${port}/settings#token=${shared.dshGateway.token}`)
+  assert.equal(response.body.settingsUrl, `http://127.0.0.1:${port}/settings#token=${TEST_TOKEN}`)
 
   response = await request(port, { path: '/settings', token: false })
   assert.equal(response.status, 200)
   assert.match(response.headers['content-type'], /text\/html/)
   assert.match(response.headers['content-security-policy'], /default-src 'none'/)
   assert.match(response.raw, /appKey/)
-  assert.doesNotMatch(response.raw, new RegExp(shared.dshGateway.token))
+  assert.doesNotMatch(response.raw, new RegExp(TEST_TOKEN))
 
   response = await request(port, { path: '/v1/proofread-options' })
   assert.equal(response.status, 200)
@@ -132,18 +151,34 @@ test('gateway authenticates API calls and serves the settings page with a strict
 test('gateway rejects other origins and wrong methods', async t => {
   const gateway = createGatewayServer({
     port: 0,
-    token: shared.dshGateway.token,
+    token: TEST_TOKEN,
     extensionOrigin: shared.chromeExtension.origin,
     service: fakeService(),
   })
   await gateway.start()
   t.after(() => gateway.stop())
-  const port = gateway.server.address().port
+  const port = gateway.port
   let response = await request(port, { origin: 'https://evil.example' })
   assert.equal(response.status, 403)
   assert.equal(response.body.error, 'origin_not_allowed')
   response = await request(port, { path: '/health', method: 'OPTIONS', token: false, origin: shared.chromeExtension.origin })
   assert.equal(response.status, 204)
+  assert.match(response.headers['access-control-allow-headers'], /X-PTA-Protocol/)
+  // OPTIONS without Origin must not throw or emit undefined header
+  response = await request(port, { path: '/health', method: 'OPTIONS', token: false })
+  assert.equal(response.status, 204)
+  assert.equal(response.headers['access-control-allow-origin'], undefined)
+  response = await request(port, { path: '/health', protocol: 1 })
+  assert.equal(response.status, 426)
+  assert.equal(response.body.error, 'protocol_mismatch')
+  assert.equal(response.body.expectedProtocol, 2)
+  assert.equal(response.body.receivedProtocol, 1)
+  response = await request(port, { path: '/health', protocol: 99 })
+  assert.equal(response.status, 426)
+  assert.equal(response.body.error, 'protocol_mismatch')
+  response = await request(port, { path: '/health', protocol: 'abc' })
+  assert.equal(response.status, 426)
+  assert.equal(response.body.error, 'protocol_mismatch')
   response = await request(port, { path: '/health', method: 'POST', json: {} })
   assert.equal(response.status, 405)
   response = await request(port, { path: '/v1/hunyuan/start', method: 'GET' })
@@ -152,4 +187,30 @@ test('gateway rejects other origins and wrong methods', async t => {
   assert.equal(response.status, 405)
   response = await request(port, { path: '/nope' })
   assert.equal(response.status, 404)
+})
+
+test('probeExistingGateway distinguishes sibling gateway from foreign listener', async t => {
+  const gateway = createGatewayServer({
+    port: 0,
+    token: TEST_TOKEN,
+    extensionOrigin: shared.chromeExtension.origin,
+    version: '2.1.0',
+    service: fakeService(),
+  })
+  await gateway.start()
+  t.after(() => gateway.stop())
+
+  const sibling = await probeExistingGateway({ host: '127.0.0.1', port: gateway.port, token: TEST_TOKEN })
+  assert.equal(sibling.kind, 'sibling_gateway')
+  assert.equal(sibling.version, '2.1.0')
+  assert.equal(sibling.protocolVersion, 2)
+
+  const foreign = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify({ ok: true, service: 'something-else' }))
+  })
+  await new Promise(resolve => foreign.listen(0, '127.0.0.1', resolve))
+  t.after(() => new Promise(resolve => foreign.close(resolve)))
+  const conflict = await probeExistingGateway({ host: '127.0.0.1', port: foreign.address().port, token: TEST_TOKEN })
+  assert.equal(conflict.kind, 'port_conflict')
 })

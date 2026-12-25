@@ -87,6 +87,28 @@
       .action-button { padding: 3px 8px; border: 1px solid rgba(240,217,141,.45); border-radius: 6px;
         background: #453a1e; color: #f7e6a9; font: inherit; cursor: pointer; }
       .action-button:hover { background: #554923; }
+      .pairing-settings { margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(125,145,180,.2); }
+      .pairing-panel { display: grid; gap: 6px; margin-top: 7px; padding: 8px; border: 1px solid #303b4d;
+        border-radius: 8px; background: #13161c; }
+      .pairing-versions { display: grid; gap: 3px; font-size: 11px; color: #b8c6da; }
+      .pairing-kv { display: flex; justify-content: space-between; gap: 8px; }
+      .pairing-k { color: #8795aa; flex: none; }
+      .pairing-v { text-align: right; overflow-wrap: anywhere; }
+      .pairing-v.ok { color: #a7e3c3; }
+      .pairing-v.warn { color: #f0d98d; }
+      .pairing-v.err { color: #f2aaaa; }
+      .pairing-textarea { box-sizing: border-box; width: 100%; min-height: 62px; resize: vertical; padding: 5px 6px;
+        border: 1px solid #40506a; border-radius: 6px; background: #202733; color: #e6e9ef;
+        font: 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; user-select: text; }
+      .pairing-textarea:focus { outline: 2px solid #58a6ff; outline-offset: 1px; }
+      .pairing-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+      .pairing-btn { padding: 3px 8px; border: 1px solid #42516a; border-radius: 6px; background: #242b37;
+        color: #dce4ef; font: inherit; font-size: 11px; cursor: pointer; }
+      .pairing-btn:hover { background: #2d3a4d; border-color: #58a6ff; }
+      .pairing-btn.primary { border-color: #2f8fef; background: #2f8fef; color: #fff; font-weight: 600; }
+      .pairing-btn.primary:hover { background: #43a0f5; }
+      .pairing-msg { font-size: 10.5px; line-height: 1.4; color: #9da9ba; overflow-wrap: anywhere; }
+      .pairing-msg.error { color: #f2aaaa; }
       .status-line { display: flex; align-items: flex-start; gap: 7px; margin-top: 7px; }
       .status-dot { width: 6px; height: 6px; flex: none; margin-top: 5px; border-radius: 50%; background: #64748b; }
       .status { color: #9da9ba; font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -181,6 +203,19 @@
       :host([data-theme="light"]) .warning { border-color: #e6c56e; background: #fff8e1; color: #7a5200; }
       :host([data-theme="light"]) .action-button { border-color: #d8b24e; background: #ffedb8; color: #6f4a00; }
       :host([data-theme="light"]) .action-button:hover { background: #ffe39a; }
+      :host([data-theme="light"]) .pairing-settings { border-top-color: #e1eaf4; }
+      :host([data-theme="light"]) .pairing-panel { border-color: #d7e2ef; background: #f8fbff; }
+      :host([data-theme="light"]) .pairing-versions { color: #334155; }
+      :host([data-theme="light"]) .pairing-k { color: #64748b; }
+      :host([data-theme="light"]) .pairing-v.ok { color: #166534; }
+      :host([data-theme="light"]) .pairing-v.warn { color: #a16207; }
+      :host([data-theme="light"]) .pairing-v.err { color: #b91c1c; }
+      :host([data-theme="light"]) .pairing-textarea { border-color: #cbd5e1; background: #ffffff; color: #0f172a; }
+      :host([data-theme="light"]) .pairing-btn { border-color: #cbd5e1; background: #f8fbff; color: #334155; }
+      :host([data-theme="light"]) .pairing-btn:hover { background: #eaf3ff; border-color: #1677ff; }
+      :host([data-theme="light"]) .pairing-btn.primary { border-color: #1677ff; background: #1677ff; color: #ffffff; }
+      :host([data-theme="light"]) .pairing-msg { color: #475569; }
+      :host([data-theme="light"]) .pairing-msg.error { color: #b91c1c; }
       :host([data-theme="light"]) .status { color: #66758b; }
       :host([data-theme="light"]) .panel[data-state="success"] .status { color: #166534; }
       :host([data-theme="light"]) .panel[data-state="checking"] .status { color: #a16207; }
@@ -274,7 +309,8 @@
     const row = element('div', 'row');
     const brandDot = element('span', 'brand-dot');
     const title = element('span', 'title', 'ParaTranz自动装弹机');
-    const version = element('span', 'version', '2.0');
+    const clientVersion = (root.PTA2 && root.PTA2.config && root.PTA2.config.version) || '2.1.0';
+    const version = element('span', 'version', clientVersion);
     const themeToggle = element('button', 'theme-toggle', '浅色');
     themeToggle.type = 'button';
     themeToggle.addEventListener('click', () => callbacks.onToggleTheme?.());
@@ -377,7 +413,34 @@
     statusText.setAttribute('role', 'status');
     statusText.setAttribute('aria-live', 'polite');
     statusLine.appendChild(statusText);
-    panel.append(row, chooser, activeRow, options, warning, statusLine);
+
+    const pairingSettings = element('div', 'pairing-settings');
+    const pairingToggle = element('button', 'proofread-toggle');
+    pairingToggle.type = 'button';
+    pairingToggle.setAttribute('aria-expanded', 'false');
+    pairingToggle.title = '展开版本信息与本机配对令牌配置';
+    const pairingToggleLabel = element('span', 'proofread-toggle-label', '连接配对 / 版本');
+    const pairingSummary = element('span', 'proofread-summary', `v${clientVersion}`);
+    const pairingChevron = element('span', 'proofread-chevron', '▸');
+    pairingToggle.append(pairingToggleLabel, pairingSummary, pairingChevron);
+    const pairingPanel = element('div', 'pairing-panel');
+    pairingPanel.hidden = true;
+    const pairingVersions = element('div', 'pairing-versions');
+    const pairingTextarea = element('textarea', 'pairing-textarea');
+    pairingTextarea.spellcheck = false;
+    pairingTextarea.placeholder = '粘贴 local-config.json 或 {"vscodeToken":"...","dshToken":"..."}';
+    pairingTextarea.setAttribute('aria-label', '本机配对配置 JSON');
+    const pairingActions = element('div', 'pairing-actions');
+    const pairingSaveBtn = element('button', 'pairing-btn primary', '保存配对');
+    const pairingCheckBtn = element('button', 'pairing-btn', '检测连接');
+    const pairingClearBtn = element('button', 'pairing-btn', '清除覆盖');
+    for (const btn of [pairingSaveBtn, pairingCheckBtn, pairingClearBtn]) btn.type = 'button';
+    pairingActions.append(pairingSaveBtn, pairingCheckBtn, pairingClearBtn);
+    const pairingMsg = element('div', 'pairing-msg', '');
+    pairingPanel.append(pairingVersions, pairingTextarea, pairingActions, pairingMsg);
+    pairingSettings.append(pairingToggle, pairingPanel);
+
+    panel.append(row, chooser, activeRow, options, warning, statusLine, pairingSettings);
     const directoryBackdrop = element('div', 'directory-backdrop');
     directoryBackdrop.hidden = true;
     const directoryDialog = element('section', 'directory-dialog');
@@ -395,7 +458,7 @@
     const directoryPathInput = element('input', 'directory-path-input');
     directoryPathInput.type = 'text';
     directoryPathInput.spellcheck = false;
-    directoryPathInput.placeholder = '绝对路径，例如 E:\\群星汉化\\…';
+    directoryPathInput.placeholder = '输入本地译文根目录的绝对路径…';
     directoryPathInput.setAttribute('aria-label', '当前目录路径');
     const directoryGo = element('button', 'directory-button', '转到');
     directoryGo.type = 'button';
@@ -406,7 +469,7 @@
     const directoryRefresh = element('button', 'directory-button', '刷新');
     for (const button of [directoryUp, directoryHome, directoryRefresh]) button.type = 'button';
     directoryNav.append(directoryUp, directoryHome, directoryRefresh);
-    const directoryQuickLabel = element('div', 'directory-hint-label', '快捷位置与磁盘');
+    const directoryQuickLabel = element('div', 'directory-hint-label', '快捷位置与目录');
     const directoryQuick = element('div', 'directory-quick');
     const directoryList = element('div', 'directory-list');
     directoryList.setAttribute('role', 'list');
@@ -457,10 +520,13 @@
 
     let state = {
       enabled: false, mode: null, autoSave: false, skipProofread: false, theme: 'dark',
-      proofreadTarget: null, proofreadOptions: null, proofreadCatalogStatus: 'idle'
+      proofreadTarget: null, proofreadOptions: null, proofreadCatalogStatus: 'idle',
+      bridgeStatus: null, gatewayStatus: null, pairingInfo: null, pairingStatus: 'idle', pairingMessage: '',
+      clientVersion, protocolVersion: (root.PTA2 && root.PTA2.config && root.PTA2.config.protocolVersion) || 2
     };
     host.setAttribute('data-theme', 'dark');
     let proofreadOpen = false;
+    let pairingOpen = false;
     let browserOpen = false;
     let browserBusy = false;
     let browserRequest = 0;
@@ -480,14 +546,104 @@
       if (proofreadOpen) callbacks.onLoadProofreadOptions?.();
     });
 
+    function setPairingExpanded(expanded) {
+      pairingOpen = Boolean(expanded);
+      pairingToggle.setAttribute('aria-expanded', pairingOpen ? 'true' : 'false');
+      pairingPanel.hidden = !pairingOpen;
+      if (pairingOpen) callbacks.onLoadPairing?.();
+    }
+
+    function openPairingPanel() {
+      setPairingExpanded(true);
+      try { pairingTextarea.focus(); } catch {}
+    }
+
+    pairingToggle.addEventListener('click', () => setPairingExpanded(!pairingOpen));
+    pairingSaveBtn.addEventListener('click', () => {
+      void callbacks.onSavePairing?.(pairingTextarea.value);
+    });
+    pairingCheckBtn.addEventListener('click', () => {
+      void callbacks.onCheckVersions?.();
+    });
+    pairingClearBtn.addEventListener('click', () => {
+      void callbacks.onClearPairing?.();
+    });
+
+    function formatServiceVersion(status, expectedProtocol) {
+      if (!status) return { text: '未检测', cls: '' };
+      if (!status.ok) {
+        if (status.error === 'token_not_configured') return { text: '未配对', cls: 'warn' };
+        if (status.error === 'unauthorized') return { text: '鉴权失败', cls: 'err' };
+        if (status.error === 'protocol_mismatch') return { text: '协议不匹配', cls: 'err' };
+        return { text: '未连接', cls: 'warn' };
+      }
+      const ver = status.version || '未知';
+      const proto = status.protocolVersion;
+      if (proto !== expectedProtocol) {
+        return { text: `${ver}（协议 ${proto === undefined ? '旧版' : 'v' + proto}）`, cls: 'err' };
+      }
+      return { text: `${ver}（协议 v${proto}）`, cls: 'ok' };
+    }
+
+    function formatSourceLabel(info) {
+      if (!info || !info.configured) return '未配置';
+      if (info.source === 'storage') return '已配对（面板）';
+      if (info.source === 'file') return '已配对（本地文件）';
+      return '已配对';
+    }
+
+    function renderPairingSettings() {
+      const expectedProto = state.protocolVersion || 2;
+      const extVer = state.clientVersion || clientVersion;
+      const bridgeFmt = formatServiceVersion(state.bridgeStatus, expectedProto);
+      const gatewayFmt = formatServiceVersion(state.gatewayStatus, expectedProto);
+      const info = state.pairingInfo;
+      const dataStatus = state.gatewayStatus && state.gatewayStatus.dataStatus;
+      const dataVersion = state.gatewayStatus && state.gatewayStatus.dataVersion;
+      const dataText = !state.gatewayStatus || !state.gatewayStatus.ok
+        ? '未获取'
+        : `${dataVersion || '无清单'}${dataStatus ? ` (${dataStatus})` : ''}`;
+      const dataCls = !state.gatewayStatus || !state.gatewayStatus.ok
+        ? ''
+        : (dataStatus === 'ready' ? 'ok' : (dataStatus === 'missing_config' ? 'warn' : 'err'));
+
+      const unconfigured = info && (!info.vscode?.configured || !info.dsh?.configured);
+      const mismatch = bridgeFmt.cls === 'err' || gatewayFmt.cls === 'err';
+      if (mismatch) pairingSummary.textContent = '版本/鉴权异常';
+      else if (unconfigured) pairingSummary.textContent = '待配对';
+      else if (dataVersion) pairingSummary.textContent = `v${extVer} · 资料 ${dataVersion}`;
+      else pairingSummary.textContent = `v${extVer}`;
+
+      const rows = [
+        ['Chrome 扩展', `${extVer}（协议 v${expectedProto}）`, 'ok'],
+        ['VS Code 桥接', bridgeFmt.text, bridgeFmt.cls],
+        ['DSH 网关', gatewayFmt.text, gatewayFmt.cls],
+        ['资料版本', dataText, dataCls],
+        ['VS Code 配对', formatSourceLabel(info && info.vscode), info && info.vscode?.configured ? 'ok' : 'warn'],
+        ['DSH 配对', formatSourceLabel(info && info.dsh), info && info.dsh?.configured ? 'ok' : 'warn']
+      ];
+      pairingVersions.replaceChildren(...rows.map(([k, v, cls]) => {
+        const line = element('div', 'pairing-kv');
+        line.append(element('span', 'pairing-k', k), element('span', cls ? `pairing-v ${cls}` : 'pairing-v', v));
+        return line;
+      }));
+      pairingMsg.textContent = state.pairingMessage || '';
+      pairingMsg.className = 'pairing-msg' + (state.pairingStatus === 'error' ? ' error' : '');
+      if (state.pairingInfo && state.pairingStatus === 'ready' && state.pairingMessage && state.pairingMessage.startsWith('已保存')) {
+        pairingTextarea.value = '';
+      }
+    }
+
     function browserErrorMessage(result) {
       if (!result || !result.ok) {
         const code = result && result.error;
-        if (!result || ['unreachable', 'timeout', 'channel_error', 'bad_response'].includes(code)) {
+        if (!result || ['unreachable', 'timeout', 'channel_error', 'bridge_unreachable', 'bad_response'].includes(code)) {
           return '无法连接 VS Code 桥接。请确认 VS Code 正在运行并已启用 ParaTranz自动装弹机 2.0 桥接扩展。';
         }
+        if (code === 'token_not_configured') return '本机配对令牌尚未配置，请先运行 pta-cli setup 或在“连接配对 / 版本”中粘贴配对配置。';
+        if (code === 'protocol_mismatch') return (result && result.message) || 'VS Code 桥接协议版本不匹配，请统一更新扩展与 VSIX。';
         if (code === 'workspace_untrusted') return 'VS Code 当前工作区尚未受信任。请先在 VS Code 中信任工作区，再回来重试。';
-        if (code === 'unauthorized') return 'VS Code 桥接鉴权失败，请重新安装配套的 2.0 扩展。';
+        if (code === 'unauthorized') return 'VS Code 桥接鉴权失败，请检查本机配对令牌是否一致。';
         return (result && result.message) || `目录操作失败（${code || '未知错误'}）`;
       }
       return '';
@@ -779,6 +935,7 @@
       autoCheckbox.checked = Boolean(state.autoSave);
       skipCheckbox.checked = Boolean(state.skipProofread);
       renderProofreadSettings();
+      renderPairingSettings();
       if (state.mode !== 'document' && browserOpen) closeDirectoryBrowser();
     }
 
@@ -808,7 +965,7 @@
       }
     }
 
-    return { host, panel, setSession, setStatus, setWarning, openDirectoryBrowser, closeDirectoryBrowser, confirmAction };
+    return { host, panel, setSession, setStatus, setWarning, openDirectoryBrowser, closeDirectoryBrowser, openPairingPanel, confirmAction };
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { createPanel };

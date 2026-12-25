@@ -382,7 +382,7 @@ export async function openYoudaoAppSession(options = {}) {
     response = await fetchWithTimeout(fetchImpl, endpoint, connectTimeoutMs, signal)
   } catch (error) {
     if (signal?.aborted) throw cancelled()
-    throw appError('unreachable', '无法连接有道翻译软件的本机调试接口。请确认已启动有道翻译并打开主窗口，且版本仍提供 127.0.0.1:65123 调试端口。', 503)
+    throw appError('unreachable', `无法连接有道翻译软件的本机调试接口（${endpoint}）。请确认已启动有道翻译并打开主窗口，且版本仍提供该调试端口。`, 503)
   }
   if (!response.ok) {
     throw appError('unreachable', `有道翻译软件的本机调试接口返回 HTTP ${response.status}，请检查软件状态。`, 503)

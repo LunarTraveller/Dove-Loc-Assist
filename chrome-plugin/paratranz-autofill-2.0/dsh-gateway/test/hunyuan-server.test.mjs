@@ -31,9 +31,11 @@ test('status and plugin probes never start the model', async t => {
   let spawned = 0
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     spawnImpl: () => { spawned += 1; return fakeChild() },
     probeImpl: async () => ({ reachable: false, ready: false }),
+    isListeningImpl: async () => false,
   })
   const status = await server.status()
   assert.equal(status.available, true)
@@ -49,9 +51,11 @@ test('streams an already-running workspace model without spawning a duplicate an
   let stopped = 0
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     spawnImpl: () => { spawned += 1; return fakeChild() },
     probeImpl: async () => running ? { reachable: true, ready: true, models: ['Hy-MT3-Q5'] } : { reachable: false, ready: false },
+    isListeningImpl: async () => running,
     stopImpl: async () => { stopped += 1; running = false },
     delay: async () => {},
   })
@@ -78,6 +82,7 @@ test('stop always runs the guarded script even when HTTP probing is unreliable a
   let stopCalls = 0
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     // Simulates a hung/busy listener: /health times out, but TCP still accepts.
     probeImpl: async () => ({ reachable: false, ready: false }),
@@ -98,6 +103,7 @@ test('stop refuses to report success if the guarded script fails or the TCP list
   let clock = 0
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     stopTimeoutMs: 20,
     probeImpl: async () => ({ reachable: false, ready: false }),
@@ -119,6 +125,7 @@ test('ensureStarted spawns the workspace PowerShell script, waits for readiness 
   const child = fakeChild()
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     pollIntervalMs: 1,
     spawnImpl: (command, args, options) => {
@@ -127,6 +134,7 @@ test('ensureStarted spawns the workspace PowerShell script, waits for readiness 
       return child
     },
     probeImpl: async () => running ? { reachable: true, ready: true, models: ['Hy-MT3-Q5'] } : { reachable: false, ready: false },
+    isListeningImpl: async () => running,
     stopImpl: async () => { stopCalls += 1; running = false },
     delay: async () => { await Promise.resolve() },
   })
@@ -150,9 +158,11 @@ test('a port occupied by another model fails as a conflict and never spawns or k
   let stopped = 0
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     spawnImpl: () => { spawned += 1; return fakeChild() },
     probeImpl: async () => ({ reachable: true, ready: false, models: ['SomeOtherModel'] }),
+    isListeningImpl: async () => true,
     stopImpl: async () => { stopped += 1 },
   })
   await assert.rejects(() => server.ensureStarted(), error => error.code === 'hunyuan_port_conflict')
@@ -166,9 +176,11 @@ test('early process exit is a clear start failure and does not leave the child r
   child.exitCode = 1
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     spawnImpl: () => child,
     probeImpl: async () => ({ reachable: false, ready: false }),
+    isListeningImpl: async () => false,
     stopImpl: async () => {},
     delay: async () => {},
   })
@@ -191,6 +203,7 @@ test('dispose queues behind an in-flight start and stops the instance it owns', 
   let firstDelay = true
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     spawnImpl: () => {
       running = true
@@ -225,6 +238,7 @@ test('dispose before a queued start begins prevents that unload-race spawn', asy
   let spawned = 0
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     spawnImpl: () => { spawned += 1; return fakeChild() },
     probeImpl: async () => ({ reachable: false, ready: false }),
@@ -243,8 +257,10 @@ test('stop reports failure instead of claiming VRAM was released', async t => {
   const root = workspaceFixture(t)
   const server = new HunyuanServer({
     hunyuanDir: root,
+    platform: 'win32',
     logFile: '',
     probeImpl: async () => ({ reachable: true, ready: true, models: ['Hy-MT3-Q5'] }),
+    isListeningImpl: async () => true,
     stopImpl: async () => { throw new Error('拒绝停止未知进程') },
     delay: async () => {},
   })
@@ -262,8 +278,36 @@ test('probe requires both healthy status and the exact Hy-MT3-Q5 model alias', a
     if (url.endsWith('/health')) return new Response(JSON.stringify({ status: 'ok' }), { status: 200 })
     return new Response(JSON.stringify({ data: ids.map(id => ({ id })) }), { status: 200 })
   }
-  const server = new HunyuanServer({ hunyuanDir: root, logFile: '', fetchImpl })
+  const server = new HunyuanServer({ hunyuanDir: root, platform: 'win32', logFile: '', fetchImpl })
   assert.equal((await server.probe()).ready, true)
   ids = ['Another-Model']
   assert.deepEqual(await server.probe(), { reachable: true, ready: false, models: ['Another-Model'] })
+})
+
+test('non-Windows platforms cleanly report Hunyuan unavailable without spawning powershell.exe', async t => {
+  const root = workspaceFixture(t)
+  let spawned = 0
+  let stopped = 0
+  const server = new HunyuanServer({
+    hunyuanDir: root,
+    platform: 'darwin',
+    logFile: '',
+    spawnImpl: () => { spawned += 1; return fakeChild() },
+    stopImpl: async () => { stopped += 1 },
+    probeImpl: async () => ({ reachable: false, ready: false }),
+    isListeningImpl: async () => false,
+  })
+  const status = await server.status()
+  assert.equal(status.available, false)
+  assert.equal(status.unavailableReason, 'platform_not_supported')
+  await assert.rejects(
+    () => server.ensureStarted(),
+    error => error.code === 'hunyuan_unavailable' && error.details?.reason === 'platform_not_supported',
+  )
+  await assert.rejects(
+    () => server.stop(),
+    error => error.code === 'hunyuan_stop_failed' && error.details?.reason === 'platform_not_supported',
+  )
+  assert.equal(spawned, 0)
+  assert.equal(stopped, 0)
 })

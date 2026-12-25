@@ -1,0 +1,22 @@
+{
+  "productName": "ParaTranz-autofill-2.0",
+  "version": "2.1.0",
+  "protocolVersion": 2,
+  "minProtocolVersion": 2,
+  "minDataVersion": "1.0.0",
+  "requiredDshEngine": "^0.3.0-rc.4",
+  "vscodeBridge": {
+    "host": "127.0.0.1",
+    "port": 17654,
+    "token": ""
+  },
+  "dshGateway": {
+    "host": "127.0.0.1",
+    "port": 17655,
+    "token": ""
+  },
+  "chromeExtension": {
+    "id": "glbnhgjiiobfbgahpcfenalidjlcaafe",
+    "origin": "chrome-extension://glbnhgjiiobfbgahpcfenalidjlcaafe"
+  }
+}

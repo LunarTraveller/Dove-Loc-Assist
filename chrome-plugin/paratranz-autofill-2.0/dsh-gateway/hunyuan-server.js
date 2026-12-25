@@ -55,6 +55,11 @@ export class HunyuanServer {
     this.starting = false
     this.queue = Promise.resolve()
     this.now = options.now || Date.now
+    this.platform = options.platform || process.platform
+  }
+
+  isPlatformSupported() {
+    return this.platform === 'win32'
   }
 
   enqueue(task) {
@@ -64,6 +69,7 @@ export class HunyuanServer {
   }
 
   filesAvailable() {
+    if (!this.isPlatformSupported()) return false
     return [this.startScript, this.stopScript, this.runtimeExe, this.modelFile].every(file => fs.existsSync(file))
   }
 
@@ -135,7 +141,7 @@ export class HunyuanServer {
   }
 
   terminateOwnedChild(child) {
-    if (Number.isInteger(child?.pid) && process.platform === 'win32') {
+    if (Number.isInteger(child?.pid) && this.platform === 'win32') {
       return new Promise(resolve => {
         execFile('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }, () => resolve())
       })
@@ -152,6 +158,7 @@ export class HunyuanServer {
       owned: this.owned,
       model: this.model,
       baseUrl: this.baseUrl,
+      ...(this.isPlatformSupported() ? {} : { unavailableReason: 'platform_not_supported' }),
       ...(extra.stopped === undefined ? {} : { stopped: extra.stopped }),
     }
   }
@@ -179,6 +186,14 @@ export class HunyuanServer {
   }
 
   async ensureStartedUnsafe() {
+    if (!this.isPlatformSupported()) {
+      throw new GatewayError(
+        'hunyuan_unavailable',
+        `当前平台（${this.platform}）不支持启动本机混元（MT3）PowerShell 脚本，请在 Windows 上使用。`,
+        503,
+        { reason: 'platform_not_supported', platform: this.platform },
+      )
+    }
     let probe = await this.safeProbe()
     if (probe.ready) {
       // An already-running workspace server is used only after explicit user
@@ -285,6 +300,14 @@ export class HunyuanServer {
   }
 
   async stopUnsafe() {
+    if (!this.isPlatformSupported()) {
+      throw new GatewayError(
+        'hunyuan_stop_failed',
+        `当前平台（${this.platform}）不支持调用本机混元（MT3）停止脚本。`,
+        503,
+        { reason: 'platform_not_supported', platform: this.platform },
+      )
+    }
     let probe = await this.safeProbe()
     if (!fs.existsSync(this.stopScript)) {
       throw new GatewayError('hunyuan_stop_failed', '找不到本机混元的停止脚本，未能确认模型已停止。', 503)

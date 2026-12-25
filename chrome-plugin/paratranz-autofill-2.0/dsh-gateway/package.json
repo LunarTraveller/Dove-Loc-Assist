@@ -1,6 +1,7 @@
 {
   "name": "@local/paratranz-autofill-gateway",
-  "version": "2.0.0",
+  "version": "2.1.0",
+  "license": "LicenseRef-MITNC-1.0",
   "private": true,
   "description": "ParaTranz-autofill-2.0 的 DSH 本地校对网关：有道初译、DSH 校对与凭据设置。",
   "type": "module",
@@ -11,6 +12,8 @@
   },
   "files": [
     "index.js",
+    "defaults.json",
+    "local-config.js",
     "gateway-server.js",
     "translation-service.js",
     "hunyuan-prompt.js",

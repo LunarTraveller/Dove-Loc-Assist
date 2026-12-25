@@ -6,6 +6,12 @@ import { validateCandidate } from './validation.js'
 
 const ACTIVE = new Set(['queued', 'drafting', 'proofreading', 'validating'])
 const TERMINAL = new Set(['completed', 'failed', 'cancelled'])
+const DATA_ERROR_CODES = new Set([
+  'data_not_configured',
+  'data_path_invalid',
+  'data_rules_missing',
+  'data_version_too_old',
+])
 
 function requireString(value, field, { required = false, max = 5000 } = {}) {
   if (value === undefined || value === null) {
@@ -75,6 +81,9 @@ export class TranslationService {
     const hunyuan = this.hunyuanServer
       ? await this.hunyuanServer.status()
       : { available: false, running: false, starting: false, owned: false }
+    const dataInfo = typeof this.referenceLibrary?.inspectDataRepo === 'function'
+      ? this.referenceLibrary.inspectDataRepo()
+      : null
     return {
       credentialsConfigured: configured,
       appModeAvailable: Boolean(this.appTranslator),
@@ -82,6 +91,19 @@ export class TranslationService {
       hunyuan,
       model: this.modelView(),
       skipProofreadDefault: false,
+      platform: process.platform,
+      ...(dataInfo ? {
+        dataStatus: dataInfo.dataStatus,
+        dataVersion: dataInfo.dataVersion,
+        minDataVersion: dataInfo.minDataVersion,
+        dataUpdatedAt: dataInfo.dataUpdatedAt,
+        dataCommit: dataInfo.dataCommit,
+        dataRepoConfigured: dataInfo.dataRepoConfigured,
+        dataRepoName: dataInfo.dataRepoName,
+        dataFiles: dataInfo.dataFiles,
+        dataWarnings: dataInfo.dataWarnings,
+        dataSync: dataInfo.dataSync,
+      } : {}),
     }
   }
 
@@ -240,6 +262,10 @@ export class TranslationService {
     }
     try {
       const isHunyuan = job.provider === 'hunyuan'
+      let dataInspection = null
+      if (!job.skipProofread && typeof this.referenceLibrary?.assertReady === 'function') {
+        dataInspection = this.referenceLibrary.assertReady()
+      }
       setStage('drafting', isHunyuan ? 'hunyuan_draft' : 'youdao_draft')
       let draft
       if (isHunyuan) {
@@ -255,6 +281,7 @@ export class TranslationService {
             project: job.project,
           })
         } catch (error) {
+          if (error instanceof GatewayError && DATA_ERROR_CODES.has(error.code)) throw error
           throw new GatewayError('hunyuan_prepare_failed', 'DSH 未能准备本机混元的规范、术语和参考，未调用混元。' +
             (error?.message ? `（${error.message}）` : ''), 503)
         }
@@ -370,6 +397,8 @@ export class TranslationService {
           draftProvider: job.provider,
           draftWarnings,
           ...(job.provider === 'hunyuan' ? {} : { youdaoWarnings: draftWarnings }),
+          ...(dataInspection && dataInspection.dataWarnings.length > 0 ? { dataWarnings: dataInspection.dataWarnings } : {}),
+          ...(dataInspection?.dataVersion ? { dataVersion: dataInspection.dataVersion } : {}),
           model: proof.model || null,
           protectedCount: validation.protectedCount,
         }

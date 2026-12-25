@@ -1,72 +1,108 @@
-# ParaTranz-autofill-2.0
+# ParaTranz-autofill-2.0（ParaTranz自动装弹机）
 
-界面显示名：**ParaTranz自动装弹机**。工程名、包名、扩展 ID 和回环接口仍保持 `ParaTranz-autofill-2.0` 不变。
+界面显示名：**ParaTranz自动装弹机**。工程名、包名、扩展 ID 和回环接口保持 `ParaTranz-autofill-2.0` 不变。当前版本：**`2.1.0`（协议 `v2`）**。
 
-这是 [重构方案](重构方案.md) 对应的独立实现。旧版 `chrome-plugin/paratranz-autofill/` 保持不动；本目录包含 Chrome 扩展、VS Code 桥接和 DSH 校对网关三个组件。
+本目录包含三个协同组件与一套统一运维 CLI：
 
-## 已实现的能力
+- **Chrome 扩展**（`chrome-extension/`）：右下角 Shadow DOM 面板，支持 API／APP／文档／小模型四模式、图形目录选择器、浅色／深色主题切换、校对模型与思考强度选择、以及“连接配对 / 版本”诊断面板。
+- **VS Code 桥接**（`vscode-bridge/`）：监听 `127.0.0.1:17654`，按 `_english.yml` → `_simp_chinese.yml` 映射查找并打开本地译文，读取实时缓冲区（不写文件），支持多窗口待命接管。
+- **DSH 校对网关**（`dsh-gateway/`）：插件包 `@local/paratranz-autofill-gateway`，监听 `127.0.0.1:17655`，统一提供有道 API 初译、有道桌面软件 APP 取稿、本机混元（MT3）初译、DSH 模型校对与 `/settings` 凭据设置页。
+- **统一运维 CLI**（`scripts/pta-cli.mjs`）：零依赖跨平台脚本，覆盖本机配置初始化与令牌生成、DSH 网关链接注册/修复、统一更新、健康诊断、配对导出和开源白名单导出扫描。
 
-- **Chrome 扩展**：保留右下角 Shadow DOM 面板，启动后要求选择 API／APP／文档／小模型模式。点击小模型模式会先弹出应用内确认框，说明将启动或使用本机混元（MT3）并处理当前词条；取消不启动、不切模式，确认后本次模式内的后续词条自动处理。小模型模式下点击“切换模式”会再确认一次；用户明确确认后取消任务、停止混元并等待网关确认端口关闭，再回到模式选择页。刷新页面不会继承旧确认，而是清理上次小模型会话并重新要求选择。模式与确认按浏览器标签隔离；关闭小模型标签时，只有它已是最后一个使用中的小模型标签才停止模型，不会中断另一个标签。模式选择页底部有“模型与思考强度”展开式开关，默认选中 DeepSeek-V4.1-Flash 与 low；展开后可从 DSH 当前 DeepSeek Account 模型目录改选模型和该模型支持的思考强度（当前目录包含 DeepSeek-V4.1-Flash、DeepSeek-V4-Pro）。它只影响本插件后续的 DSH 校对，不改 DSH 交互默认模型；API／APP 跳过校对时不调用模型，小模型模式不允许跳过校对。选择保存在浏览器本地。面板默认深色，标题栏的“浅色／深色”按钮可切换到近似 ParaTranz 白天模式的白底、浅蓝边界、蓝色突出色调；选择保存在浏览器本地，刷新页面后沿用。有自动填入开关、跳过校对小复选框（仅 API／APP 显示）、自动保存小复选框、黄色警告区和分阶段状态。文档模式的“选择译文目录”打开 **Chrome 内的图形目录选择器**：可点快捷位置／磁盘、逐层点击文件夹、上一级或直接输入路径，确认后由 VS Code 桥接校验并保存根目录，不需要切到 VS Code 原生对话框。
-- **文档模式**：按网页“文件”的 `_english.yml` → `_simp_chinese.yml` 规则在 VS Code 指定目录内递归查找，打开目标文件并读取其实时缓冲区。支持同名候选后缀消歧、歧义报告、重复键拒绝、空译文拒绝和工作区未受信任提示。
-- **API 模式**：经 DSH 统一网关调用有道初译，默认逐条校对**使用 DeepSeek-V4.1-Flash、思考强度 low**（DSH 路由 `deepseek-account / deepseek-flash`，不跟随 DSH 的交互默认模型）；可在模式选择页底部自行改选模型与强度，校对失败不填入初稿。用户主动勾选“跳过校对”后才可只填有道初稿，醒目标注“未校对”，并永久禁止自动保存。
-- **APP 模式**：初始稿改由本机运行的有道翻译软件生成，其余流程与 API 模式一致：Chrome 从 ParaTranz 读取原文 → DSH 网关经本机调试接口写入有道翻译软件原文框 → 等待本次新请求完成并读取译文 → DSH 校对与保护片段校验 → 填入网页。不要求有道智云 API 凭据，但与 API 模式一样必须经过 DSH 网关；只有用户显式跳过校对时才可填入未校对的软件初稿。网页填入成功后，**有道翻译软件中的原文和译文保留不变**，方便继续查看。下一个网页词条启动 APP 任务时，网关先清空软件原文框一次，再写入新的原文；如果无法确认清空，则不写入新原文并报错。
-- **凭据设置页**：缺凭据时显示黄色提示和“填写有道凭据”链接，打开 DSH 网关的本机专用页面，表单直接写入 `youdao-draft/default`，没有额外的明文填写文件。
-- **自动保存**：默认关闭，只针对 ParaTranz 网页的“保存”按钮；只在经 DSH 校对、无警告／不确定项、用户未改写、页面对应按钮仍可用时点击一次。只有观察页面保存提示才报告成功；失败、无提示或状态变化均停止并请用户手动检查。
-- **保护片段**：有道与混元初稿阶段先保护再还原；最终网关以原文为准校验 `§`、`$...$`、`£...£`、`[...]`、反斜杠转义和换行的数量与完整结构，失败不返回候选。
-- **小模型模式（混元 MT3）**：网页原文 → DSH 网关按当前词条准备规范执行卡、相关已确认术语、安全的可选基础术语和少量相近人工译文 → 遮蔽保护片段 → 本机混元（MT3，`Hy-MT3-Q5`）初稿 → 还原/结构校验 → DSH 校对 → 最终校验 → 填入网页空译文框。Chrome 不直连混元，仍统一经 DSH 网关。提示包由网关确定性组装，不再调用一个 DSH 模型来编提示词；也不会把当前词条自己的参考译文或同键人工译文交给混元。
-- **混元模型生命周期**：DSH 网关自带 `POST /v1/hunyuan/start`、`POST /v1/hunyuan/stop` 和健康状态。只在用户确认后加载模型；已有健康实例时复用，不重复启动；端口被其他服务/模型占用时拒绝，不结束未知进程。切换模式或刷新清理时调用停止并等待端口关闭；停止失败会明确警告“显存可能尚未释放”，不会虚报成功。模型就绪后在模式内保持加载，后续词条不再逐条确认；页面刷新或重新进入小模型模式需要再次确认。
+## 运行要求
 
-## 目录
+- **DSH 版本（书面强制要求）**：`^0.3.0-rc.4`（写入 `shared/config.json` 与 `dsh-gateway/package.json`，不再维护旧版本兼容分支）。
+- **VS Code**：`^1.80.0`。
+- **Node.js**：用于运行测试与 `scripts/pta-cli.mjs`（可使用系统 Node，或 DSH 自带运行时 Node）。
+- **Python 3**：仅用于运行 `build-vsix.py` 和 `scripts/build-chrome-zip.py` 构建安装包。
+- **Chrome / Chromium**：加载 `chrome-extension/` 未打包扩展（固定公钥确保扩展 ID 恒为 `glbnhgjiiobfbgahpcfenalidjlcaafe`）。
+
+## 跨平台能力矩阵
+
+| 能力 | Windows | macOS / Linux | 说明 |
+| --- | --- | --- | --- |
+| 文档模式（VS Code 桥接） | 已支持 | 代码已适配 | 需在新平台完成一次端到端实测 |
+| API 模式（有道智云 + DSH） | 已支持 | 跨平台 | 依赖 DSH 中已配置 `youdao-draft/default` |
+| APP 模式（有道桌面软件） | 已支持（11.3.16.0） | 暂未验证 | 依赖 Windows 桌面客户端本机调试入口 `127.0.0.1:65123` |
+| 小模型模式（本机混元 MT3） | 已支持（独立部署 `混元/`） | 不支持 | 网关在非 Windows 平台优雅报告不可用 |
+| `pta-cli.mjs` 初始化/链接/更新/诊断 | 支持 | 支持 | 零依赖 Node ESM |
+
+## 架构与配置（无仓库静态令牌）
+
+仓库内 `shared/config.json` 与 `chrome-extension/src/config.js` **不包含静态令牌**，令牌在每台设备初始化时随机生成：
+
+- **本机运行时配置**：`~/.paratranz-autofill-2.0/local-config.json`（POSIX 权限 `0700`/`0600`，可用环境变量 `PTA_LOCAL_CONFIG` 覆盖）。包含双端独立 48 位十六进制令牌、`dataRepoPath`、`hunyuanDir` 和 `dataSync` 拉取记录。
+- **Chrome 本机配对文件**：`chrome-extension/src/config.local.js`（已加入 `.gitignore`，由 `pta-cli.mjs setup` 自动生成），也可在面板“连接配对 / 版本”中直接粘贴 `node scripts/pta-cli.mjs pairing --json` 的输出。
+- **协议握手**：三端通过 `X-PTA-Protocol: 2` 与 `X-PTA-Client-Version: 2.1.0` 对齐；协议不兼容时服务端返回 HTTP `426 protocol_mismatch`。
 
 ```text
 paratranz-autofill-2.0/
-├─ 重构方案.md
-├─ shared/config.json           # 回环端口、本机鉴权令牌、Chrome 扩展来源
-├─ chrome-extension/            # 直接加载的未打包 Chrome 扩展
-├─ vscode-bridge/               # VS Code 2.0 扩展源码和测试
-├─ dsh-gateway/                 # @local/paratranz-autofill-gateway DSH 插件
-├─ build-vsix.py                # 构建 dist/paratranz-autofill-bridge-2.0.0.vsix
-├─ scripts/build-chrome-zip.py  # 构建 Chrome 目录压缩包
-├─ scripts/run-tests.mjs        # 一次运行全部测试
-└─ dist/                        # 构建产物
+├─ shared/config.json           # 版本、协议号、端口、扩展 ID（令牌为空）
+├─ shared/local-config.mjs      # 本机随机令牌与配置原子读写
+├─ chrome-extension/            # 未打包 Chrome 扩展
+├─ vscode-bridge/               # VS Code 桥接扩展（v2.1.0）
+├─ dsh-gateway/                 # @local/paratranz-autofill-gateway DSH 插件（v2.1.0）
+├─ examples/minimal-data-repo/  # 公开示例资料仓库模板
+├─ scripts/
+│  ├─ pta-cli.mjs               # setup / link-gateway / update / doctor / pairing / export-public
+│  ├─ build-chrome-zip.py       # 构建 Chrome ZIP（支持 --out）
+│  └─ run-tests.mjs             # 一次运行全部自动化测试
+├─ build-vsix.py                # 构建 VSIX（校验版本与空令牌，支持 --out）
+└─ docs/
+   ├─ DATA-REPO-SPEC.md         # 独立资料仓库结构、版本与离线方案
+   ├─ AI-ONBOARDING.md          # AI + 人工可执行接入清单
+   └─ DISTRIBUTION-AND-SYNC.md  # 开源发布、历史清理、更新流程与双机指南
 ```
 
-端口：VS Code 桥接 `127.0.0.1:17654`，DSH 网关 `127.0.0.1:17655`。旧版占用的 `17653` 不复用。Chrome 2.0 使用新的扩展公钥和来源，不复用旧插件 ID。APP 模式由 DSH 网关访问有道翻译软件自带的本机调试入口（当前实测版本 11.3.16.0 为 `127.0.0.1:65123`）；不需要扩展直接访问该端口。
+## 快速开始
 
-## 安装/启用
+在 `chrome-plugin/paratranz-autofill-2.0/` 目录运行：
 
-1. **DSH 网关**：将 `dsh-gateway` 作为本地 bundle 安装到当前 profile（开发时由 DSH `plugin_manager.install_bundle` 安装并校验 `/health`）。安装或更新本插件的代码后，如 HMR 未重新激活，可重启 DSH；DSH 未运行就不能进行 API、APP 或小模型模式。
-2. **VS Code 2.0**：运行 `D:\软件\Microsoft VS Code\bin\code.cmd --install-extension <本目录>\dist\paratranz-autofill-bridge-2.0.0.vsix --force`，随后重新加载 VS Code 窗口。它沿用旧桥接的扩展 ID，所以会替换旧版；状态栏显示“ParaTranz自动装弹机：桥接就绪”。
-3. **Chrome 2.0**：在 `chrome://extensions` 关闭或移除旧版“ParaTranz 本地译文自动填入”，避免两个面板同时出现；开启开发者模式，“加载已解压的扩展程序”选择本目录的 `chrome-extension/`。刷新已有 ParaTranz 标签页。
-4. 打开 ParaTranz 词条页，在右下角选择模式。文档模式点黄色提示中的“选择译文目录”，在 Chrome 弹出的图形选择器里进入包含译文的目录并点“选择当前目录”。VS Code 右下角“尚未选择译文目录”现在也直接打开原生文件选择框，不再打开只读日志；VS Code 命令面板的同名命令仍可使用。API 模式首次缺凭据时从黄色提示打开设置页，填写后回页面等待自动重试。
-5. 使用 APP 模式前，先启动本机有道翻译并打开文本翻译主窗口。网关默认读取 `http://127.0.0.1:65123/json/list` 中标题含“主窗口”的页面。该调试入口是有道客户端的内部接口，关闭有道、版本升级或页面结构变化都可能导致取稿失败；网关会明确报错，不会退回 API 或使用旧译文。面板支持“跳过校对，只填有道初稿”，与 API 模式的未校对标记、禁止自动保存规则一致。
+```bash
+# 1. 初始化本机令牌、生成 config.local.js、链接 DSH 网关并尝试安装 VSIX
+node scripts/pta-cli.mjs setup --data-repo "<资料仓库路径>"
 
-6. 使用小模型模式前，本机需有同级 `混元/`（启动/停止脚本、`runtime/llama-server.exe`、Q5_K_M 模型）。点击小模型模式并在确认框中确认后，网关会自动加载，不需要先手动启动；首次实测加载约 8–11 秒并占用约 26GB 显存。停止由网关调用工作区脚本并核对端口关闭；若网关本身不可达，面板会保留警告，可手动运行 `混元/stop_server.cmd`。
+# 2. 查看环境、链接、资料版本与实时 /health 状态
+node scripts/pta-cli.mjs doctor
 
-## 使用边界
+# 3. 移动仓库或重装 DSH 后，一键修复网关目录链接（不会覆盖普通复制目录）
+node scripts/pta-cli.mjs link-gateway --repair
 
-- API 默认：网页原文 → 有道初稿 → DSH 校对 → 保护校验 → 填入网页空译文框。
-- APP 默认：网页原文 → 有道翻译软件初稿 → DSH 校对 → 保护校验 → 填入网页空译文框，软件原文与译文保持可见。下一词条到来时先清空软件原文框一次，再写入新原文。单并发使用软件的唯一原文框；每轮必须观察到新的翻译请求编号和稳定的本次译文，不能只凭“已经过了一秒”或“旧译文非空”读取。
-- 小模型默认：网页原文 → DSH 准备单条提示包 → 混元初稿 → 结构校验/最多两次换种子重试 → DSH 校对 → 最终校验 → 填入空译文框。小模型模式不提供跳过校对，混元失败、结构不合格、DSH 失败或最终校验失败都不填入，也不退回混元原稿。混元只出待精校初稿，DSH 校稿仍不是人工语义保证。
-- 不主动覆盖已经非空的译文框；用户在请求期间输入或改写时尊重其内容；切换词条、模式或关闭开关会丢弃旧结果并请求取消 API／APP 任务。
-- 小模型模式下关闭自动填入只取消当前任务，不自动卸载模型；点击“切换模式”并经确认才会停止模型。页面刷新会清掉本标签的小模型模式并调用停止接口，要求重新选择并确认；关闭标签时的停止清理有其它小模型标签在用则跳过。
-- “跳过校对”只绕开模型校对；无论 API 初译还是有道翻译软件取稿，都仍经 DSH 网关，不会在 DSH 未运行时偷偷直连有道。APP 模式不读取有道智云 API 凭据。
-- 自动保存不提交审核，不保存 VS Code 本地文件，不写入任何已确认翻译记忆。跳过校对的初稿、带警告／不确定项的结果永不自动保存。
-- 页面适配器当前保留多种 DOM 线索（`textarea.translation`、旧 `context-tab` 键选择器、`original/source` 字段及兼容性 Vue 模型回退）。如 ParaTranz 改版导致读不到原文或文件，界面会明确报错而不是用截断词条或猜测文本继续。
-
-## 开发验证
-
-在本目录运行：
-
-```powershell
-$node = 'C:\Users\ASUS\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe'
-& $node .\scripts\run-tests.mjs
-& 'C:\Users\ASUS\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe' .\build-vsix.py
-& 'C:\Users\ASUS\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe' .\scripts\build-chrome-zip.py
+# 4. 统一更新：拉取代码与资料（失败必记录）、重建产物、安装 VSIX、诊断
+node scripts/pta-cli.mjs update
 ```
 
-各组件另有 README 说明接口和细节。真实页面、真实 VS Code 窗口、真实模型调用的验证范围记录在项目进度与本文件“验证记录”中；单元测试通过不等于每个现场步骤都已验证。
+也可直接用 `node scripts/pta-cli.mjs pairing --json` 生成配对配置，粘贴进 Chrome 面板的“连接配对 / 版本”区。更详细的逐步命令与人工按钮见 [docs/AI-ONBOARDING.md](docs/AI-ONBOARDING.md)。
 
-## 验证记录
+## 模式与安全边界
 
-见 [验证记录.md](验证记录.md)。
+- **API 模式**：网页原文 → 有道智云初稿 → DSH 校对（默认 `DeepSeek-V4.1-Flash` / `low`，可在模式选择页改选）→ 保护片段校验 → 填入空译文框。缺凭据时打开 DSH 本机 `/settings` 页面写入 `youdao-draft/default`。
+- **APP 模式**：初稿来自本机有道桌面翻译软件调试接口，其余流程与 API 一致。填入后保留软件原文与译文，下一词条提交时由网关先清空再写入。
+- **小模型模式（混元 MT3）**：点击并确认后由 DSH 网关按需启动/复用独立 `混元/` 中的 `Hy-MT3-Q5`，即时组装规范、已确认术语与相近例句（不含当前词条答案）；**不允许跳过 DSH 校对**。切换模式或刷新页面时停止模型并核对端口关闭。
+- **文档模式**：在 VS Code 中由用户选择译文根目录，按 `_english.yml` → `_simp_chinese.yml` 递归定位并读取实时缓冲区，绝不修改本地文件。
+- **自动保存**：默认关闭，仅点击 ParaTranz 网页“保存”按钮一次；仅当经 DSH 校对且无警告/不确定项、用户未改写时允许触发。
+- **保护片段校验**：以原文为准核对 `§`、`$...$`、`£...£`、`[...]`、反斜线转义和换行结构，不合格不返回候选。
+- **多窗口 VS Code**：第二个 VS Code 窗口检测到 `17654` 已被另一份桥接监听时进入待命模式（不报冲突弹窗），主窗口关闭后自动尝试接管。
+
+## 开发验证与构建
+
+```bash
+node scripts/run-tests.mjs
+python3 build-vsix.py
+python3 scripts/build-chrome-zip.py
+node scripts/pta-cli.mjs export-public --dry-run
+```
+
+Windows 环境若仅安装了 DSH 内置运行时，请将 `node` / `python3` 替换为 `%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\` 下对应的可执行文件。
+
+## 许可证
+
+代码采用 `MITNC-1.0`（`LicenseRef-MITNC-1.0`），见仓库根目录 `LICENSE`。
+
+## 专题文档
+
+- [独立资料仓库规范](docs/DATA-REPO-SPEC.md)
+- [AI + 人工接入清单](docs/AI-ONBOARDING.md)
+- [分发、开源清理与双机同步指南](docs/DISTRIBUTION-AND-SYNC.md)
+- [DSH 网关接口说明](dsh-gateway/README.md)
+- [VS Code 桥接说明](vscode-bridge/README.md)

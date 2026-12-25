@@ -17,7 +17,7 @@ async function settle() {
 function makeWorld(options = {}) {
   const textarea = { value: options.value || '', disabled: false, readOnly: false, isConnected: true };
   const entry = { root: { ownerDocument: {} }, textarea, key: 'k:0', source: SOURCE, filePath: '集中汉化/Ad Astra Origins/adastra_l_english.yml', projectId: '967' };
-  const calls = { transport: [], statuses: [], warnings: [], sessions: [], saveCalls: 0, applied: [], openedSettings: [], confirmations: [] };
+  const calls = { transport: [], statuses: [], warnings: [], sessions: [], saveCalls: 0, applied: [], openedSettings: [], confirmations: [], pairingOpened: 0 };
   let clock = 10000;
   let currentEntry = entry;
   let saveOutcome = options.saveOutcome || { outcome: 'confirmed', detail: '页面显示保存成功' };
@@ -25,6 +25,11 @@ function makeWorld(options = {}) {
   const transport = async (...args) => {
     calls.transport.push(args);
     return transportImpl(...args, calls);
+  };
+  const pairing = options.pairing || {
+    async getLocalConfig() { return { ok: true, version: '2.1.0', protocolVersion: 2, vscode: { base: 'http://127.0.0.1:17654', configured: true, source: 'file' }, dsh: { base: 'http://127.0.0.1:17655', configured: true, source: 'file' } }; },
+    async setLocalConfig() { return { ok: true, version: '2.1.0', protocolVersion: 2, hasStorageOverride: true, vscode: { base: 'http://127.0.0.1:17654', configured: true, source: 'storage' }, dsh: { base: 'http://127.0.0.1:17655', configured: true, source: 'storage' } }; },
+    async clearLocalConfig() { return { ok: true, version: '2.1.0', protocolVersion: 2, hasStorageOverride: false, vscode: { base: 'http://127.0.0.1:17654', configured: false, source: 'none' }, dsh: { base: 'http://127.0.0.1:17655', configured: false, source: 'none' } }; }
   };
   const page = {
     readCurrentEntry: () => currentEntry,
@@ -52,6 +57,7 @@ function makeWorld(options = {}) {
     setStatus(state, text, tooltip = text) { this.status = { state, text, tooltip }; calls.statuses.push({ state, text, tooltip }); },
     setWarning(next) { this.warning = next; calls.warnings.push(next); },
     openDirectoryBrowser() { this.browserOpened += 1; calls.browserOpened += 1; },
+    openPairingPanel() { calls.pairingOpened += 1; },
     async confirmAction(next) {
       calls.confirmations.push(next);
       if (options.confirmAction) return options.confirmAction(next, calls);
@@ -67,11 +73,12 @@ function makeWorld(options = {}) {
     async setSession(values) { Object.assign(session, values); }
   };
   const controller = createController({
-    page, ui, transport, storage,
+    page, ui, transport, storage, pairing,
     openSettings: async url => { calls.openedSettings.push(url); return { ok: true }; },
     now: () => clock,
     retryDelay: 1800,
-    autoSaveTimeout: 30
+    autoSaveTimeout: 30,
+    config: { version: '2.1.0', protocolVersion: 2, minProtocolVersion: 2 }
   });
   return {
     controller, ui, entry, textarea, calls, local, session,
@@ -81,9 +88,33 @@ function makeWorld(options = {}) {
   };
 }
 
+function bridgeHealth(extra = {}) {
+  return {
+    ok: true,
+    service: 'paratranz-autofill-vscode-bridge',
+    version: '2.1.0',
+    protocolVersion: 2,
+    minProtocolVersion: 2,
+    instanceRole: 'primary',
+    workspaceTrusted: true,
+    rootConfigured: true,
+    rootName: 'translations',
+    ...extra
+  };
+}
+
 function health(extra = {}) {
   return {
     ok: true,
+    service: 'paratranz-autofill-dsh-gateway',
+    version: '2.1.0',
+    protocolVersion: 2,
+    minProtocolVersion: 2,
+    dataStatus: 'ready',
+    dataVersion: '1.0.0',
+    minDataVersion: '1.0.0',
+    dataWarnings: [],
+    installWarnings: [],
     credentialsConfigured: true,
     model: { provider: 'deepseek-account', model: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', reasoningEffort: 'low' },
     settingsUrl: 'http://127.0.0.1:17655/settings#token=test-local-token',
@@ -127,6 +158,7 @@ test('first browser-session start waits for an explicit mode; cancelling the Hun
 test('document mode maps the webpage path through VS Code and fills the empty box', async () => {
   const transport = async (target, method, path, body) => {
     assert.equal(target, 'vscode');
+    if (method === 'GET' && path === '/health') return bridgeHealth();
     assert.equal(method, 'POST');
     assert.equal(path, '/v1/resolve-entry');
     assert.equal(body.webFilePath, '集中汉化/Ad Astra Origins/adastra_l_english.yml');
@@ -159,9 +191,10 @@ test('manual edits made while a request is in flight are respected', async () =>
   let release;
   const gate = new Promise(resolve => { release = resolve; });
   const world = makeWorld({
-    transport: async () => {
+    transport: async (target, method, path) => {
+      if (method === 'GET' && path === '/health') return bridgeHealth();
       await gate;
-      return { ok: true, value: '自动结果', line: 3, document: { fileName: 'x.yml' } };
+      return { ok: true, value: '用户刚输入的译稿_auto', line: 3, document: { fileName: 'x.yml' } };
     }
   });
   await world.controller.init();
@@ -178,7 +211,8 @@ test('a late response is discarded after switching mode or disabling autofill', 
   let release;
   const gate = new Promise(resolve => { release = resolve; });
   const world = makeWorld({
-    transport: async () => {
+    transport: async (target, method, path) => {
+      if (method === 'GET' && path === '/health') return bridgeHealth();
       await gate;
       return { ok: true, value: '迟到译文', line: 3, document: { fileName: 'x.yml' } };
     }
@@ -404,6 +438,7 @@ test('transient DSH failure retries only after the backoff window', async () => 
 test('root selection opens the Chrome directory browser and choosing a path sets it through the bridge', async () => {
   let chosen = { ok: false, error: 'no_localisation_files', message: '该目录下没有本地化文件' };
   const transport = async (target, method, path, body) => {
+    if (path === '/health') return bridgeHealth();
     if (path === '/v1/resolve-entry') return { ok: false, error: 'root_not_configured', message: '尚未选择本地译文根目录' };
     if (path === '/v1/root/set') {
       assert.equal(body.path, 'E:\\译文');
@@ -918,4 +953,140 @@ test('small mode with DSH unreachable or proofreading failure never bypasses DSH
   assert.match(failed.ui.status.text, /DSH 校对失败/);
   assert.deepEqual(failed.ui.warning.actions.map(item => item.kind), ['retry']);
   assert.equal(failed.calls.applied.length, 0);
+});
+
+test('protocol mismatch blocks both VS Code bridge and DSH gateway without offering skip-proofread', async () => {
+  const bridgeOld = makeWorld({
+    mode: 'document',
+    transport: async (target, method, path) => {
+      if (path === '/health') return bridgeHealth({ protocolVersion: 1, version: '2.0.0' });
+      throw new Error('must not call resolve-entry');
+    }
+  });
+  await bridgeOld.controller.init();
+  await settle();
+  assert.equal(bridgeOld.textarea.value, '');
+  assert.equal(bridgeOld.ui.status.state, 'error');
+  assert.match(bridgeOld.ui.status.text, /协议版本不匹配/);
+  assert.match(bridgeOld.ui.warning.text, /v2/);
+  assert.match(bridgeOld.ui.warning.text, /v1/);
+
+  const gatewayLegacy = makeWorld({
+    mode: 'api',
+    transport: async (target, method, path) => {
+      if (path === '/health') return health({ protocolVersion: undefined, version: '2.0.0' });
+      throw new Error('must not submit job');
+    }
+  });
+  await gatewayLegacy.controller.init();
+  await settle();
+  assert.equal(gatewayLegacy.textarea.value, '');
+  assert.equal(gatewayLegacy.ui.status.state, 'error');
+  assert.match(gatewayLegacy.ui.status.text, /协议版本不匹配/);
+  assert.equal(gatewayLegacy.ui.warning.actions.some(a => a.kind === 'skip-proofread'), false);
+
+  const gateway426 = makeWorld({
+    mode: 'api',
+    transport: async () => ({ ok: false, httpStatus: 426, error: 'protocol_mismatch', message: '协议不匹配：需要 v2' })
+  });
+  await gateway426.controller.init();
+  await settle();
+  assert.equal(gateway426.ui.status.state, 'error');
+  assert.match(gateway426.ui.status.text, /协议版本不匹配/);
+  assert.equal(gateway426.ui.warning.actions.some(a => a.kind === 'skip-proofread'), false);
+});
+
+test('gateway unauthorized and token_not_configured offer open-pairing and never offer skip-proofread', async () => {
+  for (const errorCode of ['unauthorized', 'token_not_configured']) {
+    const world = makeWorld({
+      mode: 'api',
+      transport: async () => ({ ok: false, error: errorCode })
+    });
+    await world.controller.init();
+    await settle();
+    assert.equal(world.textarea.value, '');
+    assert.equal(world.ui.status.state, 'error');
+    assert.equal(world.ui.warning.actions.some(a => a.kind === 'open-pairing'), true, errorCode);
+    assert.equal(world.ui.warning.actions.some(a => a.kind === 'skip-proofread'), false, errorCode);
+    world.controller.handleAction('open-pairing');
+    assert.equal(world.calls.pairingOpened, 1);
+  }
+});
+
+test('gateway blocking dataStatus prevents proofreading jobs with clear status messages', async () => {
+  const cases = [
+    ['missing_config', /资料仓库未配置/],
+    ['invalid_path', /资料仓库路径无效/],
+    ['missing_rules', /缺少翻译规范\.txt/],
+    ['version_too_old', /资料仓库版本过旧/]
+  ];
+  for (const [dataStatus, pattern] of cases) {
+    const world = makeWorld({
+      mode: 'api',
+      transport: async (target, method, path) => {
+        if (path === '/health') return health({ dataStatus, dataVersion: '0.9.0', minDataVersion: '1.0.0' });
+        throw new Error(`must not submit job for ${dataStatus}`);
+      }
+    });
+    await world.controller.init();
+    await settle();
+    assert.equal(world.textarea.value, '');
+    assert.match(world.ui.status.text, pattern, dataStatus);
+  }
+});
+
+test('gateway non-blocking dataWarnings and installWarnings stay visible while allowing translation to finish', async () => {
+  const world = makeWorld({
+    mode: 'api',
+    transport: async (target, method, path) => {
+      if (path === '/health') {
+        return health({
+          dataVersion: '1.0.2',
+          dataWarnings: ['data_pull_failed', 'data_stale', 'glossary_missing'],
+          installWarnings: ['gateway_install_not_linked'],
+          dataSync: { lastPullStatus: 'failed', lastPullError: 'network timeout' }
+        });
+      }
+      if (method === 'POST' && path === '/v1/jobs') return completedJob();
+      throw new Error(`unexpected ${method} ${path}`);
+    }
+  });
+  await world.controller.init();
+  await settle();
+  assert.equal(world.textarea.value, PROOF);
+  assert.equal(world.ui.status.state, 'success');
+  assert.ok(world.ui.warning, 'non-blocking warning should remain visible after completion');
+  assert.match(world.ui.warning.text, /拉取失败/);
+  assert.match(world.ui.warning.text, /network timeout/);
+  assert.match(world.ui.warning.text, /1\.0\.2/);
+  assert.match(world.ui.warning.text, /已过期/);
+  assert.match(world.ui.warning.text, /术语本/);
+  assert.match(world.ui.warning.text, /链接安装/);
+});
+
+test('savePairingConfig rechecks both services and resumes filling', async () => {
+  let paired = false;
+  const world = makeWorld({
+    mode: 'api',
+    transport: async (target, method, path) => {
+      if (!paired) return { ok: false, error: 'token_not_configured' };
+      if (target === 'vscode' && path === '/health') return bridgeHealth();
+      if (target === 'dsh' && path === '/health') return health();
+      if (target === 'dsh' && method === 'POST' && path === '/v1/jobs') return completedJob();
+      throw new Error(`unexpected ${target} ${method} ${path}`);
+    },
+    pairing: {
+      async getLocalConfig() { return { ok: true, vscode: { configured: paired, source: paired ? 'storage' : 'none' }, dsh: { configured: paired, source: paired ? 'storage' : 'none' } }; },
+      async setLocalConfig() { paired = true; return { ok: true, hasStorageOverride: true, vscode: { configured: true, source: 'storage' }, dsh: { configured: true, source: 'storage' } }; },
+      async clearLocalConfig() { paired = false; return { ok: true, hasStorageOverride: false, vscode: { configured: false, source: 'none' }, dsh: { configured: false, source: 'none' } }; }
+    }
+  });
+  await world.controller.init();
+  await settle();
+  assert.equal(world.textarea.value, '');
+  await world.controller.savePairingConfig('{"vscodeToken":"a","dshToken":"b"}');
+  await settle();
+  assert.equal(world.textarea.value, PROOF);
+  assert.match(world.controller.getState().pairingMessage, /桥接：已连接/);
+  assert.match(world.controller.getState().pairingMessage, /网关：已连接/);
 });

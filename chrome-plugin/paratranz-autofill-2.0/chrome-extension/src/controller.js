@@ -40,6 +40,17 @@
     const transport = deps.transport;
     const storage = deps.storage;
     const openSettings = deps.openSettings || (() => Promise.resolve({ ok: false }));
+    const pairing = deps.pairing || {
+      getLocalConfig: () => Promise.resolve({ ok: false, error: 'pairing_unavailable' }),
+      setLocalConfig: () => Promise.resolve({ ok: false, error: 'pairing_unavailable' }),
+      clearLocalConfig: () => Promise.resolve({ ok: false, error: 'pairing_unavailable' })
+    };
+    const clientConfig = deps.config || (root && root.PTA2 && root.PTA2.config) || {
+      version: '2.1.0',
+      protocolVersion: 2,
+      minProtocolVersion: 2
+    };
+    const expectedProtocol = Number.isInteger(clientConfig.protocolVersion) ? clientConfig.protocolVersion : 2;
     const now = deps.now || Date.now;
     const retryDelay = deps.retryDelay || 1800;
     const autoSaveTimeout = deps.autoSaveTimeout || 8000;
@@ -56,7 +67,13 @@
     let handled = null;
     let lastFailure = null;
     let active = null;
+    let bridgeStatus = null;
+    let bridgeHealthChecked = false;
     let gatewayStatus = null;
+    let gatewayNoticeWarning = null;
+    let pairingInfo = null;
+    let pairingStatus = 'idle';
+    let pairingMessage = '';
     let warningCache = '';
     let lastDocumentInfo = null;
     let theme = 'dark';
@@ -81,7 +98,14 @@
         theme,
         proofreadTarget,
         proofreadOptions,
-        proofreadCatalogStatus
+        proofreadCatalogStatus,
+        bridgeStatus,
+        gatewayStatus,
+        pairingInfo,
+        pairingStatus,
+        pairingMessage,
+        clientVersion: clientConfig.version || '2.1.0',
+        protocolVersion: expectedProtocol
       });
     }
 
@@ -91,16 +115,109 @@
         warning = stopWarning;
       }
       if (!warning) {
-        if (warningCache !== '') {
-          warningCache = '';
-          ui.setWarning(null);
+        if (gatewayNoticeWarning) {
+          warning = gatewayNoticeWarning;
+        } else {
+          if (warningCache !== '') {
+            warningCache = '';
+            ui.setWarning(null);
+          }
+          return;
         }
-        return;
       }
       const signature = JSON.stringify({ text: warning.text, actions: (warning.actions || []).map(action => action.kind) });
       if (signature === warningCache) return;
       warningCache = signature;
       ui.setWarning(warning);
+    }
+
+    function checkProtocolCompatibility(health, serviceLabel) {
+      const received = health && health.protocolVersion;
+      const minRequired = health && health.minProtocolVersion;
+      const receivedVersion = health && health.version ? `（服务版本 ${health.version}）` : '';
+      if (typeof received !== 'number' || !Number.isInteger(received) || received !== expectedProtocol) {
+        const display = received === undefined || received === null ? '旧版/未提供' : `v${received}`;
+        return {
+          ok: false,
+          error: 'protocol_mismatch',
+          expectedProtocol,
+          receivedProtocol: received ?? null,
+          message: `${serviceLabel}协议版本不匹配${receivedVersion}：当前扩展需要协议 v${expectedProtocol}，服务返回 ${display}。请统一更新并重启三端（参考更新流程）后重试。`
+        };
+      }
+      if (typeof minRequired === 'number' && Number.isInteger(minRequired) && expectedProtocol < minRequired) {
+        return {
+          ok: false,
+          error: 'protocol_mismatch',
+          expectedProtocol,
+          minProtocolVersion: minRequired,
+          receivedProtocol: received,
+          message: `当前 Chrome 扩展协议版本过旧（v${expectedProtocol}），${serviceLabel}要求最低 v${minRequired}${receivedVersion}。请更新并重新加载扩展。`
+        };
+      }
+      return { ok: true };
+    }
+
+    function describeNoticeWarnings(health) {
+      if (!health || typeof health !== 'object') return null;
+      const dataWarnings = Array.isArray(health.dataWarnings) ? health.dataWarnings : [];
+      const installWarnings = Array.isArray(health.installWarnings) ? health.installWarnings : [];
+      const codes = [...dataWarnings, ...installWarnings].filter(item => typeof item === 'string' && item.trim());
+      if (codes.length === 0) return null;
+      const dataVersionLabel = health.dataVersion ? `（当前资料版本 ${health.dataVersion}）` : '';
+      const lastPullError = health.dataSync && health.dataSync.lastPullError ? `：${health.dataSync.lastPullError}` : '';
+      const lines = codes.map(code => {
+        switch (code) {
+          case 'data_manifest_missing':
+            return '资料仓库缺少 data-manifest.json，无法校验最低资料版本。';
+          case 'data_pull_failed':
+            return `资料仓库最近一次拉取失败${lastPullError}，当前可能在使用旧资料${dataVersionLabel}。`;
+          case 'data_stale':
+            return `资料仓库可能已过期${dataVersionLabel}，建议拉取最新资料。`;
+          case 'glossary_missing':
+            return '资料仓库缺少术语本（术语本.json），校对将仅依赖翻译规范与翻译记忆。';
+          case 'gateway_install_not_linked':
+            return 'DSH 网关不是源码链接安装（疑似复制副本），git pull 后可能不会自动生效，请重新运行 pta-cli setup。';
+          default:
+            return `运行提醒：${code}${dataVersionLabel}`;
+        }
+      });
+      return {
+        text: lines.join('\n'),
+        details: lines.join('\n'),
+        actions: []
+      };
+    }
+
+    function updateGatewayNotice(health) {
+      gatewayNoticeWarning = describeNoticeWarnings(health);
+      if (gatewayNoticeWarning && !stopWarning) {
+        showWarning(gatewayNoticeWarning);
+      } else if (!gatewayNoticeWarning && !stopWarning) {
+        showWarning(null);
+      }
+    }
+
+    function dataStatusFailure(health) {
+      const status = health && health.dataStatus;
+      if (!status || status === 'ready') return null;
+      const dataVer = health.dataVersion || '未知';
+      const minVer = health.minDataVersion || '';
+      switch (status) {
+        case 'missing_config':
+          return { error: 'data_not_configured', message: 'DSH 网关尚未配置独立资料仓库路径，请运行 pta-cli setup 或在网关配置中设置 workspaceRoot。' };
+        case 'invalid_path':
+          return { error: 'data_path_invalid', message: 'DSH 网关配置的资料仓库路径无效或不可访问，请检查路径后重试。' };
+        case 'missing_rules':
+          return { error: 'data_rules_missing', message: '资料仓库中缺少必需的 翻译规范.txt，无法执行 DSH 校对。' };
+        case 'version_too_old':
+          return {
+            error: 'data_version_too_old',
+            message: `资料仓库版本过旧（当前 ${dataVer}${minVer ? `，最低要求 ${minVer}` : ''}），请先更新资料仓库后重试。`
+          };
+        default:
+          return null;
+      }
     }
 
     function failureActive(signature) {
@@ -154,14 +271,44 @@
       const details = result && result.details || {};
       const retry = { kind: 'retry', label: '重试' };
       const choose = { kind: 'select-root', label: '选择译文目录' };
-      if (isTransportFailure(result) || code === 'unauthorized') {
+      const openPair = { kind: 'open-pairing', label: '配置本机配对' };
+      if (code === 'token_not_configured') {
+        bridgeHealthChecked = false;
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', '未配置本机配对令牌');
+        showWarning({
+          text: message || '本机配对令牌尚未配置，请运行 pta-cli setup 或在面板“连接配对”中粘贴配对配置。',
+          actions: [openPair, retry]
+        });
+        return;
+      }
+      if (code === 'unauthorized') {
+        bridgeHealthChecked = false;
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', 'VS Code 桥接鉴权失败');
+        showWarning({
+          text: message || 'VS Code 桥接鉴权失败，本机配对令牌不一致。请重新运行 pta-cli setup 或在面板“连接配对”中更新配对配置。',
+          actions: [openPair, retry]
+        });
+        return;
+      }
+      if (code === 'protocol_mismatch') {
+        bridgeHealthChecked = false;
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', 'VS Code 桥接协议版本不匹配');
+        showWarning({
+          text: message || `VS Code 桥接协议版本不匹配（扩展需要 v${expectedProtocol}）。请更新并重新安装配套 VSIX 与 Chrome 扩展。`,
+          actions: [retry]
+        });
+        return;
+      }
+      if (isTransportFailure(result)) {
+        bridgeHealthChecked = false;
         setRetryFailure(req.signature, true);
         ui.setStatus('error', '未连接 VS Code 桥接', '请确认 VS Code 正在运行并已启用 ParaTranz自动装弹机 2.0 桥接扩展。');
         showWarning({
-          text: code === 'unauthorized'
-            ? 'VS Code 桥接鉴权失败，请重新安装配套的 2.0 扩展。'
-            : '无法连接 VS Code。请打开 VS Code 并启用 ParaTranz自动装弹机 2.0 桥接扩展；连接恢复后会自动重试。',
-          actions: code === 'unauthorized' ? [] : [retry]
+          text: '无法连接 VS Code。请打开 VS Code 并启用 ParaTranz自动装弹机 2.0 桥接扩展；连接恢复后会自动重试。',
+          actions: [retry]
         });
         return;
       }
@@ -213,9 +360,53 @@
       const code = result && (typeof result.error === 'string' ? result.error : null) || result?.code || 'unknown_error';
       const message = result && result.message || '';
       const retry = { kind: 'retry', label: '重试' };
+      const openPair = { kind: 'open-pairing', label: '配置本机配对' };
       const app = req.provider === 'app';
       const hunyuan = req.provider === 'hunyuan';
       const draftVia = app ? '有道翻译软件取稿仍由 DSH 网关执行' : '有道初译仍由 DSH 网关执行';
+      if (code === 'token_not_configured') {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', '未配置本机配对令牌');
+        showWarning({
+          text: message || '本机配对令牌尚未配置，请运行 pta-cli setup 或在面板“连接配对”中粘贴配对配置。',
+          actions: [openPair, retry]
+        });
+        return;
+      }
+      if (code === 'unauthorized') {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', 'DSH 网关鉴权失败');
+        showWarning({
+          text: message || 'DSH 网关鉴权失败，本机配对令牌不一致。请运行 pta-cli setup 或在面板“连接配对”中更新配对配置。',
+          actions: [openPair, retry]
+        });
+        return;
+      }
+      if (code === 'protocol_mismatch') {
+        setRetryFailure(req.signature, false);
+        ui.setStatus('error', 'DSH 网关协议版本不匹配');
+        showWarning({
+          text: message || `DSH 网关协议版本不匹配（扩展需要 v${expectedProtocol}）。请统一更新 DSH 网关与 Chrome 扩展并重启 DSH 后重试。`,
+          actions: [retry]
+        });
+        return;
+      }
+      if (code === 'data_not_configured' || code === 'data_path_invalid' ||
+          code === 'data_rules_missing' || code === 'data_version_too_old') {
+        setRetryFailure(req.signature, false);
+        const statusByDataCode = {
+          data_not_configured: '资料仓库未配置',
+          data_path_invalid: '资料仓库路径无效',
+          data_rules_missing: '资料仓库缺少翻译规范.txt',
+          data_version_too_old: '资料仓库版本过旧'
+        };
+        ui.setStatus(code === 'data_not_configured' ? 'warning' : 'error', statusByDataCode[code]);
+        showWarning({
+          text: message || statusByDataCode[code],
+          actions: hunyuan || skipProofread ? [retry] : [retry, skipAction()]
+        });
+        return;
+      }
       if (isTransportFailure(result)) {
         setRetryFailure(req.signature, true);
         ui.setStatus('warning', 'DSH 未启动或网关未连接');
@@ -317,6 +508,27 @@
         showWarning({ text: '文档模式需要读取网页“文件”路径，但当前页面未找到。', actions: [] });
         return;
       }
+      if (!bridgeHealthChecked) {
+        ui.setStatus('checking', '正在检查 VS Code 桥接版本与连接…');
+        const health = await transport('vscode', 'GET', '/health', undefined, 5000);
+        if (active !== req) return;
+        if (!health || !health.ok) {
+          active = null;
+          mapDocumentFailure(req, health || {});
+          return;
+        }
+        const compat = checkProtocolCompatibility(health, 'VS Code 桥接');
+        if (!compat.ok) {
+          bridgeStatus = health;
+          syncUi();
+          active = null;
+          mapDocumentFailure(req, compat);
+          return;
+        }
+        bridgeStatus = health;
+        bridgeHealthChecked = true;
+        syncUi();
+      }
       ui.setStatus('checking', '正在查找并打开本地译文…');
       const result = await transport('vscode', 'POST', '/v1/resolve-entry', {
         webFilePath: req.entry.filePath,
@@ -354,6 +566,15 @@
         return;
       }
       gatewayStatus = health;
+      const compat = checkProtocolCompatibility(health, 'DSH 网关');
+      if (!compat.ok) {
+        syncUi();
+        active = null;
+        mapGatewayFailure(req, compat);
+        return;
+      }
+      updateGatewayNotice(health);
+      syncUi();
       if (provider === 'api' && !health.credentialsConfigured) {
         active = null;
         mapGatewayFailure(req, { error: 'credentials_missing', message: '尚未配置有道凭据' });
@@ -363,6 +584,14 @@
         active = null;
         mapGatewayFailure(req, { error: 'proofread_unavailable' });
         return;
+      }
+      if (!skipProofread || hunyuan) {
+        const dataErr = dataStatusFailure(health);
+        if (dataErr) {
+          active = null;
+          mapGatewayFailure(req, dataErr);
+          return;
+        }
       }
       if (app && health.appModeAvailable === false) {
         active = null;
@@ -707,6 +936,7 @@
     function selectMode(next) {
       mode = next;
       skipProofread = false;
+      bridgeHealthChecked = false;
       resetEntryState();
       cancelActive();
       syncUi();
@@ -783,7 +1013,7 @@
         const detail = result && (result.message || result.detail) || 'DSH 网关未确认停止结果';
         ui.setStatus('warning', '已离开小模型模式，但混元可能仍在运行');
         stopWarning = {
-          text: `未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动运行混元目录中的 stop_server.cmd。`,
+          text: `未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动停止本机混元服务进程（Windows 下可运行混元目录中的 stop_server.cmd）。`,
           actions: [{ kind: 'retry-stop-hunyuan', label: '重试停止混元' }]
         };
         warningCache = '';
@@ -817,7 +1047,7 @@
       }
       const detail = result && (result.message || result.detail) || 'DSH 网关未确认停止结果';
       stopWarning = {
-        text: `未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动运行混元目录中的 stop_server.cmd。`,
+        text: `未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动停止本机混元服务进程（Windows 下可运行混元目录中的 stop_server.cmd）。`,
         actions: [{ kind: 'retry-stop-hunyuan', label: '重试停止混元' }]
       };
       warningCache = '';
@@ -1004,6 +1234,7 @@
 
     function manualRetry() {
       lastFailure = null;
+      bridgeHealthChecked = false;
       showWarning(null);
       if (!enabled || !mode) return;
       if (active) {
@@ -1058,12 +1289,114 @@
       }
     }
 
+    async function refreshPairingInfo() {
+      pairingStatus = 'loading';
+      syncUi();
+      let result;
+      try {
+        result = await pairing.getLocalConfig();
+      } catch (error) {
+        result = { ok: false, message: String(error && error.message || error) };
+      }
+      if (result && result.ok) {
+        pairingInfo = result;
+        pairingStatus = 'ready';
+      } else {
+        pairingStatus = 'error';
+        pairingMessage = result && result.message || '无法读取本机配对状态';
+      }
+      syncUi();
+      return result;
+    }
+
+    async function checkConnections() {
+      const [bridgeRes, gatewayRes] = await Promise.all([
+        Promise.resolve(transport('vscode', 'GET', '/health', undefined, 5000)).catch(error => ({ ok: false, error: 'channel_error', detail: String(error && error.message || error) })),
+        Promise.resolve(transport('dsh', 'GET', '/health', undefined, 5000)).catch(error => ({ ok: false, error: 'channel_error', detail: String(error && error.message || error) }))
+      ]);
+      bridgeStatus = bridgeRes || { ok: false, error: 'unreachable' };
+      bridgeHealthChecked = Boolean(bridgeRes && bridgeRes.ok && checkProtocolCompatibility(bridgeRes, 'VS Code 桥接').ok);
+      gatewayStatus = gatewayRes || { ok: false, error: 'unreachable' };
+      if (gatewayRes && gatewayRes.ok) {
+        updateGatewayNotice(gatewayRes);
+      } else {
+        gatewayNoticeWarning = null;
+      }
+      syncUi();
+      return { bridge: bridgeStatus, gateway: gatewayStatus };
+    }
+
+    async function savePairingConfig(payload) {
+      pairingStatus = 'loading';
+      pairingMessage = '正在保存配对配置…';
+      syncUi();
+      let result;
+      try {
+        result = await pairing.setLocalConfig(payload);
+      } catch (error) {
+        result = { ok: false, error: 'config_write_failed', message: String(error && error.message || error) };
+      }
+      if (!result || !result.ok) {
+        pairingStatus = 'error';
+        pairingMessage = result && result.message || '保存配对配置失败';
+        syncUi();
+        return result;
+      }
+      pairingInfo = result;
+      pairingStatus = 'ready';
+      pairingMessage = '配对配置已保存，正在检测连接…';
+      bridgeHealthChecked = false;
+      lastFailure = null;
+      showWarning(null);
+      syncUi();
+      const health = await checkConnections();
+      const bridgeOk = Boolean(health.bridge && health.bridge.ok);
+      const gatewayOk = Boolean(health.gateway && health.gateway.ok);
+      pairingMessage = `已保存 · 桥接：${bridgeOk ? '已连接' : '未连接'} · 网关：${gatewayOk ? '已连接' : '未连接'}`;
+      syncUi();
+      if (enabled && mode) tick();
+      return result;
+    }
+
+    async function clearPairingConfig() {
+      pairingStatus = 'loading';
+      pairingMessage = '正在清除面板保存的配对配置…';
+      syncUi();
+      let result;
+      try {
+        result = await pairing.clearLocalConfig();
+      } catch (error) {
+        result = { ok: false, error: 'config_clear_failed', message: String(error && error.message || error) };
+      }
+      if (!result || !result.ok) {
+        pairingStatus = 'error';
+        pairingMessage = result && result.message || '清除配对配置失败';
+        syncUi();
+        return result;
+      }
+      pairingInfo = result;
+      pairingStatus = 'ready';
+      pairingMessage = '已清除面板覆盖，将回退到 config.local.js（如有）。';
+      bridgeHealthChecked = false;
+      bridgeStatus = null;
+      gatewayStatus = null;
+      gatewayNoticeWarning = null;
+      syncUi();
+      return result;
+    }
+
+    function openPairing() {
+      ui.openPairingPanel?.();
+      void refreshPairingInfo();
+    }
+
     function handleAction(kind) {
       if (kind === 'retry') manualRetry();
       else if (kind === 'select-root') selectRoot();
       else if (kind === 'credentials') openCredentials();
       else if (kind === 'skip-proofread') setSkipProofread(true);
       else if (kind === 'retry-stop-hunyuan') retryStopHunyuan();
+      else if (kind === 'open-pairing') openPairing();
     }
 
     async function init() {
@@ -1095,7 +1428,7 @@
           const detail = cleanup && (cleanup.message || cleanup.detail) || 'DSH 网关未确认停止结果';
           ui.setStatus('warning', '上次小模型会话已结束，但混元可能仍在运行');
           showWarning({
-            text: `页面刷新后旧的运行确认已失效，但未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动运行混元目录中的 stop_server.cmd。`,
+            text: `页面刷新后旧的运行确认已失效，但未能确认混元（MT3）已停止，显存可能尚未释放：${detail}。请检查 DSH 网关，必要时手动停止本机混元服务进程（Windows 下可运行混元目录中的 stop_server.cmd）。`,
             actions: []
           });
           return;
@@ -1116,12 +1449,14 @@
     return {
       init, tick, chooseMode, switchMode, toggleEnabled, setAutoSave, setTheme, toggleTheme,
       refreshProofreadOptions, setProofreadModel, setProofreadEffort, setSkipProofread,
+      refreshPairingInfo, savePairingConfig, clearPairingConfig, checkConnections, openPairing,
       manualRetry, selectRoot, chooseDirectory, openCredentials, handleAction,
       getState() {
         return {
           initialized, enabled, mode, autoSave, skipProofread, theme,
           proofreadTarget, proofreadOptions, proofreadCatalogStatus,
-          active, handled, lastFailure, gatewayStatus, stopWarning
+          active, handled, lastFailure, bridgeStatus, gatewayStatus, gatewayNoticeWarning,
+          pairingInfo, pairingStatus, pairingMessage, stopWarning
         };
       }
     };

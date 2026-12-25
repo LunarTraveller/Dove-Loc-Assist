@@ -1,3 +1,5 @@
 **/node_modules/
 *.log
 .tmp/
+chrome-extension/src/config.local.js
+
